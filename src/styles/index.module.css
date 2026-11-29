@@ -1,19 +1,102 @@
 .toolbar {
   display: flex;
-  justify-content: end;
-  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 15px;
   margin-bottom: 2rem;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+  }
 }
 
-.sort-view-group {
+.toolbar-group {
   display: flex;
+  justify-content: end;
+  flex-shrink: 0;
   gap: 15px;
+}
+
+.toolbar-group > button {
+  flex: 0 0 auto;
+}
+
+.toolbar-group svg {
+  flex-shrink: 0;
+}
+
+.search {
+  flex: 1;
+  min-width: 14rem;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.375rem;
+  padding-inline-start: 0.675rem;
+  background: var(--sl-color-bg);
+}
+
+.search-input-wrapper:focus-within {
+  border-color: var(--sl-color-accent);
+}
+
+.search-input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--sl-color-text);
+  padding: 0.345rem 0;
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.search-input-wrapper input::placeholder {
+  color: var(--sl-color-gray-3);
+}
+
+.search-input-wrapper input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.close-btn {
+  background: transparent;
+  border-color: transparent;
+}
+.close-btn:focus-within,
+.close-btn:hover {
+  background: transparent;
+}
+
+.search-input-wrapper svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--sl-color-gray-2);
+}
+
+.select-wrapper {
+  @media (max-width: 1024px) {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 select {
   display: block;
-  width: 195px;
+  min-width: 195px;
   height: 36px;
   padding-inline: 0.625rem;
   background-color: transparent;
@@ -30,6 +113,10 @@ select {
   background-position: right 4px center;
   appearance: none;
   stroke: var(--sl-color-white);
+
+  @media (max-width: 1024px) {
+    width: 100%;
+  }
 }
 
 select:hover,

@@ -5,8 +5,10 @@ import { getCollection } from "astro:content";
 
 import SnippetContainer from "@/components/snippet";
 import FragmentCode from "@/components/snippet/fragment-code.astro";
-import { generateHeadMeta } from "@/lib/generateHeadMeta";
+import { generateHeadMeta } from "@/lib/generate-head-meta";
 import type { Fragment } from "@/types";
+
+import "@/styles/fragment-code.css";
 
 const pageUrl = Astro.url.href;
 
@@ -14,17 +16,33 @@ const collection = await getCollection("snippets");
 
 const container = await experimental_AstroContainer.create();
 
+const fragmentStylesheets = new Set<string>();
+
+function extractStylesheets(html: string) {
+  return html.replace(/<link\b[^>]*>/gi, (link) => {
+    const rel = link.match(/\brel=["']([^"']+)["']/i)?.[1];
+    const href = link.match(/\bhref=["']([^"']+)["']/i)?.[1];
+
+    if (rel?.split(/\s+/).includes("stylesheet") && href) {
+      fragmentStylesheets.add(href);
+      return "";
+    }
+
+    return link;
+  });
+}
+
 const snippets = await Promise.all(
   collection.map(async (snippet) => {
     const codeFragments = await Promise.all(
       snippet.data.fragments.map(async (fragment: Fragment) => {
-        const codeHtml = await container.renderToString(FragmentCode, {
+        const html = await container.renderToString(FragmentCode, {
           props: { fragment },
         });
 
         return {
           ...fragment,
-          codeHtml,
+          codeHtml: extractStylesheets(html),
         };
       })
     );
@@ -46,6 +64,13 @@ const headMeta = generateHeadMeta({
     title: "Snippets",
     head: [
       ...headMeta,
+      ...Array.from(fragmentStylesheets, (href) => ({
+        tag: "link",
+        attrs: {
+          rel: "stylesheet",
+          href,
+        },
+      })),
       {
         tag: "style",
         content: `
@@ -74,5 +99,5 @@ const headMeta = generateHeadMeta({
     next: false,
     pagefind: false,
   }}>
-  <SnippetContainer client:visible snippets={snippets} />
+  <SnippetContainer client:only="preact" snippets={snippets} />
 </StarlightPage>

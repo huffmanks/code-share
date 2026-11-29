@@ -24,7 +24,6 @@ export type SnippetWithHtml = Snippet & {
   codeFragments: FragmentWithCodeHtml[];
 };
 
-export type ParamKeys = "language" | "field" | "direction" | "view";
 export type SelectedLanguage = string;
 export type ToggleView = "grid" | "list" | "table";
 export type SortField = "title" | "updatedAt";

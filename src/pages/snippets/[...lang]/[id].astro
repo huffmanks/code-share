@@ -5,10 +5,10 @@ import { getCollection } from "astro:content";
 
 import { LanguageIcon } from "@/components/preact-icons";
 import { DownloadButton } from "@/components/snippet/download-button";
+import { formatRelativeTime } from "@/components/snippet/format-relative-time";
+import { getLanguagesInfo } from "@/components/snippet/languages";
 import { borderColorVariants, colorVariants } from "@/lib/constants";
-import { formatRelativeTime } from "@/lib/formatRelativeTime";
-import { generateHeadMeta } from "@/lib/generateHeadMeta";
-import { getLanguagesInfo } from "@/lib/languages";
+import { generateHeadMeta } from "@/lib/generate-head-meta";
 import { getVariant } from "@/lib/utils";
 
 export async function getStaticPaths() {

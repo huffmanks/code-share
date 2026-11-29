@@ -43,6 +43,7 @@ function TableRow({ snippet }: { snippet: SnippetWithHtml }) {
           <div class={styles.badges}>
             {snippet.data.tags.slice(0, 5).map((tag, index) => (
               <span
+                key={`table_${tag}-${index}`}
                 className="badge"
                 style={{
                   border: `1px solid ${getVariant(borderColorVariants, index)}`,

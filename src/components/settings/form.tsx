@@ -1,7 +1,7 @@
 import { SettingsInput } from "@/components/settings/input";
 import { SettingsSelect } from "@/components/settings/select";
 import { defaultSettingsFormValues, LS_SETTINGS_KEY, settingsFormFields } from "@/lib/constants";
-import { getStoredValues } from "@/lib/getStoredValues";
+import { getStoredValues } from "@/lib/get-stored-values";
 import styles from "@/styles/settings-form.module.css";
 import type { SettingsForm } from "@/types";
 import { useState } from "preact/hooks";

@@ -1,5 +1,6 @@
 import styles from "@/styles/tabs.module.css";
 import { type Fragment, type FragmentWithCodeHtml } from "@/types";
+import { memo } from "preact/compat";
 import { useState } from "preact/hooks";
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
   codeFragments?: FragmentWithCodeHtml[];
 }
 
-export default function Tabs({ fragments, codeFragments }: Props) {
+function Tabs({ fragments, codeFragments }: Props) {
   const [activeTab, setActiveTab] = useState(fragments[0].label);
 
   return (
@@ -29,12 +30,12 @@ export default function Tabs({ fragments, codeFragments }: Props) {
         </div>
       )}
 
-      {codeFragments && codeFragments.length && (
+      {codeFragments && codeFragments.length > 0 && (
         <div>
           {codeFragments.map((fragment, index) =>
             activeTab === fragment.label ? (
               <div
-                key={fragment.filename + index}
+                key={`${fragment.filename}-${index}`}
                 dangerouslySetInnerHTML={{ __html: fragment.codeHtml }}
               />
             ) : null
@@ -44,3 +45,5 @@ export default function Tabs({ fragments, codeFragments }: Props) {
     </>
   );
 }
+
+export default memo(Tabs);

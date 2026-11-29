@@ -1,5 +1,5 @@
 import { LanguageIcon } from "@/components/preact-icons";
-import { getLanguagesInfo } from "@/lib/languages";
+import { getLanguagesInfo } from "@/components/snippet/languages";
 import styles from "@/styles/list.module.css";
 import type { Snippet } from "@/types";
 
@@ -42,7 +42,7 @@ function SnippetLanguageItem({ snippet }: { snippet: Snippet }) {
       {languages.map((languageInfo) => {
         const LanguageIconComponent = LanguageIcon[languageInfo.extension];
         return (
-          <div className={styles.language}>
+          <div className={styles.language} key={`list_${languageInfo.label}`}>
             {LanguageIconComponent && (
               <LanguageIconComponent style={{ color: languageInfo.color }} />
             )}

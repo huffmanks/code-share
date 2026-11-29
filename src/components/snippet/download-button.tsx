@@ -1,5 +1,5 @@
 import { ButtonIcon } from "@/components/preact-icons";
-import { downloadFile } from "@/lib/downloadFile";
+import { downloadFile } from "@/components/snippet/download-file";
 import type { Snippet } from "@/types";
 
 export function DownloadButton({ snippet }: { snippet: Snippet }) {

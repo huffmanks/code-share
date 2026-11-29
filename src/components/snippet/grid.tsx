@@ -1,12 +1,13 @@
 import { ButtonIcon, LanguageIcon } from "@/components/preact-icons";
+import { downloadFile } from "@/components/snippet/download-file";
+import { formatRelativeTime } from "@/components/snippet/format-relative-time";
+import { getLanguagesInfo } from "@/components/snippet/languages";
 import Tabs from "@/components/snippet/tabs";
 import { borderColorVariants, colorVariants } from "@/lib/constants";
-import { downloadFile } from "@/lib/downloadFile";
-import { formatRelativeTime } from "@/lib/formatRelativeTime";
-import { getLanguagesInfo } from "@/lib/languages";
 import { getVariant } from "@/lib/utils";
 import styles from "@/styles/grid.module.css";
 import type { SnippetWithHtml } from "@/types";
+import { memo } from "preact/compat";
 
 export default function SnippetGrid({ snippets }: { snippets: SnippetWithHtml[] }) {
   return (
@@ -18,7 +19,7 @@ export default function SnippetGrid({ snippets }: { snippets: SnippetWithHtml[] 
   );
 }
 
-function SnippetCard({ snippet }: { snippet: SnippetWithHtml }) {
+const SnippetCard = memo(function SnippetCard({ snippet }: { snippet: SnippetWithHtml }) {
   const languages = getLanguagesInfo(snippet.data.fragments);
 
   const time = formatRelativeTime(snippet.data.updatedAt);
@@ -60,7 +61,7 @@ function SnippetCard({ snippet }: { snippet: SnippetWithHtml }) {
           {languages.map((languageInfo) => {
             const LanguageIconComponent = LanguageIcon[languageInfo.extension];
             return (
-              <div className={styles.language}>
+              <div className={styles.language} key={`grid_${languageInfo.label}`}>
                 {LanguageIconComponent && (
                   <LanguageIconComponent style={{ color: languageInfo.color }} />
                 )}
@@ -76,6 +77,7 @@ function SnippetCard({ snippet }: { snippet: SnippetWithHtml }) {
           {snippet.data.tags &&
             snippet.data.tags.map((tag: string, index: number) => (
               <div
+                key={`grid_${tag}-${index}`}
                 className="badge"
                 style={{
                   border: `1px solid ${getVariant(borderColorVariants, index)}`,
@@ -89,4 +91,4 @@ function SnippetCard({ snippet }: { snippet: SnippetWithHtml }) {
       <Tabs fragments={snippet.data.fragments} codeFragments={snippet.codeFragments} />
     </article>
   );
-}
+});

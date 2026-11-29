@@ -4,7 +4,7 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { getCollection } from "astro:content";
 
 import { borderColorVariants, colorVariants } from "@/lib/constants";
-import { generateHeadMeta } from "@/lib/generateHeadMeta";
+import { generateHeadMeta } from "@/lib/generate-head-meta";
 import { capitalize, getVariant, slugify } from "@/lib/utils";
 
 export async function getStaticPaths() {

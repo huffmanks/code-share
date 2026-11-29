@@ -1,4 +1,4 @@
-import { languageMap } from "@/lib/languages";
+import { languageMap } from "@/components/snippet/languages";
 import type { Fragment } from "@/types";
 
 export function downloadFile(fragment: Fragment) {
