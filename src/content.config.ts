@@ -17,6 +17,10 @@ const referenceGroupSchema = z.object({
   items: z.array(referenceItemSchema).min(1),
 });
 
+const updatedDateSchema = z
+  .date()
+  .transform((date) => new Date(date.getTime() + 5 * 60 * 60 * 1000));
+
 const referencesSchema = z.array(z.union([referenceItemSchema, referenceGroupSchema])).optional();
 
 export type References = z.infer<typeof referencesSchema>;
@@ -100,7 +104,7 @@ export const collections = {
       title: z.string().trim().min(1),
       description: z.string().trim().min(1),
       tags: z.array(z.string().trim().min(1)).min(1),
-      updatedAt: z.date(),
+      updatedAt: updatedDateSchema,
       fragments: z
         .array(
           z.object({
@@ -119,7 +123,7 @@ export const collections = {
     schema: z.object({
       title: z.string().trim().min(1),
       description: z.string().trim().min(1),
-      updatedAt: z.date(),
+      updatedAt: updatedDateSchema,
       groups: z
         .array(
           z.object({

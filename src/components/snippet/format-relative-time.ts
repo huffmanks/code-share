@@ -1,30 +1,22 @@
 export function formatRelativeTime(dateInput: string | Date): string {
-  const date = dateInput instanceof Date ? new Date(dateInput.getTime()) : new Date(dateInput);
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
+  const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
 
-  const parsedDate = new Date(date.setMinutes(date.getMinutes() + date.getTimezoneOffset()));
+  if (Number.isNaN(date.getTime())) return "";
 
-  const now = Date.now();
-  const diffInSeconds = Math.round((parsedDate.getTime() - now) / 1000);
+  const diff = (date.getTime() - Date.now()) / 1000;
   const rtf = new Intl.RelativeTimeFormat("en", { numeric: "always", style: "short" });
 
-  const units: { unit: Intl.RelativeTimeFormatUnit; seconds: number }[] = [
-    { unit: "year", seconds: 31536000 },
-    { unit: "month", seconds: 2592000 },
-    { unit: "week", seconds: 604800 },
-    { unit: "day", seconds: 86400 },
-    { unit: "hour", seconds: 3600 },
-    { unit: "minute", seconds: 60 },
-    { unit: "second", seconds: 1 },
-  ];
+  const units = [
+    ["year", 31536000],
+    ["month", 2592000],
+    ["week", 604800],
+    ["day", 86400],
+    ["hour", 3600],
+    ["minute", 60],
+    ["second", 1],
+  ] as const;
 
-  for (const { unit, seconds } of units) {
-    if (Math.abs(diffInSeconds) >= seconds || unit === "second") {
-      return rtf.format(Math.round(diffInSeconds / seconds), unit);
-    }
-  }
+  const [unit, seconds] = units.find(([, seconds]) => Math.abs(diff) >= seconds) ?? units[6];
 
-  return "";
+  return rtf.format(Math.round(diff / seconds), unit);
 }
