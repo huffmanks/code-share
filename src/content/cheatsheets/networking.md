@@ -157,8 +157,8 @@ groups:
             codeLang: ps1
             example: Disable-NetAdapter -Name Ethernet
             comment: Use Enable-NetAdapter to enable the interface.
-      - label: ""
-        description: ""
+      - label: "Show network interface info"
+        description: "Inspect wireless interface details and connection status."
         platforms:
           - os: ["macos"]
             code: sudo wdutil info

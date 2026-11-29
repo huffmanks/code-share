@@ -3,6 +3,43 @@ You are an expert data migration and content structuring assistant. Your task is
 ### Target Schema Reference
 
 ```ts
+const codeLanguages = [
+  "astro",
+  "bashrc",
+  "conf",
+  "config",
+  "cpp",
+  "css",
+  "env",
+  "go",
+  "html",
+  "java",
+  "js",
+  "json",
+  "jsx",
+  "md",
+  "mdx",
+  "php",
+  "ps1",
+  "py",
+  "rb",
+  "regex",
+  "rs",
+  "sh",
+  "sql",
+  "svelte",
+  "toml",
+  "ts",
+  "tsx",
+  "txt",
+  "vue",
+  "xml",
+  "yaml",
+  "yml",
+] as const;
+
+const codeLanguageSchema = z.enum(codeLanguages);
+
 const executionFields = z.object({
   /**
    * The primary code command or command pattern (e.g., `uname`, `docker compose exec <service_name> <command>`).
@@ -12,10 +49,16 @@ const executionFields = z.object({
    * - Do NOT put full walkthrough examples here; use the `example` field for that.
    */
   code: z.string().optional(),
+  secondaryCode: z
+    .object({
+      title: z.string().trim().min(1),
+      code: z.string().min(1),
+    })
+    .optional(),
   /**
    * The programming/scripting language of the code block (defaults to "sh").
    */
-  codeLang: z.string().default("sh").optional(),
+  codeLang: codeLanguageSchema.default("sh").optional(),
   /**
    * A complete, concrete real-world usage example showing the command in action with real values.
    *
@@ -39,8 +82,8 @@ const executionFields = z.object({
       steps: z
         .array(
           z.object({
-            find: z.string(),
-            replace: z.string(),
+            find: z.string().trim().min(1),
+            replace: z.string().trim().min(1),
           })
         )
         .min(1),
@@ -56,59 +99,61 @@ export const collections = {
   cheatsheets: defineCollection({
     loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/cheatsheets" }),
     schema: z.object({
-      title: z.string(),
-      description: z.string(),
-      updatedAt: z.coerce.string(),
+      title: z.string().trim().min(1),
+      description: z.string().trim().min(1),
+      updatedAt: z.date(),
       /**
        * High-level parent groupings of items (e.g., for Nano: "Navigation", "Selecting Text").
        */
-      groups: z.array(
-        z.object({
-          title: z.string(),
-          description: z.string(),
-          /**
-           * Optional syntax breakdown or visual blueprint (e.g., a cron schedule layout diagram).
-           */
-          syntax: z.string().optional(),
-          items: z
-            .array(
-              z.object({
-                /**
-                 * A short, platform-agnostic title for the action.
-                 *
-                 * **Hard Rules:**
-                 * - Must be 5 words or less.
-                 * - Never use concrete command code or tool names as labels (e.g., use `Service Status`, not `systemctl status`).
-                 * - Must never be identical or closely similar to the description.
-                 */
-                label: z.string(),
-                /**
-                 * A clean, concise description of what the action does (ideally under 15 words).
-                 *
-                 * **Rules:**
-                 * - If the source has inline keybindings or operational hints (e.g., "(use space to scroll)"),
-                 *   extract them out into the `comment` field instead of keeping them here.
-                 */
-                description: z.string().optional(),
-                ...executionFields.shape,
-                /**
-                 * Platform-specific variations. Use this if commands differ across OS
-                 * or if a command only exists on specific operating systems.
-                 */
-                platforms: z
-                  .array(
-                    z
-                      .object({
-                        os: z.array(z.enum(["macos", "linux", "windows"])).min(1),
-                      })
-                      .merge(executionFields)
-                  )
-                  .optional(),
-              })
-            )
-            .optional(),
-        })
-      ),
+      groups: z
+        .array(
+          z.object({
+            title: z.string().trim().min(1),
+            description: z.string().trim().min(1),
+            /**
+             * Optional syntax breakdown or visual blueprint (e.g., a cron schedule layout diagram).
+             */
+            syntax: z.string().optional(),
+            items: z
+              .array(
+                z.object({
+                  /**
+                   * A short, platform-agnostic title for the action.
+                   *
+                   * **Hard Rules:**
+                   * - Must be 5 words or less.
+                   * - Never use concrete command code or tool names as labels (e.g., use `Service Status`, not `systemctl status`).
+                   * - Must never be identical or closely similar to the description.
+                   */
+                  label: z.string().trim().min(1),
+                  /**
+                   * A clean, concise description of what the action does (ideally under 15 words).
+                   *
+                   * **Rules:**
+                   * - If the source has inline keybindings or operational hints (e.g., "(use space to scroll)"),
+                   *   extract them out into the `comment` field instead of keeping them here.
+                   */
+                  description: z.string().optional(),
+                  ...executionFields.shape,
+                  /**
+                   * Platform-specific variations. Use this if commands differ across OS
+                   * or if a command only exists on specific operating systems.
+                   */
+                  platforms: z
+                    .array(
+                      z
+                        .object({
+                          os: z.array(z.enum(["macos", "linux", "windows"])).min(1),
+                        })
+                        .extend(executionFields.shape)
+                    )
+                    .optional(),
+                })
+              )
+              .optional(),
+          })
+        )
+        .min(1),
     }),
   }),
 };

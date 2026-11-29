@@ -1,14 +1,13 @@
-export function formatRelativeTime(dateString: string) {
-  const date = new Date(dateString);
-  const parsedDate = new Date(date.setMinutes(date.getMinutes() + date.getTimezoneOffset()));
-
-  if (isNaN(parsedDate.getTime())) {
-    throw new Error(`Invalid date: ${dateString}`);
+export function formatRelativeTime(dateInput: string | Date): string {
+  const date = dateInput instanceof Date ? new Date(dateInput.getTime()) : new Date(dateInput);
+  if (Number.isNaN(date.getTime())) {
+    return "";
   }
+
+  const parsedDate = new Date(date.setMinutes(date.getMinutes() + date.getTimezoneOffset()));
 
   const now = Date.now();
   const diffInSeconds = Math.round((parsedDate.getTime() - now) / 1000);
-
   const rtf = new Intl.RelativeTimeFormat("en", { numeric: "always", style: "short" });
 
   const units: { unit: Intl.RelativeTimeFormatUnit; seconds: number }[] = [
@@ -26,4 +25,6 @@ export function formatRelativeTime(dateString: string) {
       return rtf.format(Math.round(diffInSeconds / seconds), unit);
     }
   }
+
+  return "";
 }

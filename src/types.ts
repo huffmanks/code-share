@@ -1,5 +1,7 @@
-import type { customIcons } from "@/lib/constants";
 import type { CollectionEntry } from "astro:content";
+
+import type { CodeLanguage } from "@/content.config";
+import type { customIcons } from "@/lib/constants";
 
 export type Snippet = CollectionEntry<"snippets">;
 export type Cheatsheet = CollectionEntry<"cheatsheets">;
@@ -9,7 +11,7 @@ export type IconName = (typeof customIcons)[number];
 export type Fragment = {
   filename: string;
   label: string;
-  language: string;
+  language: CodeLanguage;
   position: number;
   code: string;
 };

@@ -1,4 +1,5 @@
 import eslintPluginAstro from "eslint-plugin-astro";
+import { flat as mdxFlat } from "eslint-plugin-mdx";
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
@@ -30,12 +31,14 @@ export default defineConfig([
     },
     rules: typescriptRules,
   },
-
   {
     files: ["**/*.{ts,tsx,mts,cts}"],
     rules: typescriptRules,
   },
-
+  {
+    ...mdxFlat,
+    files: ["**/*.mdx"],
+  },
   globalIgnores([
     ".astro/**",
     "dist/**",
