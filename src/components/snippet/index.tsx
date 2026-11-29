@@ -11,17 +11,16 @@ import {
 import SnippetTable from "@/components/snippet/table";
 import styles from "@/styles/index.module.css";
 import type { SnippetWithHtml, SortDirection, SortField } from "@/types";
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useMemo, useRef, useState } from "preact/hooks";
 
 interface SnippetContainerProps {
   snippets: SnippetWithHtml[];
 }
 
 export default function SnippetContainer({ snippets }: SnippetContainerProps) {
-  const [initialized, setInitialized] = useState(false);
-  const [query, setQuery] = useState<QueryState>(() => getInitialQuery(""));
-  const [searchInput, setSearchInput] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [query, setQuery] = useState<QueryState>(() => getInitialQuery());
+  const [searchInput, setSearchInput] = useState(query.search);
+  const [debouncedSearch, setDebouncedSearch] = useState(query.search);
 
   const debounceTimer = useRef<number | undefined>(undefined);
 
@@ -140,17 +139,8 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
     updateUrl(nextQuery);
   }
 
-  useEffect(() => {
-    const initialQuery = getInitialQuery();
-
-    setQuery(initialQuery);
-    setSearchInput(initialQuery.search);
-    setDebouncedSearch(initialQuery.search);
-    setInitialized(true);
-  }, []);
-
   return (
-    <div style={{ visibility: initialized ? "visible" : "hidden" }}>
+    <div>
       <div className={styles.toolbar}>
         <div className={styles.search}>
           <label className="sr-only" htmlFor="snippet-search">
@@ -288,7 +278,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
           aria-live="polite"
           className={styles["snippet-length"]}
           style={{
-            visibility: initialized && formattedSnippets.length > 0 ? "visible" : "hidden",
+            visibility: formattedSnippets.length > 0 ? "visible" : "hidden",
           }}>
           {formattedSnippets.length} {formattedSnippets.length === 1 ? "snippet" : "snippets"}
           {query.search || query.language ? " found" : ""}
