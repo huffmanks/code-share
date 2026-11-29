@@ -108,7 +108,7 @@ const headMeta = generateHeadMeta({
               code={fragment.code}
               wrap
               preserveIndent
-              frame={fragment.language === "sh" ? "terminal" : "auto"}
+              frame="terminal"
               lang={fragment.language}
               title={`${fragment.filename}.${fragment.language}`}
             />
@@ -121,7 +121,7 @@ const headMeta = generateHeadMeta({
         code={snippet.data.fragments[0].code}
         wrap
         preserveIndent
-        frame={snippet.data.fragments[0].language === "sh" ? "terminal" : "auto"}
+        frame="terminal"
         lang={snippet.data.fragments[0].language}
         title={`${snippet.data.fragments[0].filename}.${snippet.data.fragments[0].language}`}
       />

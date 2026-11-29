@@ -14,7 +14,7 @@ const { fragment } = Astro.props;
   code={fragment.code}
   wrap
   preserveIndent
-  frame={fragment.language === "sh" ? "terminal" : "auto"}
+  frame="terminal"
   lang={fragment.language}
   title={`${fragment.filename}.${fragment.language}`}
 />
