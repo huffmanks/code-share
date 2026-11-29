@@ -14,6 +14,12 @@
   justify-content: end;
   flex-shrink: 0;
   gap: 15px;
+
+  .toolbar > & {
+    @media (max-width: 480px) {
+      flex-direction: column;
+    }
+  }
 }
 
 .toolbar-group > button {
