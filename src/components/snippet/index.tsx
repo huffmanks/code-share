@@ -6,12 +6,13 @@ import {
   buildSnippetSearchIndex,
   getInitialQuery,
   getSnippetSearchScore,
+  writeUrl,
   type QueryState,
 } from "@/components/snippet/search-snippets";
 import SnippetTable from "@/components/snippet/table";
 import styles from "@/styles/index.module.css";
-import type { SnippetWithHtml, SortDirection, SortField } from "@/types";
-import { useMemo, useRef, useState } from "preact/hooks";
+import type { SnippetWithHtml, SortField } from "@/types";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 
 interface SnippetContainerProps {
   snippets: SnippetWithHtml[];
@@ -21,15 +22,41 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
   const [query, setQuery] = useState<QueryState>(() => getInitialQuery());
   const [searchInput, setSearchInput] = useState(query.search);
   const [debouncedSearch, setDebouncedSearch] = useState(query.search);
-
   const debounceTimer = useRef<number | undefined>(undefined);
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    writeUrl(query);
+  }, [query]);
+
+  useEffect(() => {
+    function onPageShow(event: PageTransitionEvent) {
+      if (!event.persisted) return;
+      const next = getInitialQuery();
+      window.clearTimeout(debounceTimer.current);
+      setQuery(next);
+      setSearchInput(next.search);
+      setDebouncedSearch(next.search);
+    }
+
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+      window.clearTimeout(debounceTimer.current);
+    };
+  }, []);
 
   const searchIndex = useMemo(() => buildSnippetSearchIndex(snippets), [snippets]);
 
   const languageOptions = useMemo(() => {
     const fragments = snippets.flatMap((snippet) => snippet.data.fragments);
 
-    return getLanguagesInfo(fragments.sort((a, b) => a.language.localeCompare(b.language)));
+    return getLanguagesInfo([...fragments].sort((a, b) => a.language.localeCompare(b.language)));
   }, [snippets]);
 
   const formattedSnippets = useMemo(() => {
@@ -77,66 +104,27 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
       .map(({ snippet }) => snippet);
   }, [searchIndex, query.language, query.field, query.direction, debouncedSearch]);
 
+  function updateQuery<K extends keyof QueryState>(key: K, value: QueryState[K]) {
+    setQuery((prev) => ({ ...prev, [key]: value }));
+  }
+
   function handleSearch(value: string) {
     setSearchInput(value);
     updateQuery("search", value);
-
     window.clearTimeout(debounceTimer.current);
-
     if (!value) {
       setDebouncedSearch("");
       return;
     }
-
-    debounceTimer.current = window.setTimeout(() => {
-      setDebouncedSearch(value);
-    }, 150);
-  }
-
-  function updateUrl(nextQuery: QueryState) {
-    const params = new URLSearchParams(window.location.search);
-
-    const entries = Object.entries(nextQuery) as [keyof QueryState, string][];
-
-    for (const [key, value] of entries) {
-      if (value) {
-        params.set(key, value);
-      } else {
-        params.delete(key);
-      }
-    }
-
-    const searchParams = params.toString();
-
-    window.history.replaceState(
-      window.history.state,
-      "",
-      searchParams ? `${window.location.pathname}?${searchParams}` : window.location.pathname
-    );
-  }
-
-  function updateQuery<K extends keyof QueryState>(key: K, value: QueryState[K]) {
-    const nextQuery: QueryState = {
-      ...query,
-      [key]: value,
-    };
-
-    setQuery(nextQuery);
-    updateUrl(nextQuery);
+    debounceTimer.current = window.setTimeout(() => setDebouncedSearch(value), 150);
   }
 
   function handleSort(field: SortField) {
-    const direction: SortDirection =
-      query.field === field ? (query.direction === "asc" ? "desc" : "asc") : "asc";
-
-    const nextQuery: QueryState = {
-      ...query,
+    setQuery((prev) => ({
+      ...prev,
       field,
-      direction,
-    };
-
-    setQuery(nextQuery);
-    updateUrl(nextQuery);
+      direction: prev.field === field ? (prev.direction === "asc" ? "desc" : "asc") : "asc",
+    }));
   }
 
   return (
@@ -153,6 +141,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
             <input
               id="snippet-search"
               type="text"
+              autoComplete="off"
               placeholder="Search snippets..."
               value={searchInput}
 
@@ -179,6 +168,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
             <select
               name="language-filter"
               id="language-filter"
+              autoComplete="off"
               value={query.language}
               onChange={(event) =>
                 updateQuery("language", (event.currentTarget as HTMLSelectElement).value)
@@ -194,6 +184,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
           <div className={styles["toolbar-group"]}>
             <div role="group" aria-label="Sort snippet group">
               <button
+                type="button"
                 className="btn"
                 style={{
                   borderRight: 0,
@@ -212,6 +203,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
                 )}
               </button>
               <button
+                type="button"
                 className="btn"
                 style={{
                   borderLeft: 0,
@@ -233,6 +225,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
 
             <div role="group" aria-label="View toggle group">
               <button
+                type="button"
                 className="btn"
                 style={{
                   borderRight: 0,
@@ -245,6 +238,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
                 <ButtonIcon.grid />
               </button>
               <button
+                type="button"
                 className="btn"
                 style={{
                   borderLeft: 0,
@@ -257,6 +251,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
                 <ButtonIcon.list />
               </button>
               <button
+                type="button"
                 className="btn"
                 style={{
                   borderLeft: 0,

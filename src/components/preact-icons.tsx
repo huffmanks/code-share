@@ -100,11 +100,12 @@ export const LanguageIcon: Record<string, ({ style }: { style: CSSProperties }) 
       height="1em"
       viewBox="8 4 32 40"
       style={style}>
-      <g fill="none" stroke="currentColor" stroke-width="4">
+      <g fill="none" stroke="currentColor" strokeWidth="4">
         <path
-          stroke-linejoin="round"
-          d="M10 4h20l10 10v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path>
-        <path stroke-linecap="round" d="M18 18.008h12m-5.992 0V34"></path>
+          strokeLinejoin="round"
+          d="M10 4h20l10 10v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+        />
+        <path strokeLinecap="round" d="M18 18.008h12m-5.992 0V34" />
       </g>
     </svg>
   ),
@@ -130,8 +131,9 @@ export const LanguageIcon: Record<string, ({ style }: { style: CSSProperties }) 
       style={style}>
       <path
         fill="currentColor"
-        fill-rule="evenodd"
-        d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM3.527 11.85h-.893l-.823 1.439h-.036L.943 11.85H.012l1.227 1.983L0 15.85h.861l.853-1.415h.035l.85 1.415h.908l-1.254-1.992zm.954 3.999v-2.66h.038l.952 2.159h.516l.946-2.16h.038v2.661h.715V11.85h-.8l-1.14 2.596h-.025L4.58 11.85h-.806v3.999zm4.71-.674h1.696v.674H8.4V11.85h.791z"></path>
+        fillRule="evenodd"
+        d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM3.527 11.85h-.893l-.823 1.439h-.036L.943 11.85H.012l1.227 1.983L0 15.85h.861l.853-1.415h.035l.85 1.415h.908l-1.254-1.992zm.954 3.999v-2.66h.038l.952 2.159h.516l.946-2.16h.038v2.661h.715V11.85h-.8l-1.14 2.596h-.025L4.58 11.85h-.806v3.999zm4.71-.674h1.696v.674H8.4V11.85h.791z"
+      />
     </svg>
   ),
   yaml: ({ style }) => (
@@ -156,21 +158,22 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="48"
       height="48"
       viewBox="0 0 48 48"
+      aria-hidden="true"
       style={style}>
       <g fill="none">
         <path
           stroke="currentColor"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="4"
           d="M20 9h22M20 19h22M20 29h22M20 39h22M6 29h6L6 39h6"
         />
         <path fill="currentColor" d="M11 9H7l-.7 7h5.4z" />
         <path
           stroke="currentColor"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="4"
           d="m6 19l.3-3m5.7 3l-.3-3m0 0L11 9H7l-.7 7m5.4 0H6.3"
         />
       </g>
@@ -182,13 +185,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <path
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
         d="m3 16l4 4l4-4m-4 4V4m13 4h-5m0 2V6.5a2.5 2.5 0 0 1 5 0V10m-5 4h5l-5 6h5"
       />
     </svg>
@@ -199,13 +203,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <path
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
         d="m3 8l4-4l4 4M7 4v16M20 8h-5m0 2V6.5a2.5 2.5 0 0 1 5 0V10m-5 4h5l-5 6h5"
       />
     </svg>
@@ -216,13 +221,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <g
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2">
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2">
         <path d="M8 2v4m8-4v4" />
         <rect width="18" height="18" x="3" y="4" rx="2" />
         <path d="M3 10h18" />
@@ -235,13 +241,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <g
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2">
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2">
         <path d="m14 18l4 4l4-4M16 2v4m2 8v8" />
         <path d="M21 11.354V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.343M3 10h18M8 2v4" />
       </g>
@@ -253,13 +260,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <g
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2">
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2">
         <path d="m14 18l4-4l4 4M16 2v4m2 16v-8" />
         <path d="M21 11.343V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9M3 10h18M8 2v4" />
       </g>
@@ -271,13 +279,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <g
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2">
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2">
         <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
         <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
       </g>
@@ -289,13 +298,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <g
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2">
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2">
         <path d="M12 13v8l-4-4m4 4l4-4" />
         <path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284" />
       </g>
@@ -307,13 +317,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <path
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
         d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
       />
     </svg>
@@ -324,13 +335,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <g
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2">
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2">
         <rect width="7" height="7" x="3" y="3" rx="1" />
         <rect width="7" height="7" x="14" y="3" rx="1" />
         <rect width="7" height="7" x="14" y="14" rx="1" />
@@ -344,13 +356,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <path
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
         d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13"
       />
     </svg>
@@ -361,13 +374,14 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <path
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
         d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"
       />
     </svg>
@@ -378,28 +392,36 @@ export const ButtonIcon: Record<string, ({ style }: { style?: CSSProperties }) =
       width="24"
       height="24"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       style={style}>
       <g
         fill="none"
         stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2">
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2">
         <circle cx="12" cy="12" r="10" />
         <path d="M12 6v6l4 2" />
       </g>
     </svg>
   ),
   search: ({ style }) => (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style={style}>
-      <path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"></path>
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      style={style}>
+      <path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" />
     </svg>
   ),
   close: ({ style }) => (
-    <svg width="1em" height="1em" viewBox="0 0 32 32" style={style}>
+    <svg width="1em" height="1em" viewBox="0 0 32 32" aria-hidden="true" style={style}>
       <path
         fill="currentColor"
-        d="M17.414 16L26 7.414L24.586 6L16 14.586L7.414 6L6 7.414L14.586 16L6 24.586L7.414 26L16 17.414L24.586 26L26 24.586z"></path>
+        d="M17.414 16L26 7.414L24.586 6L16 14.586L7.414 6L6 7.414L14.586 16L6 24.586L7.414 26L16 17.414L24.586 26L26 24.586z"
+      />
     </svg>
   ),
 };

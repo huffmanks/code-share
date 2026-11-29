@@ -86,19 +86,42 @@ export interface QueryState {
   view: ToggleView;
 }
 
-export function getInitialQuery(
-  search = typeof window !== "undefined" ? window.location.search : ""
-): QueryState {
-  const params = new URLSearchParams(search);
+export const DEFAULT_QUERY: QueryState = {
+  search: "",
+  language: "",
+  field: "title",
+  direction: "asc",
+  view: "grid",
+};
+
+export function getInitialQuery(): QueryState {
+  if (typeof window === "undefined") return DEFAULT_QUERY;
+
+  const params = new URLSearchParams(window.location.search);
   const field = params.get("field");
   const direction = params.get("direction");
   const view = params.get("view");
 
   return {
-    search: params.get("search") || "",
-    language: params.get("language") || "",
-    field: field === "updatedAt" ? "updatedAt" : "title",
-    direction: direction === "desc" ? "desc" : "asc",
-    view: view === "list" || view === "table" ? view : "grid",
+    search: params.get("search") ?? DEFAULT_QUERY.search,
+    language: params.get("language") ?? DEFAULT_QUERY.language,
+    field: field === "updatedAt" ? "updatedAt" : DEFAULT_QUERY.field,
+    direction: direction === "desc" ? "desc" : DEFAULT_QUERY.direction,
+    view: view === "list" || view === "table" ? view : DEFAULT_QUERY.view,
   };
+}
+
+export function writeUrl(query: QueryState) {
+  const params = new URLSearchParams();
+
+  for (const key of Object.keys(query) as (keyof QueryState)[]) {
+    if (query[key] !== DEFAULT_QUERY[key]) params.set(key, query[key]);
+  }
+
+  const qs = params.toString();
+  const next = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+
+  if (next !== window.location.pathname + window.location.search) {
+    window.history.replaceState(window.history.state, "", next);
+  }
 }
