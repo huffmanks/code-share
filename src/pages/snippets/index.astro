@@ -99,5 +99,5 @@ const headMeta = generateHeadMeta({
     next: false,
     pagefind: false,
   }}>
-  <SnippetContainer client:only="preact" snippets={snippets} />
+  <SnippetContainer client:load snippets={snippets} />
 </StarlightPage>

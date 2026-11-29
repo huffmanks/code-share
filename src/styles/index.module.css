@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 
   @media (max-width: 1024px) {
     flex-direction: column;
@@ -88,9 +88,9 @@
 }
 
 .empty-state {
-  padding: 2rem 1rem;
+  padding: 0 1rem 2rem;
   text-align: center;
-  color: var(--sl-color-gray-2);
+  color: var(--sl-color-gray-3);
 }
 
 .select-wrapper {
@@ -130,4 +130,9 @@ select:focus-within {
   background-color: rgb(39, 39, 42);
   color: var(--sl-color-accent-high);
   cursor: pointer;
+}
+
+.snippet-length {
+  margin-bottom: 1rem;
+  color: var(--sl-color-gray-3);
 }
