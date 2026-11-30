@@ -210,71 +210,72 @@ export default defineConfig({
           items: [
             {
               label: "cron",
-              link: "cheatsheets/cron",
+              link: "cheatsheets/cron/",
             },
             {
               label: "docker",
-              link: "cheatsheets/docker",
+              link: "cheatsheets/docker/",
             },
             {
               label: "ffmpeg",
-              link: "cheatsheets/ffmpeg",
+              link: "cheatsheets/ffmpeg/",
             },
             {
               label: "git",
-              link: "cheatsheets/git",
+              link: "cheatsheets/git/",
             },
             {
               label: "golang",
-              link: "cheatsheets/golang",
+              link: "cheatsheets/golang/",
             },
             {
               label: "jq",
-              link: "cheatsheets/jq",
+              link: "cheatsheets/jq/",
             },
             {
               label: "markdown",
-              link: "cheatsheets/markdown",
+              link: "cheatsheets/markdown/",
             },
             {
               label: "nano",
-              link: "cheatsheets/nano",
+              link: "cheatsheets/nano/",
             },
             {
               label: "networking",
-              link: "cheatsheets/networking",
+              link: "cheatsheets/networking/",
             },
             {
               label: "pdf",
-              link: "cheatsheets/pdf",
+              link: "cheatsheets/pdf/",
             },
             {
               label: "postgresql",
-              link: "cheatsheets/postgresql",
+              link: "cheatsheets/postgresql/",
             },
             {
               label: "python",
-              link: "cheatsheets/python",
+              link: "cheatsheets/python/",
             },
             {
               label: "regex",
-              link: "cheatsheets/regex",
+              link: "cheatsheets/regex/",
             },
             {
               label: "terminal",
-              link: "cheatsheets/terminal",
+              link: "cheatsheets/terminal/",
             },
             {
               label: "vim",
-              link: "cheatsheets/vim",
+              link: "cheatsheets/vim/",
             },
           ],
         },
         {
           label: "Snippets",
-          link: "snippets",
+          link: "snippets/",
           attrs: {
             class: "sidebar-link",
+            "data-astro-prefetch": "false",
           },
         },
       ],

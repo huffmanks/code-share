@@ -119,9 +119,13 @@ export function writeUrl(query: QueryState) {
   }
 
   const qs = params.toString();
-  const next = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
 
-  if (next !== window.location.pathname + window.location.search) {
+  const pathname = window.location.pathname.endsWith("/")
+    ? window.location.pathname
+    : `${window.location.pathname}/`;
+  const next = qs ? `${pathname}?${qs}` : pathname;
+
+  if (next !== pathname + window.location.search) {
     window.history.replaceState(window.history.state, "", next);
   }
 }

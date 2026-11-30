@@ -9,33 +9,35 @@ hero:
     file: ../../assets/logo.svg
   actions:
     - text: Linux
-      link: /guides/linux
+      link: /guides/linux/
       icon: linux
       variant: secondary
     - text: macOS
-      link: /guides/macos
+      link: /guides/macos/
       icon: apple
       variant: secondary
     - text: Docker
-      link: /guides/docker
+      link: /guides/docker/
       icon: '<svg aria-hidden="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle;--sl-icon-size: 1.5rem;"><use href="/icons.svg#docker-icon"></use></svg>'
       variant: secondary
     - text: Android
-      link: /guides/android
+      link: /guides/android/
       icon: '<svg aria-hidden="true" aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display:inline-block;vertical-align:middle;--sl-icon-size: 1.5rem;"><use href="/icons.svg#android-icon"></use></svg>'
       variant: secondary
     - text: Windows
-      link: /guides/windows
+      link: /guides/windows/
       icon: '<svg aria-hidden="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle;--sl-icon-size: 1.5rem;"><use href="/icons.svg#windows-icon"></use></svg>'
       variant: secondary
     - text: Cheatsheets
-      link: /cheatsheets
+      link: /cheatsheets/
       icon: '<svg aria-hidden="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle;--sl-icon-size: 1.5rem;"><use href="/icons.svg#cheatsheet-icon"></use></svg>'
       variant: secondary
     - text: Snippets
-      link: /snippets
+      link: /snippets/
       icon: '<svg aria-hidden="true" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="display:inline-block;vertical-align:middle;--sl-icon-size: 1.5rem;"><use href="/icons.svg#snippet-icon"></use></svg>'
       variant: secondary
+      attrs:
+        data-astro-prefetch: "false"
 ---
 
 import { CardGrid } from "@astrojs/starlight/components";
@@ -46,25 +48,25 @@ import Icon from "@/components/icon.astro";
 ## Next steps
 
 <CardGrid stagger>
-  <Card href="/guides/linux" title="Linux" icon="linux-icon">
+  <Card href="/guides/linux/" title="Linux" icon="linux-icon">
     Getting started guides with Linux.
   </Card>
-  <Card href="/guides/macos" title="macOS" icon="apple-icon">
+  <Card href="/guides/macos/" title="macOS" icon="apple-icon">
     Getting started guides with macOS.
   </Card>
-  <Card href="/guides/docker" title="Docker" icon="docker-icon">
+  <Card href="/guides/docker/" title="Docker" icon="docker-icon">
     Getting started guides with Docker.
   </Card>
-  <Card href="/guides/android" title="Android" icon="android-icon">
+  <Card href="/guides/android/" title="Android" icon="android-icon">
     Getting started guides with Android.
   </Card>
-  <Card href="/guides/windows" title="Windows" icon="windows-icon">
+  <Card href="/guides/windows/" title="Windows" icon="windows-icon">
     Getting started guides with Windows.
   </Card>
-  <Card href="/cheatsheets" title="Cheatsheets" icon="cheatsheet-icon">
+  <Card href="/cheatsheets/" title="Cheatsheets" icon="cheatsheet-icon">
     A collection of cheatsheets.
   </Card>
-  <Card href="/snippets" title="Snippets" icon="snippet-icon">
+  <Card href="/snippets/" title="Snippets" icon="snippet-icon" prefetch={false}>
     A collection of code snippets.
   </Card>
 </CardGrid>

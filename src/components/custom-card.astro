@@ -6,13 +6,14 @@ interface Props {
   title: string;
   href: string;
   icon: IconName;
+  prefetch?: boolean;
 }
 
-const { href, title, icon } = Astro.props;
+const { href, title, icon, prefetch = true } = Astro.props;
 ---
 
 <article class="card" style="padding: 0px">
-  <a class="link" href={href} title={title}>
+  <a class="link" href={href} title={title} data-astro-prefetch={prefetch ? undefined : "false"}>
     <h2 class="title sl-flex">
       {icon && <Icon name={icon} class="icon" width="1em" height="1em" />}
       <span set:html={title} />

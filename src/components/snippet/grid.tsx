@@ -49,7 +49,7 @@ const SnippetCard = memo(function SnippetCard({ snippet }: { snippet: SnippetWit
               <ButtonIcon.download />
             </button>
             <a
-              href={`/snippets/${snippet.id}`}
+              href={`/snippets/${snippet.id}/`}
               className="btn"
               style={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }}>
               <ButtonIcon.external />

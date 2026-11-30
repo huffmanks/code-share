@@ -31,7 +31,7 @@ function TableRow({ snippet }: { snippet: SnippetWithHtml }) {
 
   return (
     <>
-      <tr className="snippet-row" onClick={() => navigate(`/snippets/${snippet.id}`)}>
+      <tr className="snippet-row" onClick={() => navigate(`/snippets/${snippet.id}/`)}>
         <td className="truncate" style={{ maxWidth: 200 }}>
           {snippet.data.title}
         </td>

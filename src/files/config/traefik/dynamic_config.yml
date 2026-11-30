@@ -31,12 +31,6 @@ http:
       entryPoints: ["websecure"]
       middlewares: ["pocket-id-auth"]
 
-    router-arcane:
-      rule: "Host(`arcane.{{BASE_SUB_DOMAIN_VAR}}`)"
-      service: service-arcane
-      entryPoints: ["websecure"]
-      middlewares: ["hsts-header"]
-
     router-echo-link:
       rule: "Host(`echo.{{BASE_SUB_DOMAIN_VAR}}`)"
       service: service-echo-link
@@ -73,11 +67,6 @@ http:
       loadBalancer:
         servers:
           - url: "{{SERVER_IP_VAR}}:8080"
-
-    service-arcane:
-      loadBalancer:
-        servers:
-          - url: "{{SERVER_IP_VAR}}:3552"
 
     service-echo-link:
       loadBalancer:
