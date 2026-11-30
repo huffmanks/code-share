@@ -182,6 +182,15 @@ A firewall is your first line of defense against unauthorized access. Installing
       code={`sudo ufw allow from {{SUBNET_VAR}} to any port 53`}
     />
 
+    Allow local network devices to access the AdGuard Home web interface.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 8080`}
+    />
+
 7.  ### Samba (optional)
 
     Allow Samba UDP ports (NetBIOS).

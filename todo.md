@@ -8,9 +8,7 @@
 
 ## Docs
 
-### Global
-
-- [ ] Auto update lastUpdated frontmatter.
+- [ ] Add <Aside /> or <LinkCard /> components throughout docker/linux programs and link to ufw rules to apply for the service.
 
 ### Linux
 

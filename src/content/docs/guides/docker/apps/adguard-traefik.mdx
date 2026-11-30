@@ -1,7 +1,7 @@
 ---
-title: Traefik
+title: AdGuard Home & Traefik
 description: Configure AdGuard Home, Traefik, Keepalived and Pocket ID for a self-hosted DNS proxy.
-lastUpdated: 2026-09-24 10:25:16
+lastUpdated: 2026-11-29 20:15:59
 references:
   - heading: Traefik
     items:
@@ -39,13 +39,26 @@ tableOfContents:
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
 import { adguardSetupLink, serverIp, setupUrl, virtualIp } from "@/lib/mdx-constants";
-import { Aside, Code, FileTree, LinkCard, Steps } from "@astrojs/starlight/components";
-import dockerCompose from "/src/files/compose/traefik.yml?raw";
+import {
+  Aside,
+  Code,
+  FileTree,
+  LinkCard,
+  Steps,
+  TabItem,
+  Tabs,
+} from "@astrojs/starlight/components";
+
+import baseComposeYml from "/src/files/compose/adguard-traefik.yml?raw";
+import backupSyncComposeYml from "/src/files/compose/adguard-traefik_backup-sync.yml?raw";
+import masterSyncComposeYml from "/src/files/compose/adguard-traefik_master-sync.yml?raw";
 import adguardConfigYml from "/src/files/config/adguard/AdGuardHome.yaml?raw";
-import keepalivedConfig from "/src/files/config/keepalived/keepalived.conf?raw";
+import backupKeepalivedConfig from "/src/files/config/keepalived/backup_keepalived.conf?raw";
+import masterKeepalivedConfig from "/src/files/config/keepalived/master_keepalived.conf?raw";
 import dynamicConfigYml from "/src/files/config/traefik/dynamic_config.yml?raw";
 import traefikConfigYml from "/src/files/config/traefik/traefik.yml?raw";
-import env from "/src/files/env/traefik.env?raw";
+import baseEnv from "/src/files/env/adguard-traefik.env?raw";
+import masterSyncEnv from "/src/files/env/adguard-traefik_master-sync.env?raw";
 
 <p>{frontmatter.description}</p>
 
@@ -71,8 +84,7 @@ import env from "/src/files/env/traefik.env?raw";
     - conf
       - AdGuardHome.yaml (\*)
     - work/
-  - keepalived
-    - keepalived.conf
+  - keepalived.conf
 
 </FileTree>
 
@@ -85,7 +97,7 @@ import env from "/src/files/env/traefik.env?raw";
     ### Make directories
 
     ```sh wrap preserveIndent
-    mkdir -p {{DOCKER_PATH_VAR}}/dns-proxy/traefik/{config,letsencrypt} {{DOCKER_PATH_VAR}}/dns-proxy/pocket-id/data {{DOCKER_PATH_VAR}}/dns-proxy/adguard/{conf,work} {{DOCKER_PATH_VAR}}/dns-proxy/keepalived && cd {{DOCKER_PATH_VAR}}/traefik
+    mkdir -p {{DOCKER_PATH_VAR}}/dns-proxy/traefik/{config,letsencrypt} {{DOCKER_PATH_VAR}}/dns-proxy/pocket-id/data {{DOCKER_PATH_VAR}}/dns-proxy/adguard/{conf,work} && cd {{DOCKER_PATH_VAR}}/traefik
     ```
 
     ### compose.yml
@@ -94,7 +106,27 @@ import env from "/src/files/env/traefik.env?raw";
     nano compose.yml
     ```
 
-    <Code lang="yml" title="compose.yml" wrap preserveIndent code={dockerCompose} />
+    <Tabs syncKey="adguard-traefik-compose">
+
+                        <TabItem label="Standalone">
+
+                                <Code lang="yml" title="compose.yml" wrap preserveIndent code={baseComposeYml} />
+
+                        </TabItem>
+
+                        <TabItem label="Master sync">
+
+                                <Code lang="yml" title="compose.yml" wrap preserveIndent code={masterSyncComposeYml} />
+
+                        </TabItem>
+
+                        <TabItem label="Backup sync">
+
+                                <Code lang="yml" title="compose.yml" wrap preserveIndent code={backupSyncComposeYml} />
+
+                        </TabItem>
+
+    </Tabs>
 
     ### Cloudflare API token
 
@@ -106,11 +138,35 @@ import env from "/src/files/env/traefik.env?raw";
 
     ### .env
 
-    ```sh
-    nano .env
-    ```
+    <Tabs syncKey="adguard-traefik-compose">
 
-    <Code lang="dotenv" title=".env" wrap preserveIndent code={env} />
+                        <TabItem label="Standalone">
+
+                                ```sh
+                                nano .env
+                                ```
+
+                                <Code lang="dotenv" title=".env" wrap preserveIndent code={baseEnv} />
+
+                        </TabItem>
+
+                        <TabItem label="Master sync">
+
+                                ```sh
+                                nano .env
+                                ```
+
+                                <Code lang="dotenv" title=".env" wrap preserveIndent code={masterSyncEnv} />
+
+                        </TabItem>
+
+                        <TabItem label="Backup sync">
+
+                                _Skip to next step._
+
+                        </TabItem>
+
+    </Tabs>
 
 2.  ## Traefik
 
@@ -165,17 +221,35 @@ import env from "/src/files/env/traefik.env?raw";
 
 4.  ## keepalived.conf
 
-    ```sh
-    nano ./keepalived/keepalived.conf
-    ```
+    <Tabs syncKey="adguard-traefik-compose">
 
-    <Code
-      lang="yml"
-      title="./keepalived/keepalived.conf"
-      wrap
-      preserveIndent
-      code={keepalivedConfig}
-    />
+                        <TabItem label="Standalone">
+
+                                _Skip to next step._
+
+                        </TabItem>
+
+                        <TabItem label="Master sync">
+
+                                ```sh
+                                nano ./keepalived.conf
+                                ```
+
+                                <Code lang="yml" title="./keepalived.conf" wrap preserveIndent code={masterKeepalivedConfig} />
+
+                        </TabItem>
+
+                        <TabItem label="Backup sync">
+
+                                ```sh
+                                nano ./keepalived.conf
+                                ```
+
+                                <Code lang="yml" title="./keepalived.conf" wrap preserveIndent code={backupKeepalivedConfig} />
+
+                        </TabItem>
+
+    </Tabs>
 
 5.  ## Miscellaneous (optional)
 

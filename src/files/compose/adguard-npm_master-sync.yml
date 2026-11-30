@@ -7,6 +7,12 @@ services:
       - ./adguard/work:/opt/adguardhome/work
       - ./adguard/conf:/opt/adguardhome/conf
     network_mode: host
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
 
   adguardhome-sync:
     image: ghcr.io/bakito/adguardhome-sync:latest
@@ -21,6 +27,10 @@ services:
       REPLICA_PASSWORD: ${REPLICA_PASSWORD}
       CRON: "*/10 * * * *"
       RUN_ON_START: "true"
+    restart: unless-stopped
+    depends_on:
+      adguard:
+        condition: service_healthy
 
   npm:
     image: "jc21/nginx-proxy-manager:latest"
@@ -38,18 +48,12 @@ services:
     container_name: keepalived
     restart: unless-stopped
     network_mode: host
+    depends_on:
+      adguard:
+        condition: service_healthy
     cap_add:
       - NET_ADMIN
       - NET_BROADCAST
       - NET_RAW
     volumes:
-      # optional
-      - ./keepalived/keepalived.conf:/etc/keepalived/keepalived.conf:ro
-    environment:
-      - KEEPALIVED_STATE=MASTER # MASTER | BACKUP
-      - KEEPALIVED_INTERFACE=enp3s0 # eth0 | enp3s0 | wlan0
-      - KEEPALIVED_VIRTUAL_ROUTER_ID=51
-      - KEEPALIVED_PRIORITY=101
-      - KEEPALIVED_UNICAST_PEERS={{CLIENT_IP_VAR}} # Peers/other devices
-      - KEEPALIVED_VIRTUAL_IPS={{VIRTUAL_IP_VAR}}/24
-      - KEEPALIVED_PASSWORD=${KEEPALIVED_PASSWORD}
+      - ./keepalived.conf:/etc/keepalived/keepalived.conf:ro

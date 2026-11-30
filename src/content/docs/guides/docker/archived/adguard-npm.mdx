@@ -1,7 +1,7 @@
 ---
-title: Nginx Proxy Manager
+title: AdGuard Home & Nginx Proxy Manager
 description: "Access your home services via a secure URL from anywhere in the world. This guide covers setting up AdGuard Home for custom DNS, Nginx Proxy Manager for wildcard SSL certificates via Cloudflare and Tailscale for a zero-config VPN mesh."
-lastUpdated: 2026-09-23 10:56:51
+lastUpdated: 2026-11-29 20:15:49
 tableOfContents:
   maxHeadingLevel: 5
 references:
@@ -24,10 +24,13 @@ import {
   virtualIp,
 } from "@/lib/mdx-constants";
 import { Code, LinkCard, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
-import composeYml from "/src/files/compose/nginx-proxy-manager.yml?raw";
-import composeWithSyncYml from "/src/files/compose/nginx-proxy-manager_sync.yml?raw";
-import keepalivedConfig from "/src/files/config/keepalived/keepalived.conf?raw";
-import env from "/src/files/env/nginx-proxy-manager.env?raw";
+
+import baseComposeYml from "/src/files/compose/adguard-npm.yml?raw";
+import backupSyncComposeYml from "/src/files/compose/adguard-npm_backup-sync.yml?raw";
+import masterSyncComposeYml from "/src/files/compose/adguard-npm_master-sync.yml?raw";
+import backupKeepalivedConfig from "/src/files/config/keepalived/backup_keepalived.conf?raw";
+import masterKeepalivedConfig from "/src/files/config/keepalived/master_keepalived.conf?raw";
+import masterSyncEnv from "/src/files/env/adguard-npm_master-sync.env?raw";
 
 <p>{frontmatter.description}</p>
 
@@ -62,7 +65,7 @@ import env from "/src/files/env/nginx-proxy-manager.env?raw";
         1. ### Make directory
 
                 ```sh wrap preserveIndent
-                mkdir -p {{DOCKER_PATH_VAR}}/dns-proxy && cd {{DOCKER_PATH_VAR}}/dns-proxy
+                mkdir -p {{DOCKER_PATH_VAR}}/dns-proxy/adguard/{conf,work} && cd {{DOCKER_PATH_VAR}}/dns-proxy
                 ```
 
         2. ### compose.yml
@@ -71,31 +74,45 @@ import env from "/src/files/env/nginx-proxy-manager.env?raw";
                 nano compose.yml
                 ```
 
-                <Tabs syncKey="nginx-proxy-manager-compose">
+                <Tabs syncKey="adguard-npm-compose">
 
                         <TabItem label="Standalone">
 
-                                <Code lang="yml" title="compose.yml" wrap preserveIndent code={composeYml} />
+                                <Code lang="yml" title="compose.yml" wrap preserveIndent code={baseComposeYml} />
 
                         </TabItem>
 
-                        <TabItem label="With sync">
+                        <TabItem label="Master sync">
 
-                                <Code lang="yml" title="compose.yml" wrap preserveIndent code={composeWithSyncYml} />
+                                <Code lang="yml" title="compose.yml" wrap preserveIndent code={masterSyncComposeYml} />
 
                                 ```sh
                                 nano .env
                                 ```
 
-                                <Code lang="dotenv" title=".env" wrap preserveIndent code={env} />
+                                <Code lang="dotenv" title=".env" wrap preserveIndent code={masterSyncEnv} />
 
-                               **keepalived.conf (Optional)**
+                               **keepalived.conf**
 
                                 ```sh wrap
-                                mkdir -p ./keepalived && nano ./keepalived/keepalived.conf
+                                nano ./keepalived.conf
                                 ```
 
-                                <Code lang="dotenv" title="./keepalived/keepalived.conf" wrap preserveIndent code={keepalivedConfig} />
+                                <Code lang="ini" title="./keepalived.conf" wrap preserveIndent code={masterKeepalivedConfig} />
+
+                        </TabItem>
+
+                        <TabItem label="Backup sync">
+
+                                <Code lang="yml" title="compose.yml" wrap preserveIndent code={backupSyncComposeYml} />
+
+                               **keepalived.conf**
+
+                                ```sh wrap
+                                nano ./keepalived.conf
+                                ```
+
+                                <Code lang="ini" title="./keepalived.conf" wrap preserveIndent code={backupKeepalivedConfig} />
 
                         </TabItem>
 
@@ -151,9 +168,11 @@ import env from "/src/files/env/nginx-proxy-manager.env?raw";
                 - **Listen interface:** Select `All interfaces`.
                 - **Port:** Change to `8080`.
 
+                _If this is a backup AdGuard Home server, you can skip the following steps._
+
                 <br />
 
-        2. ### DNS rewrites
+        2. ### DNS rewrites (optional)
 
                 - Go to <a class="link" href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a> or <a class="link" href={adguardAdminLink} target="_blank" rel="noopener">{adguardAdminLink}</a>
                 - Go to Filters > **DNS Rewrites**.
@@ -180,7 +199,6 @@ import env from "/src/files/env/nginx-proxy-manager.env?raw";
                           https://raw.githubusercontent.com/huffmanks/code-share/refs/heads/main/src/files/config/adguard/blocklist.txt
                           ```
 
-
                 <br />
 
         4. ### General settings (optional)
@@ -199,7 +217,6 @@ import env from "/src/files/env/nginx-proxy-manager.env?raw";
                         - **Upstream DNS servers**.
 
                                 ```txt
-                                https://dns.quad9.net/dns-query
                                 https://dns.cloudflare.com/dns-query
                                 https://dns.adguard-dns.com/dns-query
                                 ```

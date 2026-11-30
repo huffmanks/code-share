@@ -53,35 +53,6 @@ services:
       - ./adguard/conf:/opt/adguardhome/conf
     network_mode: host
 
-  adguardhome-sync:
-    container_name: adguardhome-sync
-    image: ghcr.io/bakito/adguardhome-sync:latest
-    command: run
-    environment:
-      ORIGIN_URL: ${ORIGIN_URL}
-      ORIGIN_USERNAME: ${ORIGIN_USERNAME}
-      ORIGIN_PASSWORD: ${ORIGIN_PASSWORD}
-      REPLICA_URL: ${REPLICA_URL}
-      REPLICA_USERNAME: ${REPLICA_USERNAME}
-      REPLICA_PASSWORD: ${REPLICA_PASSWORD}
-      CRON: "*/10 * * * *"
-      RUN_ON_START: "true"
-    networks:
-      - proxy
-    restart: unless-stopped
-
-  keepalived:
-    container_name: keepalived
-    image: osixia/keepalived:latest
-    network_mode: host
-    cap_add:
-      - NET_ADMIN
-      - NET_BROADCAST
-      - NET_RAW
-    volumes:
-      - ./keepalived/keepalived.conf:/etc/keepalived/keepalived.conf:ro
-    restart: unless-stopped
-
 networks:
   proxy:
     name: proxy
