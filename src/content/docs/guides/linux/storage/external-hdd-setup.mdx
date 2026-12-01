@@ -1,6 +1,8 @@
 ---
 title: External HDD setup
-description: Step-by-step guide to partition, format and auto-mount an external drive with GPT and exFAT for use across Windows, macOS and Linux.
+description:
+  Step-by-step guide to partition, format and auto-mount an external drive with GPT and exFAT for
+  use across Windows, macOS and Linux.
 lastUpdated: 2025-12-21 01:24:46
 ---
 
@@ -70,25 +72,29 @@ import { Code, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
 1.  ### Identify mounted drives
 
-    The first step is to identify the drives that are currently mounted on your system. This will help you locate the external HDD and determine where it’s currently mounted, if at all.
+    The first step is to identify the drives that are currently mounted on your system. This will
+    help you locate the external HDD and determine where it’s currently mounted, if at all.
 
     <Code lang="sh" code={`lsblk`} />
 
 2.  ### Obtain drive UUID
 
-    Each drive in Linux has a unique identifier called the UUID. This step shows you how to obtain the UUID of your external HDD, which will be used for reliable mounting.
+    Each drive in Linux has a unique identifier called the UUID. This step shows you how to obtain
+    the UUID of your external HDD, which will be used for reliable mounting.
 
     <Code lang="sh" code={`sudo blkid /dev/sda1`} />
 
 3.  ### Create a mount point
 
-    A mount point is a directory where your external HDD will be accessed. In this step, you’ll create a directory that will serve as the location for your drive’s mount.
+    A mount point is a directory where your external HDD will be accessed. In this step, you’ll
+    create a directory that will serve as the location for your drive’s mount.
 
     <Code lang="sh" code={`sudo mkdir -p {{EXTERNAL_HDD_PATH_VAR}}`} />
 
 4.  ### Change ownership of mount point
 
-    After creating the mount point, it's important to set the appropriate ownership and permissions for the directory. This ensures that the user or group can access the external HDD properly.
+    After creating the mount point, it's important to set the appropriate ownership and permissions
+    for the directory. This ensures that the user or group can access the external HDD properly.
 
     <Code
       lang="sh"
@@ -99,13 +105,16 @@ import { Code, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
 5.  ### Modify fstab for auto-mount
 
-    The /etc/fstab file controls how filesystems are mounted during system boot. This step shows you how to modify fstab to automatically mount your external HDD every time the system starts.
+    The /etc/fstab file controls how filesystems are mounted during system boot. This step shows you
+    how to modify fstab to automatically mount your external HDD every time the system starts.
 
     <Code lang="sh" code={`sudo nano /etc/fstab`} />
 
 6.  ### Add mount entry to fstab
 
-    You’ll add a new line to the fstab file, <u>below other entries</u>, to specify how your external HDD should be mounted. This entry ensures the drive is automatically mounted at boot time using its UUID.
+    You’ll add a new line to the fstab file, <u>below other entries</u>, to specify how your
+    external HDD should be mounted. This entry ensures the drive is automatically mounted at boot
+    time using its UUID.
 
     <Code
       lang="sh"
@@ -115,7 +124,8 @@ import { Code, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
 7.  ### Unmount external HDD
 
-    Before making permanent changes, unmount the drive to ensure it’s safely disconnected from the system. This step avoids any potential data corruption while you edit configuration files.
+    Before making permanent changes, unmount the drive to ensure it’s safely disconnected from the
+    system. This step avoids any potential data corruption while you edit configuration files.
 
     <Code lang="sh" code={`sudo umount /dev/sda1`} />
 

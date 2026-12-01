@@ -1,6 +1,8 @@
 ---
 title: docker
-description: CLI commands to build, run, manage containers, images, networks, volumes, compose, security, and swarm.
+description:
+  CLI commands to build, run, manage containers, images, networks, volumes, compose, security, and
+  swarm.
 updatedAt: 2026-09-20 19:31:36
 groups:
   - title: Containers

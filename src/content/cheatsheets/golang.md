@@ -1,6 +1,8 @@
 ---
 title: golang
-description: Go basics covering variables, control flow, collections, functions, structs, error handling, and concurrency.
+description:
+  Go basics covering variables, control flow, collections, functions, structs, error handling, and
+  concurrency.
 updatedAt: 2026-09-20 20:17:03
 groups:
   - title: Basic Types & Variables

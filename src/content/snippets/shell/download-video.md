@@ -1,6 +1,8 @@
 ---
 title: Download video
-description: Download an HLS video stream from an M3U8 playlist and save it as an MP4 without re-encoding the video or audio.
+description:
+  Download an HLS video stream from an M3U8 playlist and save it as an MP4 without re-encoding the
+  video or audio.
 tags: ["download", "ffmpeg", "hls", "m3u8", "stream", "video"]
 updatedAt: 2026-08-21 16:08:58
 fragments:

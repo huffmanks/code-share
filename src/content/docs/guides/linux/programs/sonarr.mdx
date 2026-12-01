@@ -1,6 +1,8 @@
 ---
 title: Sonarr
-description: Sonarr is a PVR for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new episodes of your favorite shows and will grab, sort and rename them.
+description:
+  Sonarr is a PVR for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new
+  episodes of your favorite shows and will grab, sort and rename them.
 lastUpdated: 2025-08-19 14:48:35
 references:
   - href: https://sonarr.tv/#downloads-linux-ubuntu
@@ -51,7 +53,8 @@ import { Steps } from "@astrojs/starlight/components";
 
 3.  ## Set folder group and permissions
 
-    Change group ownership of your `Videos` directory and restrict access so only members of the group can read/write:
+    Change group ownership of your `Videos` directory and restrict access so only members of the
+    group can read/write:
 
     ```sh preserveIndent wrap
     sudo chgrp -R media /home/{{USERNAME_VAR}}/Videos

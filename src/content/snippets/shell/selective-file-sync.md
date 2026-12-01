@@ -1,6 +1,8 @@
 ---
 title: Selective file sync
-description: Scripts for finding files by name, building transfer lists and syncing matched files to another system.
+description:
+  Scripts for finding files by name, building transfer lists and syncing matched files to another
+  system.
 tags: ["bash", "files", "rsync", "shell", "utils"]
 updatedAt: 2026-06-13 18:04:20
 fragments:

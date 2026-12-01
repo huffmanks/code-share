@@ -1,6 +1,8 @@
 ---
 title: Add user to group
-description: Manage user group membership and permissions to ensure proper access control over directories and files.
+description:
+  Manage user group membership and permissions to ensure proper access control over directories and
+  files.
 tags: ["chmod", "chown", "permissions", "usermod"]
 updatedAt: 2025-03-25 19:16:06
 fragments:

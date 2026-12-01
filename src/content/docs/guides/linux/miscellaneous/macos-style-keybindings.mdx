@@ -13,7 +13,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 - **Option (⌥):** Maps to Alt, including word-by-word cursor navigation.
 - **Terminal:** `CMD+C` and `CMD+V` handle copy and paste without requiring Shift.
 - **Spotlight:** `CMD+Space` opens the GNOME Activities overview and search.
-- **Screenshots:** `CMD+Shift+3`, `CMD+Shift+4` and `CMD+Shift+5` provide familiar screenshot shortcuts.
+- **Screenshots:** `CMD+Shift+3`, `CMD+Shift+4` and `CMD+Shift+5` provide familiar screenshot
+  shortcuts.
 
 ---
 
@@ -100,7 +101,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
    _This is a compatibility workaround for the Debian-packaged extension._
 
-   Add your GNOME Shell major version to the `shell-version` array. For example, if your version is 48.1, add `"48"`.
+   Add your GNOME Shell major version to the `shell-version` array. For example, if your version is
+   48.1, add `"48"`.
 
    <Code
      lang="json"
@@ -124,7 +126,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
 6. ## macOS-style spotlight
 
-   Since Command maps to Control, configure GNOME to use `CTRL+Space` to open the Activities overview.
+   Since Command maps to Control, configure GNOME to use `CTRL+Space` to open the Activities
+   overview.
 
    <Code
      lang="sh"
@@ -149,7 +152,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
    <Code lang="sh" wrap preserveIndent code={`sudo journalctl -u keyd -b`} />
 
-   After editing your keyd configuration, reload it and restart the application mapper to apply the changes.
+   After editing your keyd configuration, reload it and restart the application mapper to apply the
+   changes.
 
    <Code
      lang="sh"

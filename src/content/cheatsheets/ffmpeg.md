@@ -1,6 +1,7 @@
 ---
 title: ffmpeg
-description: Comprehensive media conversion, video/audio encoding, filtering, and streaming command reference.
+description:
+  Comprehensive media conversion, video/audio encoding, filtering, and streaming command reference.
 updatedAt: 2026-09-20 19:42:44
 groups:
   - title: Basic Usage & Inspection
@@ -57,7 +58,8 @@ groups:
         code: ffmpeg -i <input_file> -c copy <output_file>
         example: ffmpeg -i input.mkv -c copy output.mp4
   - title: Audio Processing & Compression
-    description: Comprehensive audio filtering, extraction, track management, and compression commands.
+    description:
+      Comprehensive audio filtering, extraction, track management, and compression commands.
     items:
       - label: Compress Audio AAC
         description: Compresses audio using AAC codec at a specific bitrate.

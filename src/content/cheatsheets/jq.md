@@ -1,10 +1,12 @@
 ---
 title: jq
-description: Syntax for filtering, mapping, transforming, and restructuring JSON data from the command line.
+description:
+  Syntax for filtering, mapping, transforming, and restructuring JSON data from the command line.
 updatedAt: 2026-09-20 19:58:08
 groups:
   - title: Basic Extraction & Formatting
-    description: Essential commands to format, pretty-print, extract keys, and work with raw text or indices.
+    description:
+      Essential commands to format, pretty-print, extract keys, and work with raw text or indices.
     items:
       - label: Pretty Print JSON
         description: Formats JSON with indentation for human-readable output.

@@ -11,7 +11,9 @@ groups:
         codeLang: "sh"
         code: "psql -U <username> -d <database_name>"
         example: "psql -U postgres -d my_database"
-        comment: "Replace <username> with your PostgreSQL user and <database_name> with your desired database."
+        comment:
+          "Replace <username> with your PostgreSQL user and <database_name> with your desired
+          database."
   - title: Permissions
     description: Commands for managing user roles and permissions in PostgreSQL.
     items:
@@ -36,7 +38,8 @@ groups:
       - label: Grant table privileges
         description: "Grants specific privileges on all tables in a schema."
         codeLang: "sql"
-        code: "GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA <schema_name> TO <username>;"
+        code:
+          "GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA <schema_name> TO <username>;"
         example: "GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO john_doe;"
         comment: "Replace public with the target schema if needed."
       - label: Grant role to a user
@@ -74,7 +77,8 @@ groups:
         description: "Lists all databases in PostgreSQL."
         codeLang: "sh"
         code: "\\l"
-        comment: "You can also use SELECT database_name FROM pg_database; for a more detailed output."
+        comment:
+          "You can also use SELECT database_name FROM pg_database; for a more detailed output."
   - title: Schema Management
     description: Commands related to managing schemas in PostgreSQL.
     items:

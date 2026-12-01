@@ -13,13 +13,15 @@ groups:
         description: Amend the most recent commit without changing its message.
         code: git commit --amend --no-edit
       - label: Force Push Safely
-        description: Force push changes safely, ensuring no unexpected remote updates are overwritten.
+        description:
+          Force push changes safely, ensuring no unexpected remote updates are overwritten.
         code: git push origin main --force-with-lease
   - title: Undoing Changes
     description: Fixing mistakes or rolling back changes when things go sideways.
     items:
       - label: Reset Hard to Commit
-        description: Undo changes in your working directory and reset to a specific commit. No turning back!
+        description:
+          Undo changes in your working directory and reset to a specific commit. No turning back!
         code: git reset --hard abc123
       - label: Revert File Changes
         description: Revert changes in a file to the last committed state.
@@ -31,7 +33,9 @@ groups:
         description: Apply changes from a specific commit to your current branch.
         code: git cherry-pick xyz789
       - label: View Reference Log
-        description: See a history of all your local git actions, including resets and checkouts, to recover lost work.
+        description:
+          See a history of all your local git actions, including resets and checkouts, to recover
+          lost work.
         code: git reflog
   - title: Branching & Merging
     description: Managing different versions of your project simultaneously.
@@ -49,7 +53,9 @@ groups:
         description: Combine changes from another branch into your current one.
         code: git merge feature-xyz
       - label: Rebase Branch
-        description: Integrate changes from one branch into another by reapplying commits. Useful for cleaning up history before merging.
+        description:
+          Integrate changes from one branch into another by reapplying commits. Useful for cleaning
+          up history before merging.
         code: git rebase main
       - label: Delete Merged Branch
         description: Delete a branch if it is already merged.
@@ -67,7 +73,8 @@ groups:
         description: Download changes from a remote repository without merging them.
         code: git fetch origin
       - label: Pull Remote Changes
-        description: Download changes from a remote repository and merge them into your current branch.
+        description:
+          Download changes from a remote repository and merge them into your current branch.
         code: git pull origin main
       - label: Push to Remote
         description: Upload changes from your local repository to a remote one.

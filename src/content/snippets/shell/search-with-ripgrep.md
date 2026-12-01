@@ -1,6 +1,7 @@
 ---
 title: Search with ripgrep
-description: Search source files with ripgrep using globs, context, hidden files and output redirection.
+description:
+  Search source files with ripgrep using globs, context, hidden files and output redirection.
 tags: ["grep", "ripgrep", "search"]
 updatedAt: 2026-11-28 19:11:34
 fragments:

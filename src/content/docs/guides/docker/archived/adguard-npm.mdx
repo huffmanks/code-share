@@ -1,7 +1,10 @@
 ---
 title: AdGuard Home & Nginx Proxy Manager
-description: "Access your home services via a secure URL from anywhere in the world. This guide covers setting up AdGuard Home for custom DNS, Nginx Proxy Manager for wildcard SSL certificates via Cloudflare and Tailscale for a zero-config VPN mesh."
-lastUpdated: 2026-11-29 20:15:49
+description:
+  "Access your home services via a secure URL from anywhere in the world. This guide covers setting
+  up AdGuard Home for custom DNS, Nginx Proxy Manager for wildcard SSL certificates via Cloudflare
+  and Tailscale for a zero-config VPN mesh."
+lastUpdated: 2026-12-01 16:26:24
 tableOfContents:
   maxHeadingLevel: 5
 references:
@@ -23,11 +26,20 @@ import {
   serverIp,
   virtualIp,
 } from "@/lib/mdx-constants";
-import { Code, LinkCard, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+import {
+  Aside,
+  Code,
+  FileTree,
+  LinkCard,
+  Steps,
+  TabItem,
+  Tabs,
+} from "@astrojs/starlight/components";
 
 import baseComposeYml from "/src/files/compose/adguard-npm.yml?raw";
 import backupSyncComposeYml from "/src/files/compose/adguard-npm_backup-sync.yml?raw";
 import masterSyncComposeYml from "/src/files/compose/adguard-npm_master-sync.yml?raw";
+import adguardConfigYml from "/src/files/config/adguard/AdGuardHome.yaml?raw";
 import backupKeepalivedConfig from "/src/files/config/keepalived/backup_keepalived.conf?raw";
 import masterKeepalivedConfig from "/src/files/config/keepalived/master_keepalived.conf?raw";
 import masterSyncEnv from "/src/files/env/adguard-npm_master-sync.env?raw";
@@ -45,6 +57,20 @@ import masterSyncEnv from "/src/files/env/adguard-npm_master-sync.env?raw";
 
 ---
 
+### Directory structure
+
+<FileTree>
+
+- root
+  - compose.yml (\*)
+  - adguard
+    - conf
+      - AdGuardHome.yaml (\*)
+    - work/
+  - keepalived.conf
+
+</FileTree>
+
 <br />
 
 <Steps>
@@ -59,7 +85,29 @@ import masterSyncEnv from "/src/files/env/adguard-npm_master-sync.env?raw";
       rel="noopener noreferrer"
     />
 
-2.  ## Docker
+2.  ## Initial setup
+
+        ### Check firewall rules
+
+        <Aside type="note">
+                Enable these ufw rules for <a href="/guides/linux/security/#local-dns-server">AdGuard Home</a> and <a href="/guides/linux/security/#http-and-https">HTTP and HTTPS</a>.
+        </Aside>
+
+        ### Disable the stub listener
+
+        ```sh
+        sudo nano /etc/systemd/resolved.conf
+        ```
+
+        Set `DNSStubListener=no`
+
+        ### Restart systemd-resolved
+
+        ```sh
+        sudo systemctl restart systemd-resolved
+        ```
+
+3.  ## Docker
 
         Deploy AdGuard Home and Nginx Proxy Manager as containerized services for network filtering and reverse proxying.
 
@@ -123,21 +171,13 @@ import masterSyncEnv from "/src/files/env/adguard-npm_master-sync.env?raw";
 
                 <br />
 
-        3. ### Fix port conflict (53)
-
-                #### Disable the stub listener
+        3.  ### AdGuardHome.yaml
 
                 ```sh
-                sudo nano /etc/systemd/resolved.conf
+                nano ./adguard/conf/AdGuardHome.yaml
                 ```
 
-                Set `DNSStubListener=no`
-
-                #### Restart systemd-resolved
-
-                ```sh
-                sudo systemctl restart systemd-resolved
-                ```
+                <Code lang="yml" title="./adguard/conf/AdGuardHome.yaml" wrap preserveIndent code={adguardConfigYml} />
 
         4. ### Start container
 
@@ -147,7 +187,7 @@ import masterSyncEnv from "/src/files/env/adguard-npm_master-sync.env?raw";
 
         </Steps>
 
-3.  ## Cloudflare
+4.  ## Cloudflare
 
         Generate a scoped API token to automate DNS record management and SSL certificate validation.
 
@@ -155,109 +195,6 @@ import masterSyncEnv from "/src/files/env/adguard-npm_master-sync.env?raw";
         - **Create Token:** Use the `Edit zone DNS template`.
         - **Permissions:** Select `Zone` | `DNS` | `Edit`.
         - **Zone Resources:** Select `Include` | `Specific zone` | `your-domain.tld`.
-
-        <br />
-
-4.  ## AdGuard Home
-
-        Complete the initial web setup to manage network-wide DNS filtering and security rules.
-
-        <Steps>
-
-        1. ### Initial setup
-
-                - Go to <a class="link" href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a> or <a class="link" href={adguardSetupLink} target="_blank" rel="noopener">{adguardSetupLink}</a>
-                - Admin Web Interface.
-                - **Listen interface:** Select `All interfaces`.
-                - **Port:** Change to `8080`.
-
-                _If this is a backup AdGuard Home server, you can skip the following steps._
-
-                <br />
-
-        2. ### DNS rewrites (optional)
-
-                - Go to <a class="link" href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a> or <a class="link" href={adguardAdminLink} target="_blank" rel="noopener">{adguardAdminLink}</a>
-                - Go to Filters > **DNS Rewrites**.
-                - Click **Add DNS rewrite**.
-                - **Domain name:** `*.lan.your-domain.tld`.
-                - **IP address:** Enter your device IP <code>{serverIp}</code> or virtual IP <code>{virtualIp}</code>.
-
-                <br />
-
-        3. ### Blocklists (optional)
-
-                1. Preconfigured list
-                        - Go to Filters > DNS Blocklists > **Add Blocklist:** `Choose from the list`.
-                                - [x] AdGuard DNS filter
-                                - [x] AdAway Default Blocklist
-                                - [x] HaGeZi's Pro++ Blocklist
-                                - [x] OISD Blocklist Small
-                                - [x] OISD Blocklist Big
-                                - [x] HaGeZi's Samsung Tracker Blocklist
-                2. Custom list
-                        - Go to Filters > DNS Blocklists > **Add Blocklist:** `Add a custom list`.
-                        - **Name:** Enter a name.
-                        - ```txt wrap title="URL"
-                          https://raw.githubusercontent.com/huffmanks/code-share/refs/heads/main/src/files/config/adguard/blocklist.txt
-                          ```
-
-                <br />
-
-        4. ### General settings (optional)
-
-                - Go to Settings > **General Settings**.
-                        - [x] Use AdGuard `browsing security` web service.
-                        - [x] Use AdGuard `parental control` web service.
-                        - [x] Use `Safe Search`.
-
-                <br />
-
-        5. ### DNS settings (optional)
-
-                - Go to Settings > **DNS settings**.
-
-                        - **Upstream DNS servers**.
-
-                                ```txt
-                                https://dns.cloudflare.com/dns-query
-                                https://dns.adguard-dns.com/dns-query
-                                ```
-                                - Enter the **DNS providers** above.
-                                - Click `apply`.
-                                <br />
-
-                        - **DNS server configuration**.
-                                - [x] Enable DNSSEC.
-                                - Click `save`.
-                                <br />
-
-                        - Access Settings > **Allowed clients**.
-
-                                ```txt
-                                100.64.0.0/10
-                                {{SUBNET_VAR}}
-                                ```
-                                - Add **Tailscale and device IP ranges** above.
-                                - Leave blank to allow all.
-                                - Click `Save configuration`.
-
-                <br />
-
-        5. ### Filters (optional)
-
-                - Go to Filters > **Custom filtering rules**.
-
-                        ```txt wrap
-                        @@||tailscale.com^
-                        @@||tailscale.io^
-                        @@||log.tailscale.io^
-                        ||*.church^$denyallow=host.church|life.church|online.church,badfilter
-                        ```
-                        - Add **domains** to allow.
-                        - Click `Apply`.
-
-        </Steps>
 
         <br />
 

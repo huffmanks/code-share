@@ -1,10 +1,11 @@
 ---
 title: NFS
-description: Setup guide for sharing files over a local network using NFS between Linux and Unix-like systems.
-lastUpdated: 2026-03-22 18:22:48
+description:
+  Setup guide for sharing files over a local network using NFS between Linux and Unix-like systems.
+lastUpdated: 2026-12-01 17:02:19
 ---
 
-import { Code, Steps } from "@astrojs/starlight/components";
+import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
 <p>{frontmatter.description}</p>
 
@@ -44,16 +45,11 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
     <Code lang="sh" code={`sudo exportfs -ra`} />
 
-4.  ### Allow through firewall (optional)
+4.  ### Check firewall rules
 
-    Open the NFS port to allow access from the specified client IP.
-
-    <Code
-      lang="sh"
-      preserveIndent
-      wrap
-      code={`sudo ufw allow from {{CLIENT_IP_VAR}} to any port nfs`}
-    />
+    <Aside type="note">
+      Enable these ufw rules for <a href="/guides/linux/security/#nfs">NFS</a>.
+    </Aside>
 
 </Steps>
 
@@ -102,7 +98,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
 5.  ### Unmount
 
-    Unmount the shared directory. The `-l` (lazy) flag defers unmounting until the directory is no longer in use.
+    Unmount the shared directory. The `-l` (lazy) flag defers unmounting until the directory is no
+    longer in use.
 
     <Code lang="sh" code={`sudo umount -l {{NFS_MOUNT_VAR}}`} />
 

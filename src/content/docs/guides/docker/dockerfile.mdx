@@ -1,6 +1,9 @@
 ---
 title: Dockerfile
-description: A Dockerfile is a script that contains a set of instructions to automate the creation of Docker container images. It defines the base image, dependencies, configurations and commands needed to build and run an application inside a container.
+description:
+  A Dockerfile is a script that contains a set of instructions to automate the creation of Docker
+  container images. It defines the base image, dependencies, configurations and commands needed to
+  build and run an application inside a container.
 lastUpdated: 2025-08-18 11:08:59
 references:
   - href: https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile
@@ -156,7 +159,9 @@ docker stop my-running-app
 
 ## Buildx
 
-If you need to build an image for a different CPU architecture (e.g., ARM on an x86 machine), you can use Docker buildx. Buildx supports multi-platform builds and allows you to cross-compile images. This ensures your image can run on multiple architectures without needing native hardware.
+If you need to build an image for a different CPU architecture (e.g., ARM on an x86 machine), you
+can use Docker buildx. Buildx supports multi-platform builds and allows you to cross-compile images.
+This ensures your image can run on multiple architectures without needing native hardware.
 
 ### Enable buildx
 
@@ -192,7 +197,8 @@ docker buildx build --platform linux/amd64,linux/arm64,linux/arm/v7 -t my-docker
 
 ## Example Dockerfile
 
-This Dockerfile leverages multi-stage builds, dependency caching and a non-root user to create a secure, lightweight and efficient container.
+This Dockerfile leverages multi-stage builds, dependency caching and a non-root user to create a
+secure, lightweight and efficient container.
 
 ```dockerfile title=Dockerfile wrap preserveIndent
 # Stage 1: Build
@@ -238,9 +244,11 @@ CMD ["node", "server.js"]
    - The final stage only includes the necessary files, reducing image size.
 
 2. ### Dependency caching
-   - `npm ci --only=production` ensures reproducibility and avoids unnecessary package installations.
+   - `npm ci --only=production` ensures reproducibility and avoids unnecessary package
+     installations.
    - Copying `package.json` before other files allows Docker to cache dependencies efficiently.
 
 3. ### Security enhancements
-   - **Non-root user:** Runs the container with a dedicated user instead of `root`, reducing attack vectors.
+   - **Non-root user:** Runs the container with a dedicated user instead of `root`, reducing attack
+     vectors.
    - **Minimal base image:** Uses `node:20-alpine` to keep the image small and secure.

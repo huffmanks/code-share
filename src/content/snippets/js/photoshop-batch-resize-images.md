@@ -1,6 +1,7 @@
 ---
 title: Photoshop batch resize images
-description: Batch resize images to a specific canvas size, centers them and exports them as a png or jpg.
+description:
+  Batch resize images to a specific canvas size, centers them and exports them as a png or jpg.
 tags: ["batch", "images", "photoshop"]
 updatedAt: 2026-01-21 12:22:43
 fragments:

@@ -1,6 +1,8 @@
 ---
 title: networking
-description: Common networking commands for interfaces, ports, DNS, routing, firewalls and connectivity troubleshooting.
+description:
+  Common networking commands for interfaces, ports, DNS, routing, firewalls and connectivity
+  troubleshooting.
 updatedAt: 2026-10-15 12:10:00
 groups:
   - title: Most Used
@@ -73,7 +75,8 @@ groups:
             codeLang: ps1
             example: Resolve-DnsName example.com
       - label: Trace the route to a host
-        description: Show the network hops toward a destination; missing hops may simply ignore probes.
+        description:
+          Show the network hops toward a destination; missing hops may simply ignore probes.
         platforms:
           - os: ["macos"]
             code: traceroute <host>
@@ -192,7 +195,8 @@ groups:
           - os: ["windows"]
             code: pktmon start --capture
             codeLang: ps1
-            comment: Run pktmon stop to stop the capture. Use pktmon help for additional capture options.
+            comment:
+              Run pktmon stop to stop the capture. Use pktmon help for additional capture options.
   - title: Firewall
     description: Inspect firewall status and manage inbound traffic rules.
     items:
@@ -215,10 +219,13 @@ groups:
             code: /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate
             codeLang: sh
       - label: Show Windows firewall profiles
-        description: Display enabled state and default inbound and outbound actions for each profile.
+        description:
+          Display enabled state and default inbound and outbound actions for each profile.
         platforms:
           - os: ["windows"]
-            code: Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, DefaultOutboundAction
+            code:
+              Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction,
+              DefaultOutboundAction
             codeLang: ps1
       - label: Allow incoming traffic
         description: Add a rule allowing incoming TCP traffic on a specific port.
@@ -229,9 +236,13 @@ groups:
             example: sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
             comment: This changes the active iptables rules and may not persist after reboot.
           - os: ["windows"]
-            code: New-NetFirewallRule -DisplayName "Allow Port <port>" -Direction Inbound -Protocol TCP -LocalPort <port> -Action Allow
+            code:
+              New-NetFirewallRule -DisplayName "Allow Port <port>" -Direction Inbound -Protocol TCP
+              -LocalPort <port> -Action Allow
             codeLang: ps1
-            example: New-NetFirewallRule -DisplayName "Allow Port 22" -Direction Inbound -Protocol TCP -LocalPort 22 -Action Allow
+            example:
+              New-NetFirewallRule -DisplayName "Allow Port 22" -Direction Inbound -Protocol TCP
+              -LocalPort 22 -Action Allow
       - label: Block incoming traffic
         description: Add a rule blocking incoming TCP traffic on a specific port.
         platforms:
@@ -241,9 +252,13 @@ groups:
             example: sudo iptables -A INPUT -p tcp --dport 80 -j DROP
             comment: This changes the active iptables rules and may not persist after reboot.
           - os: ["windows"]
-            code: New-NetFirewallRule -DisplayName "Block Port <port>" -Direction Inbound -Protocol TCP -LocalPort <port> -Action Block
+            code:
+              New-NetFirewallRule -DisplayName "Block Port <port>" -Direction Inbound -Protocol TCP
+              -LocalPort <port> -Action Block
             codeLang: ps1
-            example: New-NetFirewallRule -DisplayName "Block Port 80" -Direction Inbound -Protocol TCP -LocalPort 80 -Action Block
+            example:
+              New-NetFirewallRule -DisplayName "Block Port 80" -Direction Inbound -Protocol TCP
+              -LocalPort 80 -Action Block
   - title: Routing
     description: Inspect the routing table and add or remove static routes.
     items:
@@ -268,9 +283,12 @@ groups:
             codeLang: sh
             example: sudo ip route add {{SUBNET_VAR}} via {{GATEWAY_IP_ADDRESS_VAR}}
           - os: ["windows"]
-            code: New-NetRoute -DestinationPrefix <subnet> -NextHop <gateway> -InterfaceAlias <iface>
+            code:
+              New-NetRoute -DestinationPrefix <subnet> -NextHop <gateway> -InterfaceAlias <iface>
             codeLang: ps1
-            example: New-NetRoute -DestinationPrefix {{SUBNET_VAR}} -NextHop {{GATEWAY_IP_ADDRESS_VAR}} -InterfaceAlias Ethernet
+            example:
+              New-NetRoute -DestinationPrefix {{SUBNET_VAR}} -NextHop {{GATEWAY_IP_ADDRESS_VAR}}
+              -InterfaceAlias Ethernet
   - title: nmap
     description: Network discovery, port scanning and service identification.
     items:

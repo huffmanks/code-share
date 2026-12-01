@@ -1,6 +1,8 @@
 ---
 title: Configure network
-description: This process configures your server to use Netplan and systemd-resolved to manage both ethernet and Wi-Fi connections through a single, unified configuration file.
+description:
+  This process configures your server to use Netplan and systemd-resolved to manage both ethernet
+  and Wi-Fi connections through a single, unified configuration file.
 lastUpdated: 2026-09-23 10:39:16
 ---
 
@@ -17,7 +19,8 @@ import { Code, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
     <Code lang="sh" wrap preserveIndent code={`lspci -nnk | grep -iA 3 net`} />
 
-    If the network controller says **“Broadcom”** and **“BCM43xx”**, install the drivers below; otherwise, skip to step 2.
+    If the network controller says **“Broadcom”** and **“BCM43xx”**, install the drivers below;
+    otherwise, skip to step 2.
 
     <Tabs syncKey="network-driver">
 
@@ -94,7 +97,8 @@ import { Code, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
     <Code lang="sh" code={`sudo reboot`} />
 
-    Verify the driver is active by running `ip link`. A wireless interface, typically `wlan0`, should now appear in the list.
+    Verify the driver is active by running `ip link`. A wireless interface, typically `wlan0`,
+    should now appear in the list.
 
 2.  ## Install and enable wpa_supplicant
 

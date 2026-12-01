@@ -6,12 +6,19 @@
   "bracketSameLine": true,
   "singleAttributePerLine": false,
   "trailingComma": "es5",
+  "proseWrap": "always",
   "plugins": ["prettier-plugin-astro"],
   "overrides": [
     {
       "files": "*.astro",
       "options": {
         "parser": "astro"
+      }
+    },
+    {
+      "files": ["*.md", "*.mdx"],
+      "options": {
+        "tabWidth": 2
       }
     }
   ]

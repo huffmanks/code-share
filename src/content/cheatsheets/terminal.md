@@ -45,7 +45,8 @@ groups:
           - os: [macos, linux]
             code: pkill <process-name>
             example: pkill chrome
-            comment: Matches process names, not app display names. Add -i for case-insensitive matching.
+            comment:
+              Matches process names, not app display names. Add -i for case-insensitive matching.
           - os: [windows]
             code: Stop-Process -Name <process-name>
             codeLang: ps1
@@ -58,9 +59,13 @@ groups:
             example: pkill -if chrome
             comment: Add -i for case-insensitive matching. May match multiple processes.
           - os: [windows]
-            code: Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*<search-term>*" } | ForEach-Object { Stop-Process -Id $_.ProcessId }
+            code:
+              Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*<search-term>*"
+              } | ForEach-Object { Stop-Process -Id $_.ProcessId }
             codeLang: ps1
-            example: Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*chrome*" } | ForEach-Object { Stop-Process -Id $_.ProcessId }
+            example:
+              Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*chrome*" } |
+              ForEach-Object { Stop-Process -Id $_.ProcessId }
             comment: May match multiple processes; access to command lines can be restricted.
       - label: Force terminate processes
         description: Force-stop processes that do not terminate normally.

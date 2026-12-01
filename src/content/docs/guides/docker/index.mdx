@@ -1,6 +1,11 @@
 ---
 title: Docker
-description: Installing Docker on a Debian-based Linux system is a straightforward process, but ensuring that all dependencies, keyrings and configurations are correctly set up is crucial for a smooth installation. This guide walks you through the steps needed to install Docker, add users to the Docker group and finalize the setup for managing containers on your Debian system. By the end of this guide, your system will be fully ready to run Docker containers efficiently and securely.
+description:
+  Installing Docker on a Debian-based Linux system is a straightforward process, but ensuring that
+  all dependencies, keyrings and configurations are correctly set up is crucial for a smooth
+  installation. This guide walks you through the steps needed to install Docker, add users to the
+  Docker group and finalize the setup for managing containers on your Debian system. By the end of
+  this guide, your system will be fully ready to run Docker containers efficiently and securely.
 lastUpdated: 2025-07-26 16:40:50
 references:
   - href: https://docs.docker.com/desktop/setup/install/mac-install
@@ -40,9 +45,20 @@ import { Code, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
 ## Docker Desktop
 
-Docker Desktop is the recommended way to run Docker on <a href={frontmatter.references[0].href} target="_blank" rel="noopener">macOS</a> and <a href={frontmatter.references[1].href} target="_blank" rel="noopener">Windows</a>, as it provides an easy-to-use interface and built-in tools for managing containers.
+Docker Desktop is the recommended way to run Docker on
 
-For Linux, Docker Desktop is not required. Instead, you can install the Docker Engine (see below) directly, which provides all the necessary functionality without the additional overhead of Docker Desktop.
+<a href={frontmatter.references[0].href} target="_blank" rel="noopener">
+  macOS
+</a>
+and
+<a href={frontmatter.references[1].href} target="_blank" rel="noopener">
+  Windows
+</a>
+, as it provides an easy-to-use interface and built-in tools for managing containers.
+
+For Linux, Docker Desktop is not required. Instead, you can install the Docker Engine (see below)
+directly, which provides all the necessary functionality without the additional overhead of Docker
+Desktop.
 
 ---
 
@@ -54,19 +70,23 @@ For Linux, Docker Desktop is not required. Instead, you can install the Docker E
 
 1. #### Install required dependencies
 
-   Before installing Docker, ensure your system has all the necessary dependencies. This step installs packages that are essential for Docker to function properly on Debian Linux.
+   Before installing Docker, ensure your system has all the necessary dependencies. This step
+   installs packages that are essential for Docker to function properly on Debian Linux.
 
    <Code lang="sh" code={`sudo apt install ca-certificates curl -y`} />
 
 2. #### Install required keyrings
 
-   Docker requires keyrings to authenticate the software packages during installation. This step ensures that your system has the appropriate keyrings installed to verify Docker’s official package sources.
+   Docker requires keyrings to authenticate the software packages during installation. This step
+   ensures that your system has the appropriate keyrings installed to verify Docker’s official
+   package sources.
 
    <Code lang="sh" wrap preserveIndent code={`sudo install -m 0755 -d /etc/apt/keyrings`} />
 
 3. #### Add Docker GPG key
 
-   Add the official Docker GPG key to your system’s keyring. This ensures that packages you download are verified as authentic and from the trusted Docker repositories.
+   Add the official Docker GPG key to your system’s keyring. This ensures that packages you download
+   are verified as authentic and from the trusted Docker repositories.
 
    <Code
      lang="sh"
@@ -77,13 +97,16 @@ For Linux, Docker Desktop is not required. Instead, you can install the Docker E
 
 4. #### Change file permission
 
-   Modify the file permissions to ensure Docker's configuration files and directories are properly accessible. This step is essential for maintaining system security and ensuring Docker operates smoothly.
+   Modify the file permissions to ensure Docker's configuration files and directories are properly
+   accessible. This step is essential for maintaining system security and ensuring Docker operates
+   smoothly.
 
    <Code lang="sh" wrap preserveIndent code={`sudo chmod a+r /etc/apt/keyrings/docker.asc`} />
 
 5. #### Add docker repository to apt source
 
-   Add Docker’s official repository to your APT sources. This will allow you to install Docker directly from Docker’s official repository, ensuring you get the latest version.
+   Add Docker’s official repository to your APT sources. This will allow you to install Docker
+   directly from Docker’s official repository, ensuring you get the latest version.
 
    <Tabs syncKey="distribution">
      <TabItem label="Debian">
@@ -96,7 +119,8 @@ For Linux, Docker Desktop is not required. Instead, you can install the Docker E
 
 6. #### Update apt package list
 
-   Run an APT update to refresh your package database and include the new Docker repository. This ensures that your system recognizes Docker as an available package for installation.
+   Run an APT update to refresh your package database and include the new Docker repository. This
+   ensures that your system recognizes Docker as an available package for installation.
 
    <Code lang="sh" code={`sudo apt update`} />
 
@@ -104,7 +128,8 @@ For Linux, Docker Desktop is not required. Instead, you can install the Docker E
 
 ### Install Docker
 
-Install the Docker Engine on your system. This command downloads and installs the latest stable version of Docker, enabling you to start using Docker on your Debian system.
+Install the Docker Engine on your system. This command downloads and installs the latest stable
+version of Docker, enabling you to start using Docker on your Debian system.
 
 ```sh wrap
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
@@ -116,7 +141,8 @@ sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 
 1. #### Add user to docker group
 
-   Add your user to the docker group. This allows you to run Docker commands without needing sudo each time, streamlining the Docker management process.
+   Add your user to the docker group. This allows you to run Docker commands without needing sudo
+   each time, streamlining the Docker management process.
 
    <Code lang="sh" code={`sudo groupadd docker`} />
 

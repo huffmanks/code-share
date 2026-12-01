@@ -1,6 +1,8 @@
 ---
 title: Check dirty Git repos
-description: Recursively find Git repositories with uncommitted changes, unpushed commits or missing upstream branches.
+description:
+  Recursively find Git repositories with uncommitted changes, unpushed commits or missing upstream
+  branches.
 tags: ["git", "recursive", "repository", "status"]
 updatedAt: 2026-07-29 12:25:30
 fragments:

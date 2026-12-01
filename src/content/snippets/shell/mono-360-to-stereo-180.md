@@ -1,6 +1,7 @@
 ---
 title: Monoscopic 360° to stereoscopic 180° video
-description: Use FFmpeg to transform a monoscopic 360° video into a side-by-side stereoscopic 180° VR format.
+description:
+  Use FFmpeg to transform a monoscopic 360° video into a side-by-side stereoscopic 180° VR format.
 tags: ["ffmpeg", "vr"]
 updatedAt: 2025-01-30 14:48:55
 fragments:

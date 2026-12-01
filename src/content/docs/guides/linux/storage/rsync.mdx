@@ -1,16 +1,22 @@
 ---
 title: rsync
 description: Guide for synchronizing files and directories between systems using rsync over SSH.
-lastUpdated: 2025-12-20 21:34:25
+lastUpdated: 2026-12-01 17:02:29
 ---
 
-import { Code, Steps } from "@astrojs/starlight/components";
+import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
 <p>{frontmatter.description}</p>
 
 ---
 
 <br />
+
+## Check firewall rules
+
+    <Aside type="note">
+      Enable these ufw rules for <a href="/guides/linux/security/#rsync">rsync</a>.
+    </Aside>
 
 ## Local to remote
 
@@ -24,7 +30,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
 2.  ### Basic sync
 
-    Synchronize a local directory to a remote server. The `-a` flag preserves permissions/links, and `-v` provides verbose output.
+    Synchronize a local directory to a remote server. The `-a` flag preserves permissions/links, and
+    `-v` provides verbose output.
 
     <Code
       lang="sh"
@@ -34,7 +41,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
 3.  ### Sync with compression and progress
 
-    Use `-z` to compress data during transfer and `-P` to show a progress bar and allow resuming partial transfers.
+    Use `-z` to compress data during transfer and `-P` to show a progress bar and allow resuming
+    partial transfers.
 
     <Code
       lang="sh"
@@ -44,7 +52,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
 4.  ### Delete extraneous files
 
-    Use the `--delete` flag to remove files on the destination that no longer exist on the source, keeping them perfectly in sync.
+    Use the `--delete` flag to remove files on the destination that no longer exist on the source,
+    keeping them perfectly in sync.
 
     <Code
       lang="sh"
@@ -86,7 +95,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
 1.  ### Dry run
 
-    Always perform a dry run before executing a command with `--delete` to see what changes will be made without actually transferring files.
+    Always perform a dry run before executing a command with `--delete` to see what changes will be
+    made without actually transferring files.
 
     <Code
       lang="sh"

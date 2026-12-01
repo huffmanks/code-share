@@ -1,7 +1,7 @@
 ---
 title: AdGuard Home & Traefik
 description: Configure AdGuard Home, Traefik, Keepalived and Pocket ID for a self-hosted DNS proxy.
-lastUpdated: 2026-11-29 20:15:59
+lastUpdated: 2026-12-01 16:26:32
 references:
   - heading: Traefik
     items:
@@ -263,24 +263,28 @@ import masterSyncEnv from "/src/files/env/adguard-traefik_master-sync.env?raw";
       rel="noopener noreferrer"
     />
 
-    ### Resolve port 53 conflicts
+    ### Check firewall rules
 
-    If another service on the host is already using port 53, disable the systemd-resolved stub listener before starting AdGuard Home.
-    1. #### Disable the stub listener
+    <Aside type="note">
+      Enable these ufw rules for <a href="/guides/linux/security/#local-dns-server">AdGuard Home</a>{" "}
+      and <a href="/guides/linux/security/#http-and-https">HTTP and HTTPS</a>.
+    </Aside>
 
-       ```sh
-       sudo nano /etc/systemd/resolved.conf
-       ```
+    ### Disable the stub listener
 
-       Set `DNSStubListener=no`
+    ```sh
+    sudo nano /etc/systemd/resolved.conf
+    ```
 
-    2. #### Restart systemd-resolved
+    Set `DNSStubListener=no`
 
-       ```sh
-       sudo systemctl restart systemd-resolved
-       ```
+    ### Restart systemd-resolved
 
-    ### Router DNS
+    ```sh
+    sudo systemctl restart systemd-resolved
+    ```
+
+    ### Router config
 
     Update the **Primary DNS**, often located under LAN, DHCP or DNS Settings.
 
@@ -301,27 +305,36 @@ import masterSyncEnv from "/src/files/env/adguard-traefik_master-sync.env?raw";
 
     ### adguard
 
-    Start AdGuard Home first so its initial web setup can be completed before the remaining services depend on it.
+    Start AdGuard Home first so its initial web setup can be completed before the remaining services
+    depend on it.
 
     ```sh
     docker compose up -d adguard
     ```
 
     #### Complete web setup
-    - Go to <a class="link" href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a> or <a class="link" href={adguardSetupLink} target="_blank" rel="noopener">{adguardSetupLink}</a>
-      - Admin Web Interface.
-      - **Listen interface:** Select `All interfaces`.
-      - **Port:** Change to `8080`.
+    - Go to
+      <a class="link" href="http://localhost:3000" target="_blank" rel="noopener">
+        http://localhost:3000
+      </a>
+      or
+      <a class="link" href={adguardSetupLink} target="_blank" rel="noopener">
+        {adguardSetupLink}
+      </a>
+      - Admin Web Interface. - **Listen interface:** Select `All interfaces`. - **Port:** Change to
+      `8080`.
 
     ### adguardhome-sync
 
-    Once the origin and replica AdGuard Home instances are configured and reachable, start the sync service.
+    Once the origin and replica AdGuard Home instances are configured and reachable, start the sync
+    service.
 
     ```sh
     docker compose up -d adguardhome-sync
     ```
 
-    `RUN_ON_START` runs the first synchronization immediately, with subsequent synchronizations running every 10 minutes.
+    `RUN_ON_START` runs the first synchronization immediately, with subsequent synchronizations
+    running every 10 minutes.
 
     ### pocket-id and traefik
 
@@ -337,8 +350,10 @@ import masterSyncEnv from "/src/files/env/adguard-traefik_master-sync.env?raw";
     3.  Go to **Administration** > **OIDC Clients** > **Add OIDC Client**:
         - Name: `Traefik Forward Auth`
         - Callback URL: `https://auth.{{BASE_SUB_DOMAIN_VAR}}/_oauth`
-        - Check `Public Client` if secret is not enforced, or copy the `Client ID` and `Client Secret`.
-    4.  Paste those credentials into the `PROVIDERS_OIDC_CLIENT_ID` and `PROVIDERS_OIDC_CLIENT_SECRET` environment variables in `.env`.
+        - Check `Public Client` if secret is not enforced, or copy the `Client ID` and
+          `Client Secret`.
+    4.  Paste those credentials into the `PROVIDERS_OIDC_CLIENT_ID` and
+        `PROVIDERS_OIDC_CLIENT_SECRET` environment variables in `.env`.
 
     ### traefik-forward-auth
 

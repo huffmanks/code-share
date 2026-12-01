@@ -1,9 +1,14 @@
 ---
 title: Security
-description: Linux Security is a critical aspect of maintaining a secure and stable server or personal environment. This page provides a comprehensive guide on key security practices to harden a Linux system, reduce vulnerabilities and protect against common threats. By following these best practices, you can ensure that your system is well-defended from unauthorized access, malware and potential exploits.
-lastUpdated: 2025-12-21 01:24:46
+description:
+  Linux Security is a critical aspect of maintaining a secure and stable server or personal
+  environment. This page provides a comprehensive guide on key security practices to harden a Linux
+  system, reduce vulnerabilities and protect against common threats. By following these best
+  practices, you can ensure that your system is well-defended from unauthorized access, malware and
+  potential exploits.
+lastUpdated: 2026-12-01 16:44:41
 tableOfContents:
-  maxHeadingLevel: 4
+  maxHeadingLevel: 5
 ---
 
 import {
@@ -12,7 +17,7 @@ import {
   ufwSysctl,
   unattendedUpgradesConfig,
 } from "@/lib/mdx-constants";
-import { Code, Steps } from "@astrojs/starlight/components";
+import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
 <p>{frontmatter.description}</p>
 
@@ -20,7 +25,9 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
 ## unattended-upgrades
 
-Ensure your Linux system is automatically updated with security patches. Unattended Upgrades enables automatic installation of critical updates without manual intervention, ensuring your system stays secure against newly discovered vulnerabilities.
+Ensure your Linux system is automatically updated with security patches. Unattended Upgrades enables
+automatic installation of critical updates without manual intervention, ensuring your system stays
+secure against newly discovered vulnerabilities.
 
 <Steps>
 
@@ -53,7 +60,9 @@ Ensure your Linux system is automatically updated with security patches. Unatten
 
 ## Require password for sudo
 
-Require users to authenticate with a password before using sudo privileges. This simple change adds an extra layer of protection by preventing unauthorized users or scripts from executing commands with elevated privileges.
+Require users to authenticate with a password before using sudo privileges. This simple change adds
+an extra layer of protection by preventing unauthorized users or scripts from executing commands
+with elevated privileges.
 
 <Steps>
 
@@ -83,7 +92,9 @@ Require users to authenticate with a password before using sudo privileges. This
 
 ## fail2ban
 
-Install and configure Fail2Ban to protect your server from brute-force attacks. Fail2Ban monitors log files for suspicious activity and blocks IPs that repeatedly fail authentication, preventing attackers from gaining access.
+Install and configure Fail2Ban to protect your server from brute-force attacks. Fail2Ban monitors
+log files for suspicious activity and blocks IPs that repeatedly fail authentication, preventing
+attackers from gaining access.
 
 <Steps>
 
@@ -113,7 +124,8 @@ Install and configure Fail2Ban to protect your server from brute-force attacks. 
 
 ## ufw firewall
 
-A firewall is your first line of defense against unauthorized access. Installing and configuring a firewall like UFW or iptables ensures that only trusted traffic is allowed to reach your system, reducing exposure to external threats.
+A firewall controls incoming and outgoing network traffic, helping prevent unauthorized access to
+your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewall rules on Linux.
 
 <Steps>
 
@@ -121,120 +133,188 @@ A firewall is your first line of defense against unauthorized access. Installing
 
     <Code lang="sh" code={`sudo apt install ufw -y`} />
 
-2.  ### Deny incoming
+2.  ### Common rules
+
+    Set the default policies and allow any services that need incoming connections.
+
+    #### Deny incoming
 
     <Code lang="sh" code={`sudo ufw default deny incoming`} />
 
-3.  ### Allow outgoing
+    #### Allow outgoing
 
     <Code lang="sh" code={`sudo ufw default allow outgoing`} />
 
-4.  ### Allow SSH
+    #### SSH
 
-    Replace port number if your SSH port is different.
+    Allow SSH connections. Replace port `22` if your SSH server uses a different port.
 
-    <Code lang="sh" code={`sudo ufw allow 22/tcp`} />
+    <Code lang="sh" code={`sudo ufw allow 22/tcp comment 'SSH'`} />
 
-5.  ### Tailscale (optional)
+    #### Custom rule
+
+    Allow incoming TCP connections from a specific IP address to a custom destination port.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from {{SERVER_IP_VAR}} to any port $PORT_NUMBER proto tcp comment 'Custom Rule'`}
+    />
+
+3.  ### Service rules
+
+    #### Local DNS server
+
+    Allow local network devices to send DNS queries to your DNS server over TCP and UDP (e.g.,
+    AdGuard Home, Pi-hole, Technitium DNS).
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 53 comment 'Local DNS'`}
+    />
+
+    Allow local network devices to access the DNS server's web interface. Replace `8080` with the
+    configured web interface port.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 8080 proto tcp comment 'Local DNS UI'`}
+    />
+
+    Allow DNS traffic through the Docker bridge interface (`docker0`) over TCP and UDP.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow in on docker0 to any port 53 comment 'Docker DNS'`}
+    />
+
+    <Aside type="note">
+      Only needed when the DNS server uses Docker networking that requires this rule.
+    </Aside>
+
+    #### HTTP and HTTPS
+
+    Allow incoming HTTP and HTTPS connections for web servers and reverse proxies (e.g., Caddy,
+    Nginx Proxy Manager, Traefik).
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow 80,443/tcp comment 'HTTP and HTTPS'`}
+    />
+
+    #### NFS
+
+    Allow NFSv4 connections over TCP. Restrict access to your trusted local subnet.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 2049 proto tcp comment 'NFS'`}
+    />
+
+    <Aside type="note">
+      NFSv3 requires additional ports for services such as rpcbind, mountd and statd.
+    </Aside>
+
+    #### rsync
+
+    Allow remote rsync connections over TCP. This is only needed when running an rsync daemon using
+    `rsync --daemon`.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 873 proto tcp comment 'rsync'`}
+    />
+
+    <Aside type="caution">
+      If you’re using rsync over SSH (the typical setup), you don’t need another firewall rule
+      because SSH already allows the connection.
+    </Aside>
+
+    #### Samba
+
+    Allow Samba UDP ports used for NetBIOS name resolution and browsing. These are primarily needed
+    for legacy compatibility.
+
+    <Code
+      lang="sh"
+      preserveIndent
+      wrap
+      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 137,138 proto udp comment 'Samba UDP'`}
+    />
+
+    Allow Samba TCP ports used for SMB file sharing and NetBIOS sessions.
+
+    <Code
+      lang="sh"
+      preserveIndent
+      wrap
+      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 139,445 proto tcp comment 'Samba TCP'`}
+    />
+
+    #### Tailscale
+
+    Configure UFW to allow incoming Tailscale connections and, if needed, routed traffic.
 
     <br />
 
-          <Steps>
+           <Steps>
 
-          1. #### Allow routed traffic
+           1. ##### Allow routed traffic
 
-             Required for exit node/subnet routing.
+              Required when using the server as a subnet router or exit node. Allows forwarded traffic entering through the Tailscale interface.
 
-             <Code lang="sh" code={`sudo ufw route allow in on tailscale0`} />
+              <Code lang="sh" code={`sudo ufw route allow in on tailscale0 comment 'Tailscale Routing'`} />
 
-          2. #### Allow Tailscale network
+           2. ##### Allow Tailscale network
 
-             Allow everything coming in from your Tailscale network.
+              Allow incoming connections from devices on your Tailscale network.
 
-             <Code lang="sh" code={`sudo ufw allow in on tailscale0`} />
+              <Code lang="sh" code={`sudo ufw allow in on tailscale0 comment 'Tailscale Incoming'`} />
 
-          3. #### Tailscale performance (optional)
+           3. ##### Allow direct connections (optional)
 
-             Helps Tailscale make direct “peer-to-peer” connections.
+               Allow UDP port `41641` to help Tailscale establish direct peer-to-peer connections instead of relying on DERP relays.
 
-             <Code lang="sh" code={`sudo ufw allow 41641/udp`} />
+              <Code lang="sh" code={`sudo ufw allow 41641/udp comment 'Tailscale Direct'`} />
 
-          4. #### Enable packet forwarding
+           4. ##### Enable packet forwarding
 
-             Tell the kernel to allow packets to be routed through the server. Open the UFW sysctl configuration:
+              Tell the kernel to allow packets to be routed through the server. Open the UFW sysctl configuration:
 
-             <Code lang="sh" code={`sudo nano /etc/ufw/sysctl.conf`} />
+              <Code lang="sh" code={`sudo nano /etc/ufw/sysctl.conf`} />
 
-             Uncomment the following line:
+              Uncomment the following line to enable IPv4 packet forwarding:
 
-             <Code lang="sh" title="/etc/ufw/sysctl.conf" code={ufwSysctl} />
+              <Code lang="sh" title="/etc/ufw/sysctl.conf" code={ufwSysctl} />
 
-          </Steps>
+           </Steps>
 
-6.  ### AdGuard Home (optional)
+4.  ### Enable ufw
 
-    Allow local network devices to send DNS queries to AdGuard Home.
-
-    <Code
-      lang="sh"
-      wrap
-      preserveIndent
-      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 53`}
-    />
-
-    Allow local network devices to access the AdGuard Home web interface.
-
-    <Code
-      lang="sh"
-      wrap
-      preserveIndent
-      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 8080`}
-    />
-
-7.  ### Samba (optional)
-
-    Allow Samba UDP ports (NetBIOS).
-
-    <Code
-      lang="sh"
-      preserveIndent
-      wrap
-      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 137,138 proto udp`}
-    />
-
-    Allow Samba TCP ports (SMB).
-
-    <Code
-      lang="sh"
-      preserveIndent
-      wrap
-      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 139,445 proto tcp`}
-    />
-
-8.  ### Allow web access (optional)
-
-    Required for web server (e.g., Nginx Proxy Manager, Caddy).
-
-    <Code lang="sh" wrap preserveIndent code={`sudo ufw allow 80,443/tcp`} />
-
-9.  ### Add custom rule (optional)
-
-    <Code
-      lang="sh"
-      wrap
-      preserveIndent
-      code={`sudo ufw allow from {{SERVER_IP_VAR}} port $PORT_NUMBER`}
-    />
-
-10. ### Enable ufw
+    Enable the firewall and apply the configured rules.
 
     <Code lang="sh" code={`sudo ufw enable`} />
 
-11. ### Reload ufw
+5.  ### Reload ufw
 
     <Code lang="sh" code={`sudo ufw reload`} />
 
-12. ### Check status
+6.  ### Verify firewall status
+
+    Check the active rules and default policies.
 
     <Code lang="sh" code={`sudo ufw status verbose`} />
 

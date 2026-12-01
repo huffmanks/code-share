@@ -44,7 +44,8 @@ groups:
         code: \W
       - label: Newline match
         description: Matches a newline character.
-        comment: Matches the line feed character (ASCII 10, often used to indicate the end of a line).
+        comment:
+          Matches the line feed character (ASCII 10, often used to indicate the end of a line).
         code: \n
   - title: Character Sets & Ranges
     description: Patterns to specify a set of allowable characters or ranges.
@@ -86,7 +87,8 @@ groups:
         code: "{3}"
       - label: Range repetition count
         description: Matches the preceding pattern within a range.
-        comment: Matches between 2 and 5 occurrences (inclusive) of the preceding character or group.
+        comment:
+          Matches between 2 and 5 occurrences (inclusive) of the preceding character or group.
         code: "{2,5}"
       - label: Minimum repetition count
         description: Matches the preceding pattern at least n times.
@@ -104,7 +106,8 @@ groups:
         comment: Matches if the next characters are "abc", but the match pointer stays where it was.
         code: (?=abc)
       - label: Negative lookahead assertion
-        description: Matches a group if it is not followed by another pattern (but doesn't consume it).
+        description:
+          Matches a group if it is not followed by another pattern (but doesn't consume it).
         comment: Matches if the next characters are NOT "abc".
         code: (?!abc)
       - label: Capture groups
@@ -124,7 +127,8 @@ groups:
         comment: Matches if the preceding characters are "abc".
         code: (?<=abc)
       - label: Negative lookbehind assertion
-        description: Matches a group if it is not preceded by another pattern (but doesn't consume it).
+        description:
+          Matches a group if it is not preceded by another pattern (but doesn't consume it).
         comment: Matches if the preceding characters are NOT "abc".
         code: (?<!abc)
   - title: Escaping Special Characters
@@ -143,7 +147,8 @@ groups:
         description: Matches the literal '+' character.
         code: +
   - title: VS Code Find & Replace
-    description: Practical patterns for transforming real-world text with VS Code’s regex find and replace.
+    description:
+      Practical patterns for transforming real-world text with VS Code’s regex find and replace.
     items:
       - label: Move URLs to new lines
         description: Extract URLs from lines and place each URL on a separate line.
@@ -222,7 +227,9 @@ groups:
           456
           789
       - label: Add commas to multiline values
-        description: Add a comma to the end of every non-empty line for converting line-separated values into a list.
+        description:
+          Add a comma to the end of every non-empty line for converting line-separated values into a
+          list.
         regex:
           steps:
             - find: "^(.+)$"
@@ -304,7 +311,8 @@ groups:
           ## Another heading
           More content
       - label: Join wrapped lines
-        description: Join consecutive lines that belong to the same paragraph while preserving blank lines.
+        description:
+          Join consecutive lines that belong to the same paragraph while preserving blank lines.
         regex:
           steps:
             - find: '(?<!\n)\n(?!\n)'
@@ -358,7 +366,9 @@ groups:
           [Google](https://google.com)
           [Example](https://example.com)
       - label: Convert Markdown headings
-        description: Convert Markdown headings into HTML heading elements while preserving heading levels and text.
+        description:
+          Convert Markdown headings into HTML heading elements while preserving heading levels and
+          text.
         regex:
           steps:
             - find: '^#{1,6}\s+(.+)$'
@@ -384,7 +394,8 @@ groups:
         codeLang: regex
         example: The the quick brown fox
       - label: Find multi-pattern lines
-        description: Find lines that contain both required patterns without caring about their order.
+        description:
+          Find lines that contain both required patterns without caring about their order.
         code: ^(?=.*foo)(?=.*bar).*$
         codeLang: regex
         example: foo and bar appear on this line
@@ -396,12 +407,15 @@ groups:
           foo is present
           this line does not contain it
       - label: Find values with surrounding whitespace
-        description: Find a value while capturing its meaningful content and excluding surrounding whitespace.
+        description:
+          Find a value while capturing its meaningful content and excluding surrounding whitespace.
         code: ^\s*(.*?)\s*$
         codeLang: regex
         example: "   some value   "
       - label: Replace first occurrence per line
-        description: Replace the first occurrence of a pattern on each line while leaving later occurrences unchanged.
+        description:
+          Replace the first occurrence of a pattern on each line while leaving later occurrences
+          unchanged.
         regex:
           steps:
             - find: "^(.*?)foo"
@@ -409,7 +423,8 @@ groups:
         codeLang: regex
         example: foo foo foo
       - label: Replace after delimiter
-        description: Preserve the beginning of each line and replace everything after a known delimiter.
+        description:
+          Preserve the beginning of each line and replace everything after a known delimiter.
         regex:
           steps:
             - find: "^([^:]+):.*$"
@@ -674,7 +689,9 @@ groups:
         codeLang: regex
         example: "// TODO: replace this implementation"
       - label: Find unmatched quotes
-        description: Find lines containing an odd number of double quotes, useful for locating malformed quoted values.
+        description:
+          Find lines containing an odd number of double quotes, useful for locating malformed quoted
+          values.
         code: ^(?:[^"]*"[^"]*")*[^"]*"[^"]*$
         codeLang: regex
         example: 'name: "Kevin'
@@ -710,7 +727,8 @@ groups:
         codeLang: regex
         example: "title: My Cheatsheet"
       - label: Replace frontmatter field
-        description: Replace the value of a specific YAML frontmatter field without changing the field name.
+        description:
+          Replace the value of a specific YAML frontmatter field without changing the field name.
         regex:
           steps:
             - find: '^(title:\s*).+$'
@@ -718,7 +736,8 @@ groups:
         codeLang: regex
         example: "title: Old Title"
       - label: Find multiline blocks
-        description: Match a block beginning with one marker and ending at the next marker using a lazy match.
+        description:
+          Match a block beginning with one marker and ending at the next marker using a lazy match.
         code: ^START$[\s\S]*?^END$
         codeLang: regex
         example: |
@@ -741,7 +760,8 @@ groups:
           code here
           ```
       - label: Extract Markdown code blocks
-        description: Capture the contents of fenced Markdown code blocks without the surrounding fences.
+        description:
+          Capture the contents of fenced Markdown code blocks without the surrounding fences.
         code: ^```(?:\w+)?\r?\n([\s\S]*?)^```$
         codeLang: regex
         example: |
@@ -749,7 +769,8 @@ groups:
           const value = 1;
           ```
       - label: Convert code fences
-        description: Replace fenced code blocks with another delimiter while preserving their contents.
+        description:
+          Replace fenced code blocks with another delimiter while preserving their contents.
         regex:
           steps:
             - find: '^```(?:\w+)?\r?\n([\s\S]*?)^```$'
@@ -776,7 +797,9 @@ groups:
           Some unrelated text
           https://example.org
       - label: Extract URLs into clean list
-        description: Extract URLs from arbitrary lines, then remove the surrounding text and preserve one URL per line.
+        description:
+          Extract URLs from arbitrary lines, then remove the surrounding text and preserve one URL
+          per line.
         regex:
           steps:
             - find: '^.*?(https?://\S+).*$'
@@ -832,7 +855,8 @@ groups:
           TODO: fix this
           TODO DONE: already handled
       - label: Find deprecated API usage
-        description: Find calls to a deprecated function while avoiding comments and unrelated identifiers.
+        description:
+          Find calls to a deprecated function while avoiding comments and unrelated identifiers.
         code: \bdeprecatedFunction\s*\(
         codeLang: regex
         example: deprecatedFunction(value)

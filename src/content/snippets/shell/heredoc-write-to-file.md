@@ -1,6 +1,8 @@
 ---
 title: Heredoc write to file
-description: "Write multiline text to a file using a shell heredoc while preserving line breaks and indentation."
+description:
+  "Write multiline text to a file using a shell heredoc while preserving line breaks and
+  indentation."
 tags: ["cat", "file", "heredoc"]
 updatedAt: 2026-11-04 13:17:15
 fragments:

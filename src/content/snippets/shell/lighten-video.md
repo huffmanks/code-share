@@ -1,6 +1,8 @@
 ---
 title: Lighten video
-description: Enhance dark or underexposed videos in FFmpeg by improving brightness, clarity and overall visual quality while preserving a natural look.
+description:
+  Enhance dark or underexposed videos in FFmpeg by improving brightness, clarity and overall visual
+  quality while preserving a natural look.
 tags: ["brightness", "ffmpeg", "flickering", "shadows", "video"]
 updatedAt: 2026-08-02 16:10:39
 fragments:

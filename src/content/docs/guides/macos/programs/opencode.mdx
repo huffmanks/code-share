@@ -1,6 +1,7 @@
 ---
 title: opencode
-description: "Install opencode and omniroute, configure providers and connect them through a local API."
+description:
+  "Install opencode and omniroute, configure providers and connect them through a local API."
 lastUpdated: 2026-09-15 14:18:29
 references:
   - href: https://github.com/anomalyco/opencode
@@ -73,7 +74,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
     <Code lang="sh" code={`nano ~/.config/opencode/opencode.json`} wrap preserveIndent />
 
-    Add the following configuration and replace `YOUR_OMNIROUTE_API_KEY` with your omniroute API key.
+    Add the following configuration and replace `YOUR_OMNIROUTE_API_KEY` with your omniroute API
+    key.
 
     <Code lang="sh" title="opencode.json" code={opencodeJson} wrap preserveIndent />
 
@@ -83,6 +85,7 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
     <Code lang="sh" code={`opencode`} wrap preserveIndent />
 
-    Verify that omniroute is available as a provider. If needed, use `/connect` and select `omniroute`.
+    Verify that omniroute is available as a provider. If needed, use `/connect` and select
+    `omniroute`.
 
 </Steps>

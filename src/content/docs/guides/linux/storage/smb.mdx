@@ -1,11 +1,13 @@
 ---
 title: SMB
-description: Setup guide for sharing files over a local network using Samba (SMB/CIFS) between Linux and other devices.
-lastUpdated: 2026-03-22 17:09:18
+description:
+  Setup guide for sharing files over a local network using Samba (SMB/CIFS) between Linux and other
+  devices.
+lastUpdated: 2026-12-01 16:25:58
 ---
 
 import { smbConf } from "@/lib/mdx-constants";
-import { Code, Steps } from "@astrojs/starlight/components";
+import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
 <p>{frontmatter.description}</p>
 
@@ -25,7 +27,8 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
 2.  ### Set SMB password
 
-    Samba uses its own password database. It must be set manually, even if it’s the same as your login password.
+    Samba uses its own password database. It must be set manually, even if it’s the same as your
+    login password.
 
     <Code lang="sh" code={`sudo smbpasswd -a {{USERNAME_VAR}}`} />
 
@@ -49,23 +52,9 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
 5.  ### Allow through firewall (optional)
 
-    Allow Samba UDP ports (NetBIOS).
-
-    <Code
-      lang="sh"
-      preserveIndent
-      wrap
-      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 137,138 proto udp`}
-    />
-
-    Allow Samba TCP ports (SMB).
-
-    <Code
-      lang="sh"
-      preserveIndent
-      wrap
-      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 139,445 proto tcp`}
-    />
+    <Aside type="note">
+      Enable these ufw rules for <a href="/guides/linux/security/#samba">Samba</a>.
+    </Aside>
 
 </Steps>
 

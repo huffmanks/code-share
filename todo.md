@@ -8,8 +8,6 @@
 
 ## Docs
 
-- [ ] Add <Aside /> or <LinkCard /> components throughout docker/linux programs and link to ufw rules to apply for the service.
-
 ### Linux
 
 - [ ] Update security page with more content:
@@ -17,7 +15,8 @@
   - [ ] Automatic log rotation: logrotate for SSH, Fail2Ban logs.
   - [ ] Regular audit tools: Recommend lynis or chkrootkit for periodic audits.
   - [ ] Strong password policy: Could include libpam-pwquality or PAM rules for local accounts.
-  - [ ] Kernel / sysctl hardening: Add /etc/sysctl.d/ tweaks (disable IP forwarding, limit ICMP, protect against SYN floods, etc.).
+  - [ ] Kernel / sysctl hardening: Add /etc/sysctl.d/ tweaks (disable IP forwarding, limit ICMP,
+        protect against SYN floods, etc.).
 
 ### Windows
 

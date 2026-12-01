@@ -1,6 +1,8 @@
 ---
 title: Outlook group to CSV
-description: Parses a semicolon-separated string of contact entries from an expanded Outlook distribution list into a CSV format.
+description:
+  Parses a semicolon-separated string of contact entries from an expanded Outlook distribution list
+  into a CSV format.
 tags: ["csv", "email", "parser"]
 updatedAt: 2025-04-23 08:45:50
 fragments:

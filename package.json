@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
-    "format": "prettier --list-different --write .",
+    "format": "prettier --write \"**/*.{astro,md,mdx,ts,tsx}\"",
     "astro": "astro"
   },
   "dependencies": {
