@@ -33,7 +33,7 @@ secure against newly discovered vulnerabilities.
 
 1. ### Install
 
-   <Code lang="sh" code={`sudo apt install unattended-upgrades -y`} />
+   <Code lang="sh" wrap preserveIndent code={`sudo apt install unattended-upgrades -y`} />
 
 2. ### Open config
 
@@ -52,7 +52,7 @@ secure against newly discovered vulnerabilities.
 
 4. ### Verify
 
-   <Code lang="sh" code={`sudo unattended-upgrades -d`} />
+   <Code lang="sh" wrap preserveIndent code={`sudo unattended-upgrades -d`} />
 
 </Steps>
 
@@ -100,11 +100,11 @@ attackers from gaining access.
 
 1. ### Install fail2ban
 
-   <Code lang="sh" code={`sudo apt install fail2ban -y`} />
+   <Code lang="sh" wrap preserveIndent code={`sudo apt install fail2ban -y`} />
 
 2. ### Open config
 
-   <Code lang="sh" code={`sudo nano /etc/fail2ban/jail.local`} />
+   <Code lang="sh" wrap preserveIndent code={`sudo nano /etc/fail2ban/jail.local`} />
 
 3. ### Modify config (optional)
 
@@ -112,11 +112,11 @@ attackers from gaining access.
 
 4. ### Restart service
 
-   <Code lang="sh" code={`sudo systemctl restart fail2ban`} />
+   <Code lang="sh" wrap preserveIndent code={`sudo systemctl restart fail2ban`} />
 
 5. ### Check status
 
-   <Code lang="sh" code={`sudo fail2ban-client status sshd`} />
+   <Code lang="sh" wrap preserveIndent code={`sudo fail2ban-client status sshd`} />
 
 </Steps>
 
@@ -131,7 +131,7 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
 
 1.  ### Install
 
-    <Code lang="sh" code={`sudo apt install ufw -y`} />
+    <Code lang="sh" wrap preserveIndent code={`sudo apt install ufw -y`} />
 
 2.  ### Common rules
 
@@ -139,17 +139,33 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
 
     #### Deny incoming
 
-    <Code lang="sh" code={`sudo ufw default deny incoming`} />
+    <Code lang="sh" wrap preserveIndent code={`sudo ufw default deny incoming`} />
 
     #### Allow outgoing
 
-    <Code lang="sh" code={`sudo ufw default allow outgoing`} />
+    <Code lang="sh" wrap preserveIndent code={`sudo ufw default allow outgoing`} />
 
     #### SSH
 
     Allow SSH connections. Replace port `22` if your SSH server uses a different port.
 
-    <Code lang="sh" code={`sudo ufw allow 22/tcp comment 'SSH'`} />
+    Allow connections from your trusted local subnet.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from {{SUBNET_VAR}} to any port 22 proto tcp comment 'SSH Local'`}
+    />
+
+    Allow connections through the Tailscale interface.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow in on tailscale0 to any port 22 proto tcp comment 'SSH Tailscale'`}
+    />
 
     #### Custom rule
 
@@ -276,29 +292,29 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
 
               Required when using the server as a subnet router or exit node. Allows forwarded traffic entering through the Tailscale interface.
 
-              <Code lang="sh" code={`sudo ufw route allow in on tailscale0 comment 'Tailscale Routing'`} />
+              <Code lang="sh" wrap preserveIndent code={`sudo ufw route allow in on tailscale0 comment 'Tailscale Routing'`} />
 
            2. ##### Allow Tailscale network
 
               Allow incoming connections from devices on your Tailscale network.
 
-              <Code lang="sh" code={`sudo ufw allow in on tailscale0 comment 'Tailscale Incoming'`} />
+              <Code lang="sh" wrap preserveIndent code={`sudo ufw allow in on tailscale0 comment 'Tailscale Incoming'`} />
 
            3. ##### Allow direct connections (optional)
 
                Allow UDP port `41641` to help Tailscale establish direct peer-to-peer connections instead of relying on DERP relays.
 
-              <Code lang="sh" code={`sudo ufw allow 41641/udp comment 'Tailscale Direct'`} />
+              <Code lang="sh" wrap preserveIndent code={`sudo ufw allow 41641/udp comment 'Tailscale Direct'`} />
 
            4. ##### Enable packet forwarding
 
               Tell the kernel to allow packets to be routed through the server. Open the UFW sysctl configuration:
 
-              <Code lang="sh" code={`sudo nano /etc/ufw/sysctl.conf`} />
+              <Code lang="sh" wrap preserveIndent code={`sudo nano /etc/ufw/sysctl.conf`} />
 
               Uncomment the following line to enable IPv4 packet forwarding:
 
-              <Code lang="sh" title="/etc/ufw/sysctl.conf" code={ufwSysctl} />
+              <Code lang="sh" title="/etc/ufw/sysctl.conf"  wrap preserveIndent code={ufwSysctl} />
 
            </Steps>
 
@@ -306,16 +322,16 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
 
     Enable the firewall and apply the configured rules.
 
-    <Code lang="sh" code={`sudo ufw enable`} />
+    <Code lang="sh" wrap preserveIndent code={`sudo ufw enable`} />
 
 5.  ### Reload ufw
 
-    <Code lang="sh" code={`sudo ufw reload`} />
+    <Code lang="sh" wrap preserveIndent code={`sudo ufw reload`} />
 
 6.  ### Verify firewall status
 
     Check the active rules and default policies.
 
-    <Code lang="sh" code={`sudo ufw status verbose`} />
+    <Code lang="sh" wrap preserveIndent code={`sudo ufw status verbose`} />
 
 </Steps>
