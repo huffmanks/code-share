@@ -1,37 +1,70 @@
 ---
 title: networking
 description:
-  Common networking commands for interfaces, ports, DNS, routing, firewalls and connectivity
-  troubleshooting.
-updatedAt: 2026-10-15 12:10:00
+  Common networking commands for local network discovery, interfaces, ports, DNS, routing, firewalls
+  and connectivity troubleshooting.
+updatedAt: 2026-12-02 11:58:33
 groups:
   - title: Most Used
-    description: Start here for local network details, open ports and connection failures.
+    description:
+      Frequently used shortcuts for identifying devices and troubleshooting local network
+      connections.
     items:
-      - label: Show network interfaces and local IP addresses
-        description: Identify network interfaces and the IP addresses assigned to them.
+      - label: Find my IP address
+        description: Display the IP addresses assigned to your active network connections.
         platforms:
           - os: ["macos"]
             code: scutil --nwi
             codeLang: sh
             secondaryCode:
-              title: "Pretty print"
+              title: Pretty print
               code: |
                 ifconfig | awk '/^[a-zA-Z0-9]/ { iface=$1; sub(/:$/, "", iface) } /inet / { print iface, $2 } /inet6 / && $2 !~ /^fe80:/ { print iface, $2 }'
           - os: ["linux"]
             code: ip -brief address show up
             codeLang: sh
             secondaryCode:
-              title: "Pretty print"
+              title: Pretty print
               code: |
                 ip -brief address show up | awk '{ for (i=3; i<=NF; i++) if ($i ~ /^[0-9a-fA-F:.]+\/[0-9]+$/) print $1, $i }'
           - os: ["windows"]
             code: ipconfig
             codeLang: ps1
             secondaryCode:
-              title: "Pretty print"
+              title: Pretty print
               code: |
                 Get-NetIPAddress -AddressFamily IPv4,IPv6 -ErrorAction SilentlyContinue | Where-Object { $_.AddressState -eq 'Preferred' -and $_.IPAddress -notmatch '^127\.|^::1$|^fe80:' } | ForEach-Object { "$($_.InterfaceAlias) $($_.IPAddress)" }
+      - label: Find devices with SSH open
+        description: Quickly identify local network devices accepting SSH connections on port 22.
+        platforms:
+          - os: ["macos", "linux"]
+            code: sudo nmap -n -p 22 --open -T4 --min-rate 300 {{SUBNET_VAR}}
+            codeLang: sh
+            comment: Requires nmap. The minimum packet rate can be aggressive on slower networks.
+          - os: ["windows"]
+            code: nmap.exe -n -p 22 --open -T4 --min-rate 300 {{SUBNET_VAR}}
+            codeLang: sh
+            comment:
+              Requires nmap. Run with sufficient privileges for the selected scan type. The minimum
+              packet rate can be aggressive on slower networks.
+      - label: Find a device’s IP address by MAC address
+        description:
+          Find a device’s local IP address by matching its MAC address on the local network.
+        platforms:
+          - os: ["macos", "linux"]
+            code: sudo nmap -n -sn -T4 {{SUBNET_VAR}} | grep -i -B 2 -F "<mac_address>"
+            codeLang: sh
+            comment:
+              Replace <mac_address> with the device’s MAC address. Requires nmap and access to the
+              same local network. MAC addresses may not appear when scanning across routers.
+          - os: ["windows"]
+            code:
+              nmap.exe -n -sn -T4 {{SUBNET_VAR}} | Select-String -Pattern '<mac_address>'
+              -SimpleMatch -Context 2,0
+            codeLang: ps1
+            comment:
+              Run PowerShell as Administrator. Replace <mac_address> with the device’s MAC address.
+              Requires nmap and access to the same local network.
       - label: Show listening ports
         description: List TCP ports waiting for incoming connections and the processes using them.
         platforms:
@@ -45,7 +78,7 @@ groups:
             code: Get-NetTCPConnection -State Listen
             codeLang: ps1
             secondaryCode:
-              title: "Pretty print"
+              title: Pretty print
               code: |
                 Get-NetTCPConnection -State Listen | ForEach-Object { $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue; [PSCustomObject]@{ Address = $_.LocalAddress; Port = $_.LocalPort; Process = $p.ProcessName; PID = $_.OwningProcess } } | Sort-Object Port | Format-Table -AutoSize
       - label: Check whether a local port is in use
@@ -63,20 +96,8 @@ groups:
             code: Get-NetTCPConnection -LocalPort <port>
             codeLang: ps1
             example: Get-NetTCPConnection -LocalPort 3000
-      - label: Look up a domain's IP address
-        description: Check whether DNS can resolve a hostname to an IP address.
-        platforms:
-          - os: ["macos", "linux"]
-            code: dig <domain>
-            codeLang: sh
-            example: dig example.com
-          - os: ["windows"]
-            code: Resolve-DnsName <domain>
-            codeLang: ps1
-            example: Resolve-DnsName example.com
       - label: Trace the route to a host
-        description:
-          Show the network hops toward a destination; missing hops may simply ignore probes.
+        description: Show the network hops toward a destination.
         platforms:
           - os: ["macos"]
             code: traceroute <host>
@@ -90,6 +111,31 @@ groups:
             code: Test-NetConnection <host> -TraceRoute
             codeLang: ps1
             example: Test-NetConnection example.com -TraceRoute
+  - title: Network Discovery & Scanning
+    description:
+      Discover devices on a local network, identify open ports and inspect hosts and services.
+    items:
+      - label: Discover active devices
+        description: Find active devices on a network without scanning ports.
+        platforms:
+          - os: ["macos", "linux", "windows"]
+            code: nmap -sn <subnet>
+            codeLang: sh
+            example: nmap -sn {{SUBNET_VAR}}
+      - label: Find devices with a specific port open
+        description: Identify network devices accepting connections on a specific port.
+        platforms:
+          - os: ["macos", "linux", "windows"]
+            code: nmap -n -p <port> --open <subnet>
+            codeLang: sh
+            example: nmap -n -p 80 --open {{SUBNET_VAR}}
+      - label: Scan specific ports
+        description: Scan selected TCP ports on a host.
+        platforms:
+          - os: ["macos", "linux", "windows"]
+            code: nmap -p <ports> <host>
+            codeLang: sh
+            example: nmap -p 22,80,443 {{CLIENT_IP_VAR}}
       - label: Test a remote port
         description: Check whether a remote host accepts TCP connections on a specific port.
         platforms:
@@ -101,22 +147,38 @@ groups:
             code: Test-NetConnection <host> -Port <port>
             codeLang: ps1
             example: Test-NetConnection example.com -Port 443
-      - label: Inspect an HTTP or HTTPS request
-        description: Show DNS, connection, TLS and HTTP details to help locate a URL failure.
+      - label: Detect OS and service versions
+        description: Identify a host’s operating system and running service versions.
         platforms:
-          - os: ["macos", "linux"]
-            code: curl -v --connect-timeout 5 --max-time 15 <url>
+          - os: ["macos", "linux", "windows"]
+            code: nmap -sV -O <host>
             codeLang: sh
-            example: curl -v --connect-timeout 5 --max-time 15 https://example.com/
-          - os: ["windows"]
-            code: curl.exe -v --connect-timeout 5 --max-time 15 <url>
-            codeLang: ps1
-            example: curl.exe -v --connect-timeout 5 --max-time 15 https://example.com/
-  - title: Network diagnostics
-    description: Troubleshoot and inspect system network configurations.
+            example: nmap -sV -O {{CLIENT_IP_VAR}}
+            comment: |
+              -sV detects service versions.
+              -O attempts to identify the operating system.
+              Use -sV or -O individually to run only one detection.
+              Requires elevated privileges for reliable OS detection.
+      - label: Perform a comprehensive host scan
+        description:
+          Combine OS detection, service version detection, script scanning and traceroute.
+        platforms:
+          - os: ["macos", "linux", "windows"]
+            code: nmap -A <host>
+            codeLang: sh
+            example: nmap -A {{CLIENT_IP_VAR}}
+      - label: Scan for vulnerabilities
+        description: Check a host for known vulnerabilities using nmap scripts.
+        platforms:
+          - os: ["macos", "linux", "windows"]
+            code: nmap --script vuln <host>
+            codeLang: sh
+            example: nmap --script vuln {{CLIENT_IP_VAR}}
+  - title: Network Interfaces
+    description: Inspect network adapters, interface configuration and wireless connection details.
     items:
-      - label: Show network status
-        description: List network interfaces and their current status.
+      - label: Show network adapters
+        description: List available network interfaces and their current status.
         platforms:
           - os: ["macos"]
             code: networksetup -listallhardwareports
@@ -142,8 +204,8 @@ groups:
             code: Get-NetAdapter -Name <iface>
             codeLang: ps1
             example: Get-NetAdapter -Name Ethernet
-      - label: Set interface state
-        description: Enable or disable a network interface.
+      - label: Enable or disable a network interface
+        description: Change the operational state of a network interface.
         platforms:
           - os: ["macos"]
             code: sudo ifconfig <iface> down
@@ -160,8 +222,8 @@ groups:
             codeLang: ps1
             example: Disable-NetAdapter -Name Ethernet
             comment: Use Enable-NetAdapter to enable the interface.
-      - label: "Show network interface info"
-        description: "Inspect wireless interface details and connection status."
+      - label: Show wireless interface information
+        description: Inspect wireless interface details and connection status.
         platforms:
           - os: ["macos"]
             code: sudo wdutil info
@@ -172,8 +234,11 @@ groups:
           - os: ["windows"]
             code: netsh wlan show interfaces
             codeLang: ps1
+  - title: DNS & Routing
+    description: Inspect DNS resolver configuration, routing tables and static network routes.
+    items:
       - label: Show configured DNS servers
-        description: Display DNS resolver configuration for the system.
+        description: Display the DNS resolver configuration for the system.
         platforms:
           - os: ["macos"]
             code: scutil --dns
@@ -181,89 +246,23 @@ groups:
           - os: ["linux"]
             code: resolvectl status
             codeLang: sh
-            comment: Requires systemd-resolved; inspect /etc/resolv.conf if it is unavailable.
+            comment: Requires systemd-resolved. Inspect /etc/resolv.conf if it is unavailable.
           - os: ["windows"]
             code: Get-DnsClientServerAddress
             codeLang: ps1
-      - label: Capture network packets
-        description: Capture packets on a network interface; stop the capture with Ctrl+C.
+      - label: Look up a domain’s IP address
+        description: Check whether DNS can resolve a hostname to an IP address.
         platforms:
           - os: ["macos", "linux"]
-            code: sudo tcpdump -i <iface>
+            code: dig <domain>
             codeLang: sh
-            example: sudo tcpdump -i en0
+            example: dig example.com
           - os: ["windows"]
-            code: pktmon start --capture
+            code: Resolve-DnsName <domain>
             codeLang: ps1
-            comment:
-              Run pktmon stop to stop the capture. Use pktmon help for additional capture options.
-  - title: Firewall
-    description: Inspect firewall status and manage inbound traffic rules.
-    items:
-      - label: Show UFW status
-        description: Display the status and rules of the UFW firewall.
-        platforms:
-          - os: ["linux"]
-            code: sudo ufw status verbose
-            codeLang: sh
-      - label: List nftables rules
-        description: Display the active nftables ruleset.
-        platforms:
-          - os: ["linux"]
-            code: sudo nft list ruleset
-            codeLang: sh
-      - label: Show application firewall status
-        description: Check whether the macOS application firewall is enabled.
-        platforms:
-          - os: ["macos"]
-            code: /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate
-            codeLang: sh
-      - label: Show Windows firewall profiles
-        description:
-          Display enabled state and default inbound and outbound actions for each profile.
-        platforms:
-          - os: ["windows"]
-            code:
-              Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction,
-              DefaultOutboundAction
-            codeLang: ps1
-      - label: Allow incoming traffic
-        description: Add a rule allowing incoming TCP traffic on a specific port.
-        platforms:
-          - os: ["linux"]
-            code: sudo iptables -A INPUT -p tcp --dport <port> -j ACCEPT
-            codeLang: sh
-            example: sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
-            comment: This changes the active iptables rules and may not persist after reboot.
-          - os: ["windows"]
-            code:
-              New-NetFirewallRule -DisplayName "Allow Port <port>" -Direction Inbound -Protocol TCP
-              -LocalPort <port> -Action Allow
-            codeLang: ps1
-            example:
-              New-NetFirewallRule -DisplayName "Allow Port 22" -Direction Inbound -Protocol TCP
-              -LocalPort 22 -Action Allow
-      - label: Block incoming traffic
-        description: Add a rule blocking incoming TCP traffic on a specific port.
-        platforms:
-          - os: ["linux"]
-            code: sudo iptables -A INPUT -p tcp --dport <port> -j DROP
-            codeLang: sh
-            example: sudo iptables -A INPUT -p tcp --dport 80 -j DROP
-            comment: This changes the active iptables rules and may not persist after reboot.
-          - os: ["windows"]
-            code:
-              New-NetFirewallRule -DisplayName "Block Port <port>" -Direction Inbound -Protocol TCP
-              -LocalPort <port> -Action Block
-            codeLang: ps1
-            example:
-              New-NetFirewallRule -DisplayName "Block Port 80" -Direction Inbound -Protocol TCP
-              -LocalPort 80 -Action Block
-  - title: Routing
-    description: Inspect the routing table and add or remove static routes.
-    items:
+            example: Resolve-DnsName example.com
       - label: Display routing table
-        description: Display the system routing table.
+        description: Display the system routing table and configured network routes.
         platforms:
           - os: ["macos", "linux"]
             code: netstat -rn
@@ -289,63 +288,96 @@ groups:
             example:
               New-NetRoute -DestinationPrefix {{SUBNET_VAR}} -NextHop {{GATEWAY_IP_ADDRESS_VAR}}
               -InterfaceAlias Ethernet
-  - title: nmap
-    description: Network discovery, port scanning and service identification.
+      - label: Remove static route
+        description: Remove an existing route to a destination subnet.
+        platforms:
+          - os: ["macos"]
+            code: sudo route -n delete -net <subnet>
+            codeLang: sh
+            example: sudo route -n delete -net {{SUBNET_VAR}}
+          - os: ["linux"]
+            code: sudo ip route delete <subnet>
+            codeLang: sh
+            example: sudo ip route delete {{SUBNET_VAR}}
+          - os: ["windows"]
+            code: Remove-NetRoute -DestinationPrefix <subnet> -Confirm:$false
+            codeLang: ps1
+            example: Remove-NetRoute -DestinationPrefix {{SUBNET_VAR}} -Confirm:$false
+  - title: Firewall
+    description: Inspect firewall status and manage inbound traffic rules.
     items:
-      - label: Scan network for open port
-        description: Find devices on a network with a specific port open.
+      - label: Show UFW status
+        description: Display the status and rules of the UFW firewall.
         platforms:
-          - os: ["macos", "linux", "windows"]
-            code: nmap -p <port> --open <subnet>
+          - os: ["linux"]
+            code: sudo ufw status verbose
             codeLang: sh
-            example: nmap -p 22 --open {{SUBNET_VAR}}
-      - label: Discover active devices
-        description: Discover active devices on a network without scanning ports.
+      - label: List nftables rules
+        description: Display the active nftables ruleset.
         platforms:
-          - os: ["macos", "linux", "windows"]
-            code: nmap -sn <subnet>
+          - os: ["linux"]
+            code: sudo nft list ruleset
             codeLang: sh
-            example: nmap -sn {{SUBNET_VAR}}
-      - label: Detect service versions
-        description: Detect services and versions running on a host.
+      - label: Show macOS application firewall status
+        description: Check whether the macOS application firewall is enabled.
         platforms:
-          - os: ["macos", "linux", "windows"]
-            code: nmap -sV <host>
+          - os: ["macos"]
+            code: /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate
             codeLang: sh
-            example: nmap -sV {{CLIENT_IP_VAR}}
-      - label: Scan specific ports
-        description: Scan specific ports on a host.
+      - label: Show Windows firewall profiles
+        description:
+          Display enabled state and default inbound and outbound actions for each profile.
         platforms:
-          - os: ["macos", "linux", "windows"]
-            code: nmap -p <ports> <host>
-            codeLang: sh
-            example: nmap -p 22,80,443 {{CLIENT_IP_VAR}}
-      - label: Scan all TCP ports
-        description: Scan all TCP ports on a host.
+          - os: ["windows"]
+            code:
+              Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction,
+              DefaultOutboundAction
+            codeLang: ps1
+      - label: Allow incoming traffic
+        description: Add a firewall rule allowing incoming TCP traffic on a specific port.
         platforms:
-          - os: ["macos", "linux", "windows"]
-            code: nmap -p- <host>
+          - os: ["linux"]
+            code: sudo iptables -A INPUT -p tcp --dport <port> -j ACCEPT
             codeLang: sh
-            example: nmap -p- {{CLIENT_IP_VAR}}
-      - label: Identify operating system
-        description: Attempt to identify the operating system of a host.
+            example: sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+            comment: Modifies active iptables rules and may not persist after reboot.
+          - os: ["windows"]
+            code:
+              New-NetFirewallRule -DisplayName "Allow Port <port>" -Direction Inbound -Protocol TCP
+              -LocalPort <port> -Action Allow
+            codeLang: ps1
+            example:
+              New-NetFirewallRule -DisplayName "Allow Port 22" -Direction Inbound -Protocol TCP
+              -LocalPort 22 -Action Allow
+      - label: Block incoming traffic
+        description: Add a firewall rule blocking incoming TCP traffic on a specific port.
         platforms:
-          - os: ["macos", "linux", "windows"]
-            code: nmap -O <host>
+          - os: ["linux"]
+            code: sudo iptables -A INPUT -p tcp --dport <port> -j DROP
             codeLang: sh
-            example: nmap -O {{CLIENT_IP_VAR}}
-      - label: Comprehensive host scan
-        description: Perform OS detection, version detection, script scanning and traceroute.
+            example: sudo iptables -A INPUT -p tcp --dport 80 -j DROP
+            comment: Modifies active iptables rules and may not persist after reboot.
+          - os: ["windows"]
+            code:
+              New-NetFirewallRule -DisplayName "Block Port <port>" -Direction Inbound -Protocol TCP
+              -LocalPort <port> -Action Block
+            codeLang: ps1
+            example:
+              New-NetFirewallRule -DisplayName "Block Port 80" -Direction Inbound -Protocol TCP
+              -LocalPort 80 -Action Block
+  - title: Packet Capture
+    description: Capture and inspect network traffic for troubleshooting and diagnostics.
+    items:
+      - label: Capture network packets
+        description: Capture packets on a network interface. Stop the capture with Ctrl+C.
         platforms:
-          - os: ["macos", "linux", "windows"]
-            code: nmap -A <host>
+          - os: ["macos", "linux"]
+            code: sudo tcpdump -i <iface>
             codeLang: sh
-            example: nmap -A {{CLIENT_IP_VAR}}
-      - label: Scan for vulnerabilities
-        description: Check a host for known vulnerabilities using Nmap scripts.
-        platforms:
-          - os: ["macos", "linux", "windows"]
-            code: nmap --script vuln <host>
-            codeLang: sh
-            example: nmap --script vuln {{CLIENT_IP_VAR}}
+            example: sudo tcpdump -i en0
+          - os: ["windows"]
+            code: pktmon start --capture
+            codeLang: ps1
+            comment:
+              Run pktmon stop to stop the capture. Use pktmon help for additional capture options.
 ---
