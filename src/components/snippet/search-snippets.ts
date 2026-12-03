@@ -112,6 +112,8 @@ export function getInitialQuery(): QueryState {
 }
 
 export function writeUrl(query: QueryState) {
+  if (typeof window === "undefined") return;
+
   const params = new URLSearchParams();
 
   for (const key of Object.keys(query) as (keyof QueryState)[]) {
@@ -119,7 +121,6 @@ export function writeUrl(query: QueryState) {
   }
 
   const qs = params.toString();
-
   const pathname = window.location.pathname.endsWith("/")
     ? window.location.pathname
     : `${window.location.pathname}/`;

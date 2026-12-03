@@ -12,7 +12,7 @@ import {
 import SnippetTable from "@/components/snippet/table";
 import styles from "@/styles/index.module.css";
 import type { SnippetWithHtml, SortField } from "@/types";
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useMemo, useRef, useState } from "preact/hooks";
 
 interface SnippetContainerProps {
   snippets: SnippetWithHtml[];
@@ -23,33 +23,6 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
   const [searchInput, setSearchInput] = useState(query.search);
   const [debouncedSearch, setDebouncedSearch] = useState(query.search);
   const debounceTimer = useRef<number | undefined>(undefined);
-  const isFirstRender = useRef(true);
-
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    writeUrl(query);
-  }, [query]);
-
-  useEffect(() => {
-    function onPageShow(event: PageTransitionEvent) {
-      if (!event.persisted) return;
-      const next = getInitialQuery();
-      window.clearTimeout(debounceTimer.current);
-      setQuery(next);
-      setSearchInput(next.search);
-      setDebouncedSearch(next.search);
-    }
-
-    window.addEventListener("pageshow", onPageShow);
-    return () => {
-      window.removeEventListener("pageshow", onPageShow);
-      window.clearTimeout(debounceTimer.current);
-    };
-  }, []);
 
   const searchIndex = useMemo(() => buildSnippetSearchIndex(snippets), [snippets]);
 
@@ -104,13 +77,17 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
       .map(({ snippet }) => snippet);
   }, [searchIndex, query.language, query.field, query.direction, debouncedSearch]);
 
-  function updateQuery<K extends keyof QueryState>(key: K, value: QueryState[K]) {
-    setQuery((prev) => ({ ...prev, [key]: value }));
+  function updateQuery(patch: Partial<QueryState>) {
+    setQuery((prev) => {
+      const next = { ...prev, ...patch };
+      writeUrl(next);
+      return next;
+    });
   }
 
   function handleSearch(value: string) {
     setSearchInput(value);
-    updateQuery("search", value);
+    updateQuery({ search: value });
     window.clearTimeout(debounceTimer.current);
     if (!value) {
       setDebouncedSearch("");
@@ -120,11 +97,15 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
   }
 
   function handleSort(field: SortField) {
-    setQuery((prev) => ({
-      ...prev,
-      field,
-      direction: prev.field === field ? (prev.direction === "asc" ? "desc" : "asc") : "asc",
-    }));
+    setQuery((prev) => {
+      const next: QueryState = {
+        ...prev,
+        field,
+        direction: prev.field === field ? (prev.direction === "asc" ? "desc" : "asc") : "asc",
+      };
+      writeUrl(next);
+      return next;
+    });
   }
 
   return (
@@ -171,7 +152,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
               autoComplete="off"
               value={query.language}
               onChange={(event) =>
-                updateQuery("language", (event.currentTarget as HTMLSelectElement).value)
+                updateQuery({ language: (event.currentTarget as HTMLSelectElement).value })
               }>
               <option value="">All languages</option>
               {languageOptions.map((option) => (
@@ -234,7 +215,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
                   backgroundColor: query.view === "grid" ? "rgb(39, 39, 42)" : "",
                   color: query.view === "grid" ? "var(--sl-color-accent-high)" : "",
                 }}
-                onClick={() => updateQuery("view", "grid")}>
+                onClick={() => updateQuery({ view: "grid" })}>
                 <ButtonIcon.grid />
               </button>
               <button
@@ -247,7 +228,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
                   backgroundColor: query.view === "list" ? "rgb(39, 39, 42)" : "",
                   color: query.view === "list" ? "var(--sl-color-accent-high)" : "",
                 }}
-                onClick={() => updateQuery("view", "list")}>
+                onClick={() => updateQuery({ view: "list" })}>
                 <ButtonIcon.list />
               </button>
               <button
@@ -260,7 +241,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
                   backgroundColor: query.view === "table" ? "rgb(39, 39, 42)" : "",
                   color: query.view === "table" ? "var(--sl-color-accent-high)" : "",
                 }}
-                onClick={() => updateQuery("view", "table")}>
+                onClick={() => updateQuery({ view: "table" })}>
                 <ButtonIcon.table />
               </button>
             </div>
