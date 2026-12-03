@@ -10,8 +10,10 @@ import {
   type QueryState,
 } from "@/components/snippet/search-snippets";
 import SnippetTable from "@/components/snippet/table";
+import { LS_SNIPPET_METRICS_KEY } from "@/lib/constants";
+import { getStoredValues } from "@/lib/local-storage";
 import styles from "@/styles/index.module.css";
-import type { SnippetWithHtml, SortField } from "@/types";
+import type { SnippetMetricsStore, SnippetWithHtml, SortField } from "@/types";
 import { useMemo, useRef, useState } from "preact/hooks";
 
 interface SnippetContainerProps {
@@ -24,6 +26,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
   const [debouncedSearch, setDebouncedSearch] = useState(query.search);
   const debounceTimer = useRef<number | undefined>(undefined);
 
+  const metrics = getStoredValues<SnippetMetricsStore>(LS_SNIPPET_METRICS_KEY, {});
   const searchIndex = useMemo(() => buildSnippetSearchIndex(snippets), [snippets]);
 
   const languageOptions = useMemo(() => {
@@ -57,12 +60,16 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
         const aValue =
           query.field === "title"
             ? a.snippet.data.title.toLowerCase()
-            : new Date(a.snippet.data.updatedAt).getTime();
+            : query.field === "updatedAt"
+              ? new Date(a.snippet.data.updatedAt).getTime()
+              : (metrics[a.snippet.id]?.copyCount ?? 0);
 
         const bValue =
           query.field === "title"
             ? b.snippet.data.title.toLowerCase()
-            : new Date(b.snippet.data.updatedAt).getTime();
+            : query.field === "updatedAt"
+              ? new Date(b.snippet.data.updatedAt).getTime()
+              : (metrics[b.snippet.id]?.copyCount ?? 0);
 
         if (aValue < bValue) {
           return query.direction === "asc" ? -1 : 1;
@@ -75,7 +82,7 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
         return 0;
       })
       .map(({ snippet }) => snippet);
-  }, [searchIndex, query.language, query.field, query.direction, debouncedSearch]);
+  }, [searchIndex, query.language, query.field, query.direction, debouncedSearch, metrics]);
 
   function updateQuery(patch: Partial<QueryState>) {
     setQuery((prev) => {
@@ -101,7 +108,14 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
       const next: QueryState = {
         ...prev,
         field,
-        direction: prev.field === field ? (prev.direction === "asc" ? "desc" : "asc") : "asc",
+        direction:
+          prev.field === field
+            ? prev.direction === "asc"
+              ? "desc"
+              : "asc"
+            : field === "popular"
+              ? "desc"
+              : "asc",
       };
       writeUrl(next);
       return next;
@@ -167,6 +181,9 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
               <button
                 type="button"
                 className="btn"
+                aria-label="Sort by title"
+                aria-pressed={query.field === "title"}
+                title="Title"
                 style={{
                   borderRight: 0,
                   borderTopRightRadius: 0,
@@ -186,8 +203,14 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
               <button
                 type="button"
                 className="btn"
+                aria-label="Sort by last updated"
+                aria-pressed={query.field === "updatedAt"}
+                title="Updated at"
                 style={{
                   borderLeft: 0,
+                  borderRight: 0,
+                  borderTopRightRadius: 0,
+                  borderBottomRightRadius: 0,
                   borderTopLeftRadius: 0,
                   borderBottomLeftRadius: 0,
                   backgroundColor: query.field === "updatedAt" ? "rgb(39, 39, 42)" : "",
@@ -200,6 +223,28 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
                   <ButtonIcon.caldown />
                 ) : (
                   <ButtonIcon.calup />
+                )}
+              </button>
+              <button
+                type="button"
+                className="btn"
+                aria-label="Sort by popularity"
+                aria-pressed={query.field === "popular"}
+                title="Popularity"
+                style={{
+                  borderLeft: 0,
+                  borderTopLeftRadius: 0,
+                  borderBottomLeftRadius: 0,
+                  backgroundColor: query.field === "popular" ? "rgb(39, 39, 42)" : "",
+                  color: query.field === "popular" ? "var(--sl-color-accent-high)" : "",
+                }}
+                onClick={() => handleSort("popular")}>
+                {query.field !== "popular" ? (
+                  <ButtonIcon.star />
+                ) : query.direction === "desc" ? (
+                  <ButtonIcon.starplus />
+                ) : (
+                  <ButtonIcon.starminus />
                 )}
               </button>
             </div>

@@ -26,8 +26,15 @@ export type SnippetWithHtml = Snippet & {
 
 export type SelectedLanguage = string;
 export type ToggleView = "grid" | "list" | "table";
-export type SortField = "title" | "updatedAt";
+export type SortField = "title" | "updatedAt" | "popular";
 export type SortDirection = "asc" | "desc";
+
+export type SnippetMetrics = {
+  copyCount: number;
+  lastCopiedAt: number | null;
+};
+
+export type SnippetMetricsStore = Record<string, SnippetMetrics>;
 
 export type LanguageInfo = {
   extension: string;

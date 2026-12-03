@@ -58,7 +58,7 @@ const headMeta = generateHeadMeta({
     prev: false,
     next: false,
   }}>
-  <article class="snippet">
+  <article class="snippet" data-snippet-id={snippet.id}>
     <div class="snippet-header">
       <div>
         <div class="time">{time}</div>
@@ -128,6 +128,12 @@ const headMeta = generateHeadMeta({
     )}
   </article>
 </StarlightPage>
+
+<script>
+  import { initializeSnippetCopy } from "@/components/snippet/snippet-copy-tracker";
+
+  initializeSnippetCopy();
+</script>
 
 <style>
   .snippet-header {

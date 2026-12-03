@@ -101,3 +101,9 @@ const headMeta = generateHeadMeta({
   }}>
   <SnippetContainer client:only="preact" snippets={snippets} />
 </StarlightPage>
+
+<script>
+  import { initializeSnippetCopy } from "@/components/snippet/snippet-copy-tracker";
+
+  initializeSnippetCopy();
+</script>

@@ -1,4 +1,11 @@
-import type { Category, CategorySlug, SettingsForm, SettingsFormField, TimeZone } from "@/types";
+import type {
+  Category,
+  CategorySlug,
+  SettingsForm,
+  SettingsFormField,
+  SnippetMetrics,
+  TimeZone,
+} from "@/types";
 
 export const borderColorVariants = [
   "var(--sl-color-blue)",
@@ -19,6 +26,14 @@ export const colorVariants = [
 ];
 
 export const LS_SETTINGS_KEY = "codeshare-v1-settings";
+export const LS_SNIPPET_QUERY_KEY = "codeshare-v1-snippet-query";
+export const LS_SNIPPET_METRICS_KEY = "codeshare-v1-snippet-metrics";
+
+export const SNIPPET_COPIED_EVENT = "snippet:copied";
+export const EMPTY_METRICS: SnippetMetrics = {
+  copyCount: 0,
+  lastCopiedAt: null,
+};
 
 export const defaultSettingsLocalStorage: SettingsForm = {
   username: "$USERNAME",

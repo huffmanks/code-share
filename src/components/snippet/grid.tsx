@@ -31,7 +31,7 @@ const SnippetCard = memo(function SnippetCard({ snippet }: { snippet: SnippetWit
   }
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-snippet-id={snippet.id}>
       <div className={styles.time}>
         <ButtonIcon.clock />
         <span>{time}</span>

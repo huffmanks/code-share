@@ -89,8 +89,8 @@ export interface QueryState {
 export const DEFAULT_QUERY: QueryState = {
   search: "",
   language: "",
-  field: "title",
-  direction: "asc",
+  field: "popular",
+  direction: "desc",
   view: "grid",
 };
 
@@ -105,8 +105,12 @@ export function getInitialQuery(): QueryState {
   return {
     search: params.get("search") ?? DEFAULT_QUERY.search,
     language: params.get("language") ?? DEFAULT_QUERY.language,
-    field: field === "updatedAt" ? "updatedAt" : DEFAULT_QUERY.field,
-    direction: direction === "desc" ? "desc" : DEFAULT_QUERY.direction,
+    field:
+      field === "title" || field === "updatedAt" || field === "popular"
+        ? field
+        : DEFAULT_QUERY.field,
+    direction:
+      direction === "desc" ? "desc" : direction === "asc" ? "asc" : DEFAULT_QUERY.direction,
     view: view === "list" || view === "table" ? view : DEFAULT_QUERY.view,
   };
 }
@@ -117,9 +121,10 @@ export function writeUrl(query: QueryState) {
   const params = new URLSearchParams();
 
   for (const key of Object.keys(query) as (keyof QueryState)[]) {
-    if (query[key] !== DEFAULT_QUERY[key]) params.set(key, query[key]);
+    if (key === "field" || query[key] !== DEFAULT_QUERY[key]) {
+      params.set(key, query[key]);
+    }
   }
-
   const qs = params.toString();
   const pathname = window.location.pathname.endsWith("/")
     ? window.location.pathname
