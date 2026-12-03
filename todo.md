@@ -1,14 +1,5 @@
 # Todos
 
-## Issues
-
-- [ ] Warnings
-  - [ ] ``[WARN] [starlight-theme-rapide] A `<ThemeSelect>` component override is already defined in your Starlight configuration.``
-  - [ ] ``[WARN] [starlight-theme-rapide] To use `starlight-theme-rapide`, either remove this override or manually render the content from `starlight-theme-rapide/overrides/ThemeSelect.astro`.``
-  - [ ] `[WARN] [content] The collection "i18n" does not exist or is empty. Please check your content config file for errors.`
-- [ ] Refactor [packages/starlight-page-context-action](packages/starlight-page-context-action) to
-      be a pnpm patch instead.
-
 ## Settings
 
 - [ ] Add tabs for package manager in guides. e.g. apt, dnf, homebrew, macports, pacman

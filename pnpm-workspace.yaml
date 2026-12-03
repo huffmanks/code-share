@@ -1,3 +1,5 @@
 allowBuilds:
   esbuild: true
   sharp: false
+patchedDependencies:
+  starlight-page-context-action@0.4.3: patches/starlight-page-context-action@0.4.3.patch
