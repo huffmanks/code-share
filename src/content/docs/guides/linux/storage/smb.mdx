@@ -3,7 +3,7 @@ title: SMB
 description:
   Setup guide for sharing files over a local network using Samba (SMB/CIFS) between Linux and other
   devices.
-lastUpdated: 2026-12-01 16:25:58
+lastUpdated: 2026-12-10 16:11:13
 ---
 
 import { smbConf } from "@/lib/mdx-constants";
@@ -64,11 +64,11 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
 1.  ### Access share
 
-    <Code lang="txt" code={`smb://{{SERVER_IP_VAR}}/shared`} />
+    <Code lang="txt" code={`smb://{{SERVER_IP_ADDRESS_VAR}}{{SMB_SHARE_PATH_VAR}}`} />
 
     Or using hostname (if mDNS/Avahi is working):
 
-    <Code lang="txt" code={`smb://{{HOSTNAME_VAR}}.local/shared`} />
+    <Code lang="txt" code={`smb://{{HOSTNAME_VAR}}.local{{SMB_SHARE_PATH_VAR}}`} />
 
     **Notes:**
     - Replace `shared` with your share name.
@@ -87,7 +87,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
       lang="sh"
       preserveIndent
       wrap
-      code={`smbclient //{{SERVER_IP_VAR}}/shared -U {{USERNAME_VAR}}`}
+      code={`smbclient //{{SERVER_IP_ADDRESS_VAR}}{{SMB_SHARE_PATH_VAR}} -U {{USERNAME_VAR}}`}
     />
 
 </Steps>

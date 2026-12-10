@@ -66,29 +66,29 @@ http:
     service-adguard:
       loadBalancer:
         servers:
-          - url: "{{SERVER_IP_VAR}}:8080"
+          - url: "{{SERVER_IP_ADDRESS_VAR}}:8080"
 
     service-echo-link:
       loadBalancer:
         servers:
-          - url: "{{SERVER_IP_VAR}}:3002"
+          - url: "{{SERVER_IP_ADDRESS_VAR}}:3002"
 
     service-immich:
       loadBalancer:
         servers:
-          - url: "{{SERVER_IP_VAR}}:2283"
+          - url: "{{SERVER_IP_ADDRESS_VAR}}:2283"
 
     service-jellyfin:
       loadBalancer:
         servers:
-          - url: "{{SERVER_IP_VAR}}:8096"
+          - url: "{{SERVER_IP_ADDRESS_VAR}}:8096"
 
     service-linkding:
       loadBalancer:
         servers:
-          - url: "{{SERVER_IP_VAR}}:9090"
+          - url: "{{SERVER_IP_ADDRESS_VAR}}:9090"
 
     service-dynacat:
       loadBalancer:
         servers:
-          - url: "{{SERVER_IP_VAR}}:8282"
+          - url: "{{SERVER_IP_ADDRESS_VAR}}:8282"

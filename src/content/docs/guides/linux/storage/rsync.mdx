@@ -1,7 +1,7 @@
 ---
 title: rsync
 description: Guide for synchronizing files and directories between systems using rsync over SSH.
-lastUpdated: 2026-12-01 17:02:29
+lastUpdated: 2026-12-10 16:10:42
 ---
 
 import { Aside, Code, Steps } from "@astrojs/starlight/components";
@@ -30,13 +30,13 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
 2.  ### Basic sync
 
-    Synchronize a local directory to a remote server. The `-a` flag preserves permissions/links, and
+    Synchronize a local directory to a remote client. The `-a` flag preserves permissions/links, and
     `-v` provides verbose output.
 
     <Code
       lang="sh"
       wrap
-      code={`rsync -av {{RSYNC_LOCAL_PATH_VAR}} {{USERNAME_VAR}}@{{SERVER_IP_VAR}}:{{RSYNC_REMOTE_PATH_VAR}}`}
+      code={`rsync -av {{RSYNC_SRC_PATH_VAR}} {{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}`}
     />
 
 3.  ### Sync with compression and progress
@@ -47,7 +47,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
     <Code
       lang="sh"
       wrap
-      code={`rsync -avzP {{RSYNC_LOCAL_PATH_VAR}} {{USERNAME_VAR}}@{{SERVER_IP_VAR}}:{{RSYNC_REMOTE_PATH_VAR}}`}
+      code={`rsync -avzP {{RSYNC_SRC_PATH_VAR}} {{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}`}
     />
 
 4.  ### Delete extraneous files
@@ -55,10 +55,15 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
     Use the `--delete` flag to remove files on the destination that no longer exist on the source,
     keeping them perfectly in sync.
 
+    <Aside type="caution">
+      Always perform a `--dry-run` before executing a command with `--delete` to see what changes
+      will be made without actually transferring files.
+    </Aside>
+
     <Code
       lang="sh"
       wrap
-      code={`rsync -av --delete {{RSYNC_LOCAL_PATH_VAR}} {{USERNAME_VAR}}@{{SERVER_IP_VAR}}:{{RSYNC_REMOTE_PATH_VAR}}`}
+      code={`rsync -av --delete {{RSYNC_SRC_PATH_VAR}} {{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}`}
     />
 
 </Steps>
@@ -74,7 +79,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
     <Code
       lang="sh"
       wrap
-      code={`rsync -av {{USERNAME_VAR}}@{{SERVER_IP_VAR}}:{{RSYNC_REMOTE_PATH_VAR}} {{RSYNC_LOCAL_PATH_VAR}}`}
+      code={`rsync -av {{USERNAME_VAR}}@{{SERVER_IP_ADDRESS_VAR}}:{{RSYNC_DEST_PATH_VAR}} {{RSYNC_SRC_PATH_VAR}}`}
     />
 
 2.  ### Custom SSH port
@@ -84,34 +89,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
     <Code
       lang="sh"
       wrap
-      code={`rsync -av -e 'ssh -p 2222' {{USERNAME_VAR}}@{{SERVER_IP_VAR}}:{{RSYNC_REMOTE_PATH_VAR}} {{RSYNC_LOCAL_PATH_VAR}}`}
-    />
-
-</Steps>
-
-## Maintenance
-
-<Steps>
-
-1.  ### Dry run
-
-    Always perform a dry run before executing a command with `--delete` to see what changes will be
-    made without actually transferring files.
-
-    <Code
-      lang="sh"
-      wrap
-      code={`rsync -av --dry-run {{RSYNC_LOCAL_PATH_VAR}} {{USERNAME_VAR}}@{{SERVER_IP_VAR}}:{{RSYNC_REMOTE_PATH_VAR}}`}
-    />
-
-2.  ### Exclude files
-
-    Exclude specific files or directories (like `node_modules` or `.git`) from being synchronized.
-
-    <Code
-      lang="sh"
-      wrap
-      code={`rsync -av --exclude '{{PATTERN_VAR}}' {{RSYNC_LOCAL_PATH_VAR}} {{USERNAME_VAR}}@{{SERVER_IP_VAR}}:{{RSYNC_REMOTE_PATH_VAR}}`}
+      code={`rsync -av -e 'ssh -p 2222' {{USERNAME_VAR}}@{{SERVER_IP_ADDRESS_VAR}}:{{RSYNC_DEST_PATH_VAR}} {{RSYNC_SRC_PATH_VAR}}`}
     />
 
 </Steps>

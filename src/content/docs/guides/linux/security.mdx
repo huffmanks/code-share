@@ -175,7 +175,7 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
       lang="sh"
       wrap
       preserveIndent
-      code={`sudo ufw allow from {{SERVER_IP_VAR}} to any port $PORT_NUMBER proto tcp comment 'Custom Rule'`}
+      code={`sudo ufw allow from {{SERVER_IP_ADDRESS_VAR}} to any port $PORT_NUMBER proto tcp comment 'Custom Rule'`}
     />
 
 3.  ### Service rules

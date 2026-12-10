@@ -18,10 +18,10 @@ const { port, isHttps = false } = Astro.props;
   <span> or </span>
   <a
     class="link"
-    href={`http${isHttps ? "s" : ""}://{{SERVER_IP_VAR}}:${port}`}
+    href={`http${isHttps ? "s" : ""}://{{SERVER_IP_ADDRESS_VAR}}:${port}`}
     target="_blank"
     rel="noopener">
-    {`http${isHttps ? "s" : ""}://{{SERVER_IP_VAR}}:${port}`}
+    {`http${isHttps ? "s" : ""}://{{SERVER_IP_ADDRESS_VAR}}:${port}`}
   </a>
 </p>
 

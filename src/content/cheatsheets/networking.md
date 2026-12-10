@@ -135,7 +135,7 @@ groups:
           - os: ["macos", "linux", "windows"]
             code: nmap -p <ports> <host>
             codeLang: sh
-            example: nmap -p 22,80,443 {{CLIENT_IP_VAR}}
+            example: nmap -p 22,80,443 {{CLIENT_IP_ADDRESS_VAR}}
       - label: Test a remote port
         description: Check whether a remote host accepts TCP connections on a specific port.
         platforms:
@@ -153,7 +153,7 @@ groups:
           - os: ["macos", "linux", "windows"]
             code: nmap -sV -O <host>
             codeLang: sh
-            example: nmap -sV -O {{CLIENT_IP_VAR}}
+            example: nmap -sV -O {{CLIENT_IP_ADDRESS_VAR}}
             comment: |
               -sV detects service versions.
               -O attempts to identify the operating system.
@@ -166,14 +166,14 @@ groups:
           - os: ["macos", "linux", "windows"]
             code: nmap -A <host>
             codeLang: sh
-            example: nmap -A {{CLIENT_IP_VAR}}
+            example: nmap -A {{CLIENT_IP_ADDRESS_VAR}}
       - label: Scan for vulnerabilities
         description: Check a host for known vulnerabilities using nmap scripts.
         platforms:
           - os: ["macos", "linux", "windows"]
             code: nmap --script vuln <host>
             codeLang: sh
-            example: nmap --script vuln {{CLIENT_IP_VAR}}
+            example: nmap --script vuln {{CLIENT_IP_ADDRESS_VAR}}
   - title: Network Interfaces
     description: Inspect network adapters, interface configuration and wireless connection details.
     items:

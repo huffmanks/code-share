@@ -245,7 +245,7 @@ filtering:
   safebrowsing_block_host: standard-block.dns.adguard.com
   rewrites:
     - domain: '*.{{BASE_SUB_DOMAIN_VAR}}'
-      answer: {{VIRTUAL_IP_VAR}}
+      answer: {{VIRTUAL_IP_ADDRESS_VAR}}
       enabled: true
   safe_fs_patterns:
     - /opt/adguardhome/work/userfilters/*

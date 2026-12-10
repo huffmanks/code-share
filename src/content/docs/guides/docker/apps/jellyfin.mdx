@@ -14,6 +14,7 @@ references:
     icon: "jellyfin-icon"
 ---
 
+import BackupScript from "@/components/guides/backup-script.astro";
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
 import { Code } from "@astrojs/starlight/components";
@@ -50,3 +51,13 @@ docker compose up -d
 ## Open web ui
 
 <OpenWebUI port="8096" />
+
+## Backups
+
+<BackupScript
+  basePath="{{DOCKER_PATH_VAR}}/jellyfin/"
+  containerName="jellyfin"
+  backupSrcDir="config/"
+  backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/jellyfin/"
+  excludedPaths={[".jellyfin-data", "log/", "metadata/", "plugins/"]}
+/>

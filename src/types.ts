@@ -46,26 +46,27 @@ export type LanguageInfo = {
 
 export type SettingsForm = {
   username: string;
+  hostname: string;
+  sshHost: string;
+  baseSubDomain: string;
+  timeZone: string;
   serverIpAddress: string;
   clientIpAddress: string;
   virtualIpAddress: string;
   gatewayIpAddress: string;
-  baseSubDomain: string;
-  hostname: string;
   subnet: string;
-  timeZone: string;
   dockerPath: string;
   externalHddPath: string;
   externalHddUuid: string;
   nfsSharePath: string;
   nfsMountPath: string;
+  rsyncSrcPath: string;
+  rsyncDestPath: string;
   smbSharePath: string;
-  rsyncLocalPath: string;
-  rsyncRemotePath: string;
 };
 
-export type Category = "Networking" | "Docker" | "HDD" | "File sharing";
-export type CategorySlug = "networking" | "docker" | "hdd" | "file-sharing";
+export type Category = "Docker" | "HDD" | "File sharing" | "Networking" | "User";
+export type CategorySlug = "docker" | "hdd" | "file-sharing" | "networking" | "user";
 
 export type TimeZone = {
   identifier: string;
@@ -76,6 +77,7 @@ export type SettingsFormField = {
   id: string;
   label: string;
   placeholder: string;
+  example: string;
   name: keyof SettingsForm;
   selectOptions?: Array<TimeZone>;
   defaultValue: string;

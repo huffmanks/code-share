@@ -37,7 +37,7 @@ export function SettingsSelect({ field, settings, setSettings }: SettingsSelectP
         ))}
       </select>
       <p id={`${field.id}:form-item-description`} className={styles.description}>
-        {`e.g. ${field.placeholder}` || `Select your preferred ${field.label.toLowerCase()}`}
+        {`e.g. ${field.example}` || `Select your preferred ${field.label.toLowerCase()}`}
       </p>
     </>
   );

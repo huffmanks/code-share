@@ -2,7 +2,7 @@
 title: NFS
 description:
   Setup guide for sharing files over a local network using NFS between Linux and Unix-like systems.
-lastUpdated: 2026-12-01 17:02:19
+lastUpdated: 2026-12-10 16:11:07
 ---
 
 import { Aside, Code, Steps } from "@astrojs/starlight/components";
@@ -36,7 +36,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
       lang="sh"
       preserveIndent
       wrap
-      code={`echo "{{NFS_SHARE_VAR}} {{CLIENT_IP_VAR}}(rw,sync,no_subtree_check)" | sudo tee -a /etc/exports`}
+      code={`echo "{{NFS_SHARE_PATH_VAR}} {{CLIENT_IP_ADDRESS_VAR}}(rw,sync,no_subtree_check)" | sudo tee -a /etc/exports`}
     />
 
 3.  ### Apply export
@@ -72,7 +72,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
     Make a local directory where the shared files will be mounted.
 
-    <Code lang="sh" code={`mkdir -p {{NFS_MOUNT_VAR}}`} />
+    <Code lang="sh" code={`mkdir -p {{NFS_MOUNT_PATH_VAR}}`} />
 
 3.  ### Manual mount
 
@@ -81,7 +81,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
     <Code
       lang="sh"
       wrap
-      code={`sudo mount {{SERVER_IP_VAR}}:{{NFS_SHARE_VAR}} {{NFS_MOUNT_VAR}}`}
+      code={`sudo mount {{SERVER_IP_ADDRESS_VAR}}:{{NFS_SHARE_PATH_VAR}} {{NFS_MOUNT_PATH_VAR}}`}
     />
 
 4.  ### Automount
@@ -93,7 +93,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
     <Code
       lang="sh"
       wrap
-      code={`{SERVER_IP_VAR}:{{NFS_SHARE_VAR}}	{{NFS_MOUNT_VAR}}	nfs	noauto,x-systemd.automount,_netdev,nofail,timeo=5,retrans=2	0	0`}
+      code={`{SERVER_IP_ADDRESS_VAR}:{{NFS_SHARE_PATH_VAR}}	{{NFS_MOUNT_PATH_VAR}}	nfs	noauto,x-systemd.automount,_netdev,nofail,timeo=5,retrans=2	0	0`}
     />
 
 5.  ### Unmount
@@ -101,6 +101,6 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
     Unmount the shared directory. The `-l` (lazy) flag defers unmounting until the directory is no
     longer in use.
 
-    <Code lang="sh" code={`sudo umount -l {{NFS_MOUNT_VAR}}`} />
+    <Code lang="sh" code={`sudo umount -l {{NFS_MOUNT_PATH_VAR}}`} />
 
 </Steps>

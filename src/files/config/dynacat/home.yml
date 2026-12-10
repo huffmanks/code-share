@@ -17,7 +17,7 @@
           groups:
             - links:
                 - title: EchoLink
-                  url: https://echo.lan.huffmanks.com
+                  url: https://echo.{{BASE_SUB_DOMAIN_VAR}}
                 - title: Github
                   url: https://github.com/huffmanks?tab=repositories
                 - title: Tools
@@ -87,14 +87,14 @@
           show-history: true
           sites:
             - title: AdGuard Home
-              url: http://{{SERVER_IP_VAR}}:8080
+              url: http://{{SERVER_IP_ADDRESS_VAR}}:8080
               icon: sh:adguard-home
             - title: Immich
-              url: http://{{SERVER_IP_VAR}}:2283
+              url: http://{{SERVER_IP_ADDRESS_VAR}}:2283
               icon: sh:immich
             # not working
             # - title: Jellyfin
-            #   url: http://{{SERVER_IP_VAR}}:8096
+            #   url: http://{{SERVER_IP_ADDRESS_VAR}}:8096
             #   icon: sh:jellyfin
             #   method: HEAD
 

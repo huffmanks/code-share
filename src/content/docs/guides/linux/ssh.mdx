@@ -39,7 +39,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
              Use `ssh-copy-id` to automatically handle directory creation and permissions on the remote server.
 
-             <Code lang="sh" wrap code={`ssh-copy-id -i ~/.ssh/id_{{HOSTNAME_VAR}} {{USERNAME_VAR}}@{{SERVER_IP_VAR}}`} />
+             <Code lang="sh" wrap code={`ssh-copy-id -i ~/.ssh/id_{{HOSTNAME_VAR}} {{USERNAME_VAR}}@{{SERVER_IP_ADDRESS_VAR}}`} />
 
        </Steps>
 

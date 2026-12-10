@@ -31,7 +31,7 @@ Host *
 
 # Example host
 Host {{HOSTNAME_VAR}}
-    HostName {{SERVER_IP_VAR}}
+    HostName {{SERVER_IP_ADDRESS_VAR}}
     User {{USERNAME_VAR}}
     Port 22
     IdentityFile ~/.ssh/id_{{HOSTNAME_VAR}}
@@ -235,7 +235,7 @@ done
 // src/content/docs/guides/linux/storage/smb.mdx
 export const smbConf = `
 [shared]
-   path = {{SMB_SHARE_VAR}}
+   path = {{SMB_SHARE_PATH_VAR}}
    read only = no
    browsable = yes
    guest ok = no
@@ -303,8 +303,8 @@ net/ipv6/conf/default/forwarding=1
 `;
 
 // src/content/docs/guides/docker/archived/nginx-proxy-manager.mdx
-export const serverIp = `{{SERVER_IP_VAR}}`;
-export const virtualIp = `{{VIRTUAL_IP_VAR}}`;
+export const serverIp = `{{SERVER_IP_ADDRESS_VAR}}`;
+export const virtualIp = `{{VIRTUAL_IP_ADDRESS_VAR}}`;
 export const npmServerLink = `http://${serverIp}:81`;
 export const adguardSetupLink = `http://${serverIp}:3000`;
 export const adguardAdminLink = `http://${serverIp}:8080`;
@@ -442,3 +442,72 @@ meta.backspace = delete
 # Rename file
 meta.enter = f2
 `;
+
+// src/components/guides/backup-script.astro
+export function rsyncBackups({
+  containerName,
+  backupSrcPath,
+  backupDestPath,
+  logPath,
+  composeFile,
+  excludedPaths,
+}: {
+  containerName: string;
+  backupSrcPath: string;
+  backupDestPath: string;
+  logPath: string;
+  composeFile: string;
+  excludedPaths: Array<string>;
+}) {
+  const bashExcludedPaths = excludedPaths.map((p) => `"${p.replace(/"/g, '\\"')}"`).join(" ");
+  const [sshHost, remotePath] = backupDestPath.split(/:(.*)/s).slice(0, 2);
+
+  return `#!/bin/bash
+
+# Configuration
+SSH_HOST="${sshHost}"
+REMOTE_PATH="${remotePath}"
+CONTAINER_NAME="${containerName}"
+BACKUP_SRC_PATH="${backupSrcPath}"
+BACKUP_DEST_PATH="${backupDestPath}"
+LOG_PATH="${logPath}"
+COMPOSE_FILE="${composeFile}"
+EXCLUDED_PATHS=(${bashExcludedPaths})
+
+# Ensure directories exists
+mkdir -p "$LOG_PATH"
+ssh "$SSH_HOST" "mkdir -p '$REMOTE_PATH'"
+
+# Create a timestamped log file for this run
+LOG_FILE="$LOG_PATH/backup_$(date +%Y%m%d_%H%M%S).log"
+
+echo "=== "$CONTAINER_NAME" backup started: $(date) ===" | tee -a "$LOG_FILE"
+
+EXCLUDE_FLAGS=()
+for path in "\${EXCLUDED_PATHS[@]}"; do
+  EXCLUDE_FLAGS+=(--exclude="$path")
+done
+
+trap 'docker compose -f "$COMPOSE_FILE" start "$CONTAINER_NAME"' EXIT
+
+if ! docker compose -f "$COMPOSE_FILE" stop "$CONTAINER_NAME"; then
+  echo "Failed to stop $CONTAINER_NAME." | tee -a "$LOG_FILE"
+  exit 1
+fi
+
+# Run rsync with all your flags
+rsync -avhP --delete \\
+  "\${EXCLUDE_FLAGS[@]}" \\
+  "$BACKUP_SRC_PATH" "$BACKUP_DEST_PATH" 2>&1 | tee -a "$LOG_FILE"
+
+EXIT_STATUS=\${PIPESTATUS[0]}
+
+echo "=== "$CONTAINER_NAME" backup finished: $(date) (Exit code: $EXIT_STATUS) ===" | tee -a "$LOG_FILE"
+
+# Clean up old logs: keep only the 3 most recent log files
+find "$LOG_PATH" -name 'backup_*.log' -type f -printf '%T@ %p\n' |
+  sort -rn | tail -n +4 | cut -d' ' -f2- | xargs -r rm -f
+
+exit $EXIT_STATUS
+`;
+}

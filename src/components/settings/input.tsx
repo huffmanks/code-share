@@ -34,7 +34,7 @@ export function SettingsInput({ field, settings, setSettings }: SettingsInputPro
         aria-describedby={`${field.id}:form-item-description`}
       />
       <p id={`${field.id}:form-item-description`} className={styles.description}>
-        e.g. {field.placeholder}
+        e.g. {field.example}
       </p>
     </>
   );

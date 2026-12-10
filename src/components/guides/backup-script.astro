@@ -1,0 +1,49 @@
+---
+import { rsyncBackups } from "@/lib/mdx-constants";
+import { Aside, Code } from "@astrojs/starlight/components";
+
+type Props = {
+  basePath: string;
+  containerName: string;
+  backupSrcDir: string;
+  backupDestPath: string;
+  excludedPaths: Array<string>;
+};
+
+const { basePath, containerName, backupSrcDir, backupDestPath, excludedPaths } = Astro.props;
+
+const scriptPath = `${basePath}backup.sh`;
+---
+
+<Aside type="note">
+  Update the <a href="/settings/#docker">Docker: Stacks path</a> and{" "}
+  <a href="/settings/#file-sharing">Rsync: Destination path</a> in settings to change the
+  corresponding paths.
+</Aside>
+
+<h3>Backup script</h3>
+<Code lang="sh" wrap preserveIndent code={`nano ${scriptPath}`} />
+<Code
+  lang="sh"
+  title={scriptPath}
+  wrap
+  preserveIndent
+  code={rsyncBackups({
+    containerName,
+    backupSrcPath: `${basePath}${backupSrcDir}`,
+    backupDestPath,
+    logPath: `${basePath}backup_logs/`,
+    composeFile: `${basePath}compose.yml`,
+    excludedPaths,
+  })}
+/>
+
+<h3>Make executable</h3>
+<Code lang="sh" wrap preserveIndent code={`chmod +x ${scriptPath}`} />
+
+<h3>Manual run</h3>
+<Code lang="txt" wrap preserveIndent code={scriptPath} />
+
+<h3>Automate with cron job</h3>
+<Code lang="sh" wrap preserveIndent code="crontab -e" />
+<Code lang="sh" wrap preserveIndent code={`0 3 * * * ${scriptPath} >/dev/null 2>&1`} />

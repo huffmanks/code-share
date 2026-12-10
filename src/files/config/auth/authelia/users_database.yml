@@ -1,8 +1,8 @@
 users:
-  huffmanks:
+  "{{USERNAME_VAR}}":
     displayname: "Admin"
     password: "PASTE_YOUR_HASH_HERE" # docker run --rm authelia/authelia:latest authelia crypto hash generate argon2 --password 'your_secure_password'
-    email: "admin@huffmanks.com"
+    email: "admin@{{BASE_SUB_DOMAIN_VAR}}"
     groups:
       - admins
       - dev

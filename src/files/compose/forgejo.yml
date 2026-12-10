@@ -11,7 +11,7 @@ services:
     networks:
       - forgejo
     volumes:
-      - ./forgejo:/data
+      - ./data:/data
       - /etc/localtime:/etc/localtime:ro
     restart: always
 
