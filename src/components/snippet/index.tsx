@@ -57,29 +57,39 @@ export default function SnippetContainer({ snippets }: SnippetContainerProps) {
           return b.score - a.score;
         }
 
+        const direction = query.direction === "desc" ? -1 : 1;
+
+        if (query.field === "popular") {
+          const metricsA = metrics[a.snippet.id];
+          const metricsB = metrics[b.snippet.id];
+
+          const copiesA = metricsA?.copyCount ?? 0;
+          const copiesB = metricsB?.copyCount ?? 0;
+
+          if (copiesA > 0 !== copiesB > 0) {
+            return (copiesB > 0 ? 1 : -1) * -direction;
+          }
+
+          if (copiesA !== copiesB) {
+            return (copiesB - copiesA) * -direction;
+          }
+
+          if (copiesA > 0) {
+            return ((metricsB?.lastCopiedAt ?? 0) - (metricsA?.lastCopiedAt ?? 0)) * -direction;
+          }
+        }
+
         const aValue =
           query.field === "title"
             ? a.snippet.data.title.toLowerCase()
-            : query.field === "updatedAt"
-              ? new Date(a.snippet.data.updatedAt).getTime()
-              : (metrics[a.snippet.id]?.copyCount ?? 0);
+            : new Date(a.snippet.data.updatedAt).getTime();
 
         const bValue =
           query.field === "title"
             ? b.snippet.data.title.toLowerCase()
-            : query.field === "updatedAt"
-              ? new Date(b.snippet.data.updatedAt).getTime()
-              : (metrics[b.snippet.id]?.copyCount ?? 0);
+            : new Date(b.snippet.data.updatedAt).getTime();
 
-        if (aValue < bValue) {
-          return query.direction === "asc" ? -1 : 1;
-        }
-
-        if (aValue > bValue) {
-          return query.direction === "asc" ? 1 : -1;
-        }
-
-        return 0;
+        return aValue < bValue ? -direction : aValue > bValue ? direction : 0;
       })
       .map(({ snippet }) => snippet);
   }, [searchIndex, query.language, query.field, query.direction, debouncedSearch, metrics]);

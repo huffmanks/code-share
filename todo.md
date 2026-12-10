@@ -9,9 +9,6 @@
 ## Snippets
 
 - [ ] Add localStorage for urlParams to save across visits.
-- [ ] Add sort by popularity. (using metrics most copied, most recently updated (not necessarily
-      newest), etc.)
-- [ ] Keep track of most copied snippets.
 
 ---
 
