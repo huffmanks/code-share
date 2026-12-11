@@ -1,0 +1,65 @@
+services:
+  slskd:
+    image: slskd/slskd
+    container_name: slskd
+    network_mode: "service:music-gluetun"
+    depends_on:
+      - music-gluetun
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - SLSKD_REMOTE_CONFIGURATION=false
+    volumes:
+      - ./slskd/data:/app
+      - ./data/slskd:/app/data
+      - ./data/downloads/aurral:/data/downloads/aurral
+      - ./media:/data
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
+
+  aurral:
+    image: ghcr.io/lklynet/aurral:latest
+    container_name: aurral
+    restart: unless-stopped
+    network_mode: "service:music-gluetun"
+    depends_on:
+      - music-gluetun
+    environment:
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - ./aurral/config:/config
+      - ./data/aurral/aurral.db:/config/aurral.db
+      - ./data/downloads/aurral:/data/downloads/aurral
+      - ./media:/data
+    deploy:
+      resources:
+        limits:
+          cpus: "0.75"
+          memory: 512M
+
+  music-gluetun:
+    image: qmcgaw/gluetun
+    container_name: music-gluetun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "5030:5030"
+      - "5031:5031"
+      - "50300:50300"
+      - "3011:3001"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      VPN_SERVICE_PROVIDER: protonvpn
+      VPN_TYPE: openvpn
+      OPENVPN_USER: ${OPENVPN_USER}
+      OPENVPN_PASSWORD: ${OPENVPN_PASSWORD}
+      SERVER_COUNTRIES: Netherlands
+      FREE_ONLY: on
+      LAN_NETWORK: "{{SUBNET_VAR}}"
+    restart: always

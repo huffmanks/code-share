@@ -1,0 +1,86 @@
+---
+title: Music
+description:
+  "Music services for discovering, downloading, managing and streaming music across your devices."
+lastUpdated: 2026-12-10 18:54:47
+references:
+  - heading: Aurral
+    items:
+      - href: https://github.com/lklynet/aurral
+        label: GitHub
+        icon: "github-icon"
+      - href: https://docs.aurral.org
+        label: Docs
+        icon: "aurral-icon"
+  - heading: Aurral
+    items:
+      - href: https://github.com/slskd/slskd
+        label: GitHub
+        icon: "github-icon"
+---
+
+import BackupScript from "@/components/guides/backup-script.astro";
+import OpenWebUI from "@/components/guides/open-webui.astro";
+import ReferenceLinks from "@/components/guides/reference-links.astro";
+import { Code } from "@astrojs/starlight/components";
+import composeYml from "/src/files/compose/music.yml?raw";
+import slskdConfigYml from "/src/files/config/slskd/slskd.yml?raw";
+import env from "/src/files/env/music.env?raw";
+
+<p>{frontmatter.description}</p>
+
+### References
+
+<ReferenceLinks references={frontmatter.references} />
+
+---
+
+## Make directory
+
+```sh wrap preserveIndent
+mkdir -p {{DOCKER_PATH_VAR}}/music/{aurral,data,media} {{DOCKER_PATH_VAR}}/music/slskd/data && cd {{DOCKER_PATH_VAR}}/music
+```
+
+## compose.yml
+
+```sh
+nano compose.yml
+```
+
+<Code lang="yml" title="compose.yml" wrap preserveIndent code={composeYml} />
+
+## .env
+
+```sh
+nano .env
+```
+
+<Code lang="dotenv" title=".env" wrap preserveIndent code={env} />
+
+## slskd.yml
+
+```sh
+nano ./slskd/data/slskd.yml
+```
+
+<Code lang="yml" title="./slskd/data/slskd.yml" wrap preserveIndent code={slskdConfigYml} />
+
+## Start container
+
+```sh
+docker compose up -d
+```
+
+## Open web ui
+
+<OpenWebUI port="3011" />
+
+## Backups
+
+<BackupScript
+  basePath="{{DOCKER_PATH_VAR}}/music/"
+  containerName="aurral slskd"
+  backupSrcDir="data/"
+  backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/music/"
+  excludedPaths={[]}
+/>

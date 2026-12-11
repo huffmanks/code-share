@@ -7,8 +7,8 @@ services:
     volumes:
       - ./vw-data/:/data/
     environment:
-      DOMAIN: "https://vw.domain.tld" # update
+      DOMAIN: "https://vw.{{BASE_SUB_DOMAIN_VAR}}"
       WEBSOCKET_ENABLED: true
-      SIGNUPS_ALLOWED: false # Flip to false after creating your account
+      SIGNUPS_ALLOWED: true # Flip to false after creating your account
       EXPERIMENTAL_CLIENT_FEATURE_FLAGS: ssh-key-vault-item,ssh-agent-v2
     restart: unless-stopped

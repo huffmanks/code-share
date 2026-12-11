@@ -1,0 +1,22 @@
+directories:
+  incomplete: /data/downloads/incomplete
+  downloads: /data/downloads/slskd
+shares:
+  directories:
+    - /data/downloads/aurral
+  filters:
+    - ^\.
+    - \.ini$
+    - .DS_Store$
+web:
+  authentication:
+    disabled: false
+    username: # SLSKD_USERNAME
+    password: # SLSKD_PASSWORD
+    api_keys:
+      aurral:
+        key: # AURRAL_API_KEY
+        role: administrator
+soulseek:
+  username: # SLSKD_USERNAME
+  password: # SLSKD_PASSWORD

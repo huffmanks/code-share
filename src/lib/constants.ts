@@ -297,6 +297,7 @@ export const settingsFormFields: Array<SettingsFormField> = [
 ];
 
 export const appPorts = {
+  aurral: 3011,
   adguard: 8080,
   arcane: 3552,
   authelia: 9091,
@@ -312,7 +313,6 @@ export const appPorts = {
   forgejo: 3004,
   gitea: 3004,
   glance: 8282,
-  gluetun: 8920,
   homeAssistant: 8123,
   immichServer: 2283,
   itTools: 8283,
@@ -333,6 +333,7 @@ export const appPorts = {
   pinchflat: 8945,
   plex: 32400,
   pocketId: 1411,
+  slskd: ["5030", "5031", "50300"],
   termix: 8181,
   tinyMediaManagerWeb: 4000,
   tinyMediaManagerVnc: 5900,
@@ -392,4 +393,6 @@ export const customIcons = [
   "dynacat-icon",
   "termix-icon",
   "nura-icon",
+  "aurral-icon",
+  "linkding-icon",
 ] as const;
