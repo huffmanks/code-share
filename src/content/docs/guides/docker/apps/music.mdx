@@ -78,6 +78,7 @@ docker compose up -d
 ## Backups
 
 <BackupScript
+  isFullBackup={false}
   basePath="{{DOCKER_PATH_VAR}}/music/"
   containerName="aurral slskd"
   backupSrcDir="data/"

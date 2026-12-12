@@ -89,9 +89,10 @@ nano .env
 ## Backups
 
 <BackupScript
+  isFullBackup={false}
   basePath="{{DOCKER_PATH_VAR}}/immich/"
   containerName="immich-server"
   backupSrcDir="library/"
   backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/immich/"
-  excludedPaths={["thumbs/", "encoded-video/"]}
+  excludedPaths={["thumbs", "encoded-video"]}
 />

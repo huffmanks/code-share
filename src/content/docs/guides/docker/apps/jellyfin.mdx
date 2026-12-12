@@ -59,5 +59,6 @@ docker compose up -d
   containerName="jellyfin"
   backupSrcDir="config/"
   backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/jellyfin/"
-  excludedPaths={[".jellyfin-data", "log/", "metadata/", "plugins/"]}
+  maxFullBackups={3}
+  excludedPaths={[".jellyfin-data", "log", "metadata", "plugins"]}
 />

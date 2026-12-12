@@ -3,16 +3,28 @@ import { rsyncBackups } from "@/lib/mdx-constants";
 import { Aside, Code } from "@astrojs/starlight/components";
 
 type Props = {
+  isFullBackup?: boolean;
   basePath: string;
   containerName: string;
   backupSrcDir: string;
   backupDestPath: string;
+  maxFullBackups?: number;
   excludedPaths: Array<string>;
 };
 
-const { basePath, containerName, backupSrcDir, backupDestPath, excludedPaths } = Astro.props;
+const {
+  isFullBackup = true,
+  basePath,
+  containerName,
+  backupSrcDir,
+  backupDestPath,
+  maxFullBackups = 1,
+  excludedPaths,
+} = Astro.props;
 
 const scriptPath = `${basePath}backup.sh`;
+const fullBackupPath = `${basePath}full-backups/`;
+const normalizedExcludedPaths = excludedPaths.map((p) => p.replace(/\/+$/, ""));
 ---
 
 <Aside type="note">
@@ -29,12 +41,15 @@ const scriptPath = `${basePath}backup.sh`;
   wrap
   preserveIndent
   code={rsyncBackups({
+    isFullBackup,
     containerName,
     backupSrcPath: `${basePath}${backupSrcDir}`,
     backupDestPath,
+    fullBackupPath,
+    maxFullBackups,
     logPath: `${basePath}backup_logs/`,
     composeFile: `${basePath}compose.yml`,
-    excludedPaths,
+    excludedPaths: normalizedExcludedPaths,
   })}
 />
 
