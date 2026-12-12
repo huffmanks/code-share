@@ -3,7 +3,7 @@ title: Gickup
 description:
   Gickup is a tool that allows you to clone/mirror repositories from one hoster to another. This is
   useful if you want to have a backup of your repositories on another hoster or to a local server.
-lastUpdated: 2025-08-21 22:03:15
+lastUpdated: 2026-12-12 18:04:05
 references:
   - href: https://cooperspencer.github.io/gickup-documentation
     label: Docs
@@ -14,6 +14,7 @@ references:
 
 import ReferenceLinks from "@/components/guides/reference-links.astro";
 import { Code, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+import forgejoYaml from "/src/files/config/gickup/forgejo.yaml?raw";
 import giteaYaml from "/src/files/config/gickup/gitea.yaml?raw";
 import localYaml from "/src/files/config/gickup/local.yaml?raw";
 
@@ -34,34 +35,28 @@ import localYaml from "/src/files/config/gickup/local.yaml?raw";
 1.  ## Download tarball
 
         ```sh wrap preserveIndent
-        wget https://github.com/stefanprodan/gickup/releases/download/v0.10.39/gickup_0.10.39_linux_amd64.tar.gz
+        wget https://github.com/stefanprodan/gickup/releases/download/v0.10.47/gickup_0.10.47_linux_amd64.tar.gz
         ```
 
-2.  ## Verify checksum
+2.  ## Extract and move
 
         ```sh wrap preserveIndent
-        echo "c3d3e647189c4379d8d70b9223bd4fe5eb293b289ece5931ff2e10064b063a67  gickup_0.10.39_linux_amd64.tar.gz" | sha256sum -c -
+        tar -xzf gickup_*.tar.gz && sudo mv gickup /usr/local/bin/gickup
         ```
 
-3.  ## Extract and move
-
-        ```sh wrap preserveIndent
-        tar -xzf gickup_0.10.39_linux_amd64.tar.gz && sudo mv gickup /usr/local/bin/gickup
-        ```
-
-4.  ## Make executeable
+3.  ## Make executeable
 
         ```sh wrap preserveIndent
         sudo chmod +x /usr/local/bin/gickup
         ```
 
-5.  ## Create backup/config directory
+4.  ## Create backup/config directory
 
         ```sh wrap preserveIndent
         mkdir -p ~/.config/gickup
         ```
 
-6.  ## Create token(s)
+5.  ## Create token(s)
 
         <Tabs syncKey="gitbackup">
                 <TabItem label="Local">
@@ -73,6 +68,26 @@ import localYaml from "/src/files/config/gickup/local.yaml?raw";
                         - `all:repo` - Full control of public and private repositories.
                         - `read:gist` - Read user gists.
                         - `read:org` - (Optional) Read-only access to organization membership and repos.
+
+                </TabItem>
+
+                <TabItem label="Forgejo">
+
+                        **GitHub token**
+
+                        Requires these permissions:
+
+                        - `all:repo` - Full control of public and private repositories.
+                        - `read:gist` - Read user gists.
+                        - `read:org` - (Optional) Read-only access to organization membership and repos.
+
+                        **Forgejo token**
+
+                        Requires these permissions:
+
+                        - `write:org` - Read/write access to organization membership and repos.
+                        - `write:repo` - Full control of public and private repositories.
+                        - `write:user` - Read/write access to user.
 
                 </TabItem>
 
@@ -100,7 +115,7 @@ import localYaml from "/src/files/config/gickup/local.yaml?raw";
 
         <br />
 
-7.  ## Create config
+6.  ## Create config
 
         <Tabs syncKey="gitbackup">
 
@@ -111,6 +126,16 @@ import localYaml from "/src/files/config/gickup/local.yaml?raw";
                         ```
 
                         <Code lang="yml" title="local.config.yaml" wrap preserveIndent code={localYaml} />
+
+                </TabItem>
+
+                <TabItem label="Forgejo">
+
+                        ```sh
+                        nano ~/.config/gickup/forgejo.config.yaml
+                        ```
+
+                        <Code lang="yml" title="forgejo.config.yaml" wrap preserveIndent code={forgejoYaml} />
 
                 </TabItem>
 
@@ -128,7 +153,7 @@ import localYaml from "/src/files/config/gickup/local.yaml?raw";
 
         <br />
 
-8.  ## Run
+7.  ## Run
 
         <Tabs syncKey="gitbackup">
 
@@ -136,6 +161,14 @@ import localYaml from "/src/files/config/gickup/local.yaml?raw";
 
                         ```sh
                         gickup ~/.config/gickup/local.config.yaml
+                        ```
+
+                </TabItem>
+
+                <TabItem label="Forgejo">
+
+                        ```sh
+                        gickup ~/.config/gickup/forgejo.config.yaml
                         ```
 
                 </TabItem>

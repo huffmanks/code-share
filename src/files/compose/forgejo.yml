@@ -1,6 +1,6 @@
 services:
-  server:
-    image: codeberg.org/forgejo/forgejo:14
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:17
     container_name: forgejo
     environment:
       - USER_UID=1000
