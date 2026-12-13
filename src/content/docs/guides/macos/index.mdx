@@ -19,6 +19,7 @@ references:
 ---
 
 import ReferenceLinks from "@/components/guides/reference-links.astro";
+import { macosTerminalProfile } from "@/lib/mdx-constants";
 import { Code, Steps } from "@astrojs/starlight/components";
 
 ## Getting started
@@ -66,6 +67,38 @@ import { Code, Steps } from "@astrojs/starlight/components";
     - [Chrome](https://www.google.com/chrome/dr/download)
     - [Docker](https://docs.docker.com/desktop/setup/install/mac-install/)
     - [VS Code](https://code.visualstudio.com/download)
+
+5.  ## Terminal.app profile
+
+    ### Create profile
+
+    <Code lang="sh" wrap preserveIndent code="nano /tmp/create-one-dark-profile.swift" />
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      title="/tmp/create-one-dark-profile.swift"
+      code={macosTerminalProfile}
+    />
+
+    ### Generate profile file
+
+    <Code lang="swift" wrap preserveIndent code="swift /tmp/create-one-dark-profile.swift" />
+
+    ### Open in Terminal.app
+
+    <Code lang="sh" wrap preserveIndent code={`open "$HOME/One Dark Pro Darker.terminal"`} />
+
+    ### Import and configure
+    1. Open the generated .terminal file to import the profile into Terminal.app.
+    2. Open Terminal → Settings → Profiles.
+    3. Select `One Dark Pro Darker` from the profile list.
+    4. Click Default to make it the default profile for new Terminal windows.
+
+    ### Remove
+
+    <Code lang="sh" wrap preserveIndent code={`rm "$HOME/One Dark Pro Darker.terminal"`} />
 
     <br />
 

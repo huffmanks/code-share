@@ -645,3 +645,85 @@ find "$LOG_PATH" -name 'backup_*.log' -type f -printf '%T@ %p\n' |
 exit $EXIT_STATUS
 `;
 }
+
+// src/content/docs/guides/macos/index.mdx
+export const macosTerminalProfile = `
+import AppKit
+import Foundation
+
+let name = "One Dark Pro Darker"
+let output = FileManager.default.homeDirectoryForCurrentUser
+    .appendingPathComponent("One Dark Pro Darker.terminal")
+
+func color(_ hex: String) -> NSColor {
+    let value = UInt32(hex, radix: 16)!
+    return NSColor(
+        srgbRed: CGFloat((value >> 16) & 0xff) / 255,
+        green: CGFloat((value >> 8) & 0xff) / 255,
+        blue: CGFloat(value & 0xff) / 255,
+        alpha: 1
+    )
+}
+
+func archivedColor(_ hex: String) -> Data {
+    let data = try! NSKeyedArchiver.archivedData(
+        withRootObject: color(hex),
+        requiringSecureCoding: false
+    )
+    return data
+}
+
+let colors: [String: String] = [
+    "BackgroundColor": "23272e",
+    "TextColor": "abb2bf",
+    "TextBoldColor": "abb2bf",
+    "CursorColor": "abb2bf",
+    "SelectionColor": "3e4451",
+    "ANSIBlackColor": "3f4451",
+    "ANSIRedColor": "e05561",
+    "ANSIGreenColor": "8cc265",
+    "ANSIYellowColor": "d18f52",
+    "ANSIBlueColor": "4aa5f0",
+    "ANSIMagentaColor": "c162de",
+    "ANSICyanColor": "42b3c2",
+    "ANSIWhiteColor": "d7dae0",
+
+    "ANSIBrightBlackColor": "4f5666",
+    "ANSIBrightRedColor": "ff616e",
+    "ANSIBrightGreenColor": "a5e075",
+    "ANSIBrightYellowColor": "f0a45d",
+    "ANSIBrightBlueColor": "4dc4ff",
+    "ANSIBrightMagentaColor": "de73ff",
+    "ANSIBrightCyanColor": "4cd1e0",
+    "ANSIBrightWhiteColor": "e6e6e6"
+]
+
+var profile: [String: Any] = [
+    "name": name,
+    "type": "Window Settings",
+    "ProfileCurrentVersion": 2,
+    "Guid": UUID().uuidString,
+    "UseBrightBold": true,
+    "Font": try! NSKeyedArchiver.archivedData(
+        withRootObject: NSFont.monospacedSystemFont(
+            ofSize: 13,
+            weight: .regular
+        ),
+        requiringSecureCoding: false
+    )
+]
+
+for (key, hex) in colors {
+    profile[key] = archivedColor(hex)
+}
+
+let data = try PropertyListSerialization.data(
+    fromPropertyList: profile,
+    format: .xml,
+    options: 0
+)
+
+try data.write(to: output)
+
+print("Created: \(output.path)")
+`;
