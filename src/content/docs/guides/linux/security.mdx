@@ -167,6 +167,17 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
       code={`sudo ufw allow in on tailscale0 to any port 22 proto tcp comment 'SSH Tailscale'`}
     />
 
+    #### Trusted LAN subnet
+
+    Allow incoming connections from devices on your trusted local subnet.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from 192.168.100.0/24 comment 'Trusted LAN Subnet'`}
+    />
+
     #### Custom rule
 
     Allow incoming TCP connections from a specific IP address to a custom destination port.
@@ -225,6 +236,26 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
       wrap
       preserveIndent
       code={`sudo ufw allow 80,443/tcp comment 'HTTP and HTTPS'`}
+    />
+
+    #### Jellyfin
+
+    Allow local network devices to access Jellyfin over HTTP or HTTPS.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from 192.168.100.0/24 to any port 8096,8920 proto tcp comment 'Jellyfin'`}
+    />
+
+    Allow Jellyfin clients on your local network to automatically discover the server.
+
+    <Code
+      lang="sh"
+      wrap
+      preserveIndent
+      code={`sudo ufw allow from 192.168.100.0/24 to any port 7359 proto udp comment 'Jellyfin Discovery'`}
     />
 
     #### NFS

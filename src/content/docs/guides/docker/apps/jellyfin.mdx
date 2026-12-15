@@ -17,7 +17,7 @@ references:
 import BackupScript from "@/components/guides/backup-script.astro";
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
-import { Code } from "@astrojs/starlight/components";
+import { Aside, Code } from "@astrojs/starlight/components";
 import yaml from "/src/files/compose/jellyfin.yml?raw";
 
 <p>{frontmatter.description}</p>
@@ -41,6 +41,12 @@ nano compose.yml
 ```
 
 <Code lang="yml" title="compose.yml" wrap preserveIndent code={yaml} />
+
+## Allow through firewall (optional)
+
+<Aside type="note">
+  Enable these ufw rules for <a href="/guides/linux/security/#jellyfin">Jellyfin</a>.
+</Aside>
 
 ## Start container
 
