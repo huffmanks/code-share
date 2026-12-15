@@ -70,10 +70,38 @@ docker compose up -d
 ## Backups
 
 <BackupScript
+  mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/echo-link/"
-  containerName="linkding"
-  backupSrcDir="data/"
+  appService="linkding"
   backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/echo-link/"
-  maxFullBackups={3}
-  excludedPaths={[]}
+  scopes={[
+    {
+      type: "files",
+      name: "assets",
+      source: { type: "local", path: "data/assets" },
+      strategy: "sync",
+    },
+    {
+      type: "files",
+      name: "favicons",
+      source: { type: "local", path: "data/favicons" },
+      strategy: "sync",
+    },
+    {
+      type: "files",
+      name: "previews",
+      source: { type: "local", path: "data/previews" },
+      strategy: "sync",
+    },
+    {
+      type: "sqlite",
+      name: "tasks",
+      source: { type: "local", path: "data/tasks.sqlite3" },
+    },
+    {
+      type: "sqlite",
+      name: "database",
+      source: { type: "local", path: "data/db.sqlite3" },
+    },
+  ]}
 />

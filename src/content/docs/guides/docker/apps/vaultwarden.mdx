@@ -51,11 +51,21 @@ docker compose up -d
 
 ## Backups
 
+{/* TODO test */} {/* current vw-data/ */}
+
 <BackupScript
+  mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/vaultwarden/"
-  containerName="vaultwarden"
-  backupSrcDir="vw-data/"
+  appService="vaultwarden"
   backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/vaultwarden/"
-  maxFullBackups={3}
-  excludedPaths={["tmp"]}
+  scopes={[
+    {
+      /* {
+        type: "files",
+        name: "assets",
+        source: { type: "local", path: "data/git" },
+        strategy: "sync",
+      }, */
+    },
+  ]}
 />

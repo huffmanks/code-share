@@ -77,11 +77,21 @@ docker compose up -d
 
 ## Backups
 
+{/* TODO refactor */}
+
 <BackupScript
-  isFullBackup={false}
+  mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/music/"
-  containerName="aurral slskd"
-  backupSrcDir="data/"
+  appService="aurral slskd"
   backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/music/"
-  excludedPaths={[]}
+  scopes={[
+    {
+      /* {
+      type: "files",
+      name: "assets",
+      source: { type: "local", path: "data/git" },
+      strategy: "sync",
+    }, */
+    },
+  ]}
 />

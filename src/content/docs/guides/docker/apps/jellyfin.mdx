@@ -60,11 +60,21 @@ docker compose up -d
 
 ## Backups
 
+{/* TODO test */} {/* current config/ */}
+
 <BackupScript
+  mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/jellyfin/"
-  containerName="jellyfin"
-  backupSrcDir="config/"
+  appService="jellyfin"
   backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/jellyfin/"
-  maxFullBackups={3}
-  excludedPaths={[".jellyfin-data", "log", "metadata", "plugins"]}
+  scopes={[
+    {
+      /* {
+        type: "files",
+        name: "assets",
+        source: { type: "local", path: "data/git" },
+        strategy: "sync",
+      }, */
+    },
+  ]}
 />
