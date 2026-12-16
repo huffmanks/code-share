@@ -1,0 +1,24 @@
+services:
+  authelia_app:
+    image: authelia/authelia
+    container_name: authelia_app
+    volumes:
+      - ./authelia:/config
+    networks:
+      - authelia_net
+    restart: unless-stopped
+    environment:
+      - TZ={{TIME_ZONE_VAR}}
+
+  authelia_redis:
+    image: redis:alpine
+    container_name: authelia_redis
+    networks:
+      - authelia_net
+    restart: unless-stopped
+
+networks:
+  authelia_net:
+    name: authelia_net
+    driver: bridge
+    external: true

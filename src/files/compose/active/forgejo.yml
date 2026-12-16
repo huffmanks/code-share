@@ -1,0 +1,21 @@
+services:
+  forgejo_app:
+    image: codeberg.org/forgejo/forgejo:17
+    container_name: forgejo_app
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    ports:
+      - "3004:3000"
+      - "222:22"
+    networks:
+      - forgejo_net
+    volumes:
+      - ./data:/data
+      - /etc/localtime:/etc/localtime:ro
+    restart: always
+
+networks:
+  forgejo_net:
+    name: forgejo_net
+    external: false

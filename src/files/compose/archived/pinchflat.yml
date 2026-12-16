@@ -1,0 +1,22 @@
+services:
+  pinchflat_app:
+    image: ghcr.io/kieraneglin/pinchflat:latest
+    container_name: pinchflat_app
+    user: "1000:1000"
+    ports:
+      - 8945:8945
+    volumes:
+      - ./config:/config
+      - ./downloads:/downloads
+    environment:
+      - TZ={{TIME_ZONE_VAR}}
+    depends_on:
+      - pinchflat_pot_provider
+    restart: unless-stopped
+  pinchflat_pot_provider:
+    image: brainicism/bgutil-ytdlp-pot-provider:latest
+    container_name: pinchflat_pot_provider
+    init: true
+    ports:
+      - 4416:4416
+    restart: always

@@ -49,16 +49,16 @@ import {
   Tabs,
 } from "@astrojs/starlight/components";
 
-import baseComposeYml from "/src/files/compose/adguard-traefik.yml?raw";
-import backupSyncComposeYml from "/src/files/compose/adguard-traefik_backup-sync.yml?raw";
-import masterSyncComposeYml from "/src/files/compose/adguard-traefik_master-sync.yml?raw";
-import adguardConfigYml from "/src/files/config/adguard/AdGuardHome.yaml?raw";
-import backupKeepalivedConfig from "/src/files/config/keepalived/backup_keepalived.conf?raw";
-import masterKeepalivedConfig from "/src/files/config/keepalived/master_keepalived.conf?raw";
-import dynamicConfigYml from "/src/files/config/traefik/dynamic_config.yml?raw";
-import traefikConfigYml from "/src/files/config/traefik/traefik.yml?raw";
-import baseEnv from "/src/files/env/adguard-traefik.env?raw";
-import masterSyncEnv from "/src/files/env/adguard-traefik_master-sync.env?raw";
+import baseComposeYml from "/src/files/compose/active/adguard-traefik.yml?raw";
+import backupSyncComposeYml from "/src/files/compose/active/adguard-traefik_backup-sync.yml?raw";
+import masterSyncComposeYml from "/src/files/compose/active/adguard-traefik_master-sync.yml?raw";
+import adguardConfigYml from "/src/files/config/active/adguard/AdGuardHome.yaml?raw";
+import backupKeepalivedConfig from "/src/files/config/active/keepalived/backup_keepalived.conf?raw";
+import masterKeepalivedConfig from "/src/files/config/active/keepalived/master_keepalived.conf?raw";
+import dynamicConfigYml from "/src/files/config/active/traefik/dynamic_config.yml?raw";
+import traefikConfigYml from "/src/files/config/active/traefik/traefik.yml?raw";
+import baseEnv from "/src/files/env/active/adguard-traefik.env?raw";
+import masterSyncEnv from "/src/files/env/active/adguard-traefik_master-sync.env?raw";
 
 <p>{frontmatter.description}</p>
 

@@ -1,0 +1,30 @@
+services:
+  echo_link_linkding:
+    image: sissbruecker/linkding:latest-alpine
+    container_name: echo_link_linkding
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./data:/etc/linkding/data
+    environment:
+      LD_CSRF_TRUSTED_ORIGINS: ${LD_CSRF_TRUSTED_ORIGINS}
+      LD_USE_X_FORWARDED_HOST: "true"
+      # optional
+      LD_SUPERUSER_NAME: ${LD_SUPERUSER_NAME}
+      LD_SUPERUSER_PASSWORD: ${LD_SUPERUSER_PASSWORD}
+    restart: unless-stopped
+  echo_link_app:
+    image: huffmanks/echo-link:${ECHOLINK_RELEASE_VERSION:-latest}
+    container_name: echo_link_app
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    environment:
+      APP_PORT: ${APP_PORT}
+      LINKDING_CONTAINER_URL: ${LINKDING_CONTAINER_URL}
+      LINKDING_API_TOKEN: ${LINKDING_API_TOKEN}
+      # optional
+      ECHOLINK_USER_NAME: ${ECHOLINK_USER_NAME}
+      LINKDING_EXTERNAL_URL: ${LINKDING_EXTERNAL_URL}
+    depends_on:
+      - echo_link_linkding
+    restart: unless-stopped

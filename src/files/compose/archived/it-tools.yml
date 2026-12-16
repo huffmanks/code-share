@@ -1,0 +1,7 @@
+services:
+  it_tools_app:
+    image: corentinth/it-tools:latest
+    container_name: it_tools_app
+    ports:
+      - 8283:80
+    restart: unless-stopped

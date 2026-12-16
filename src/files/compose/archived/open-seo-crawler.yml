@@ -1,0 +1,9 @@
+services:
+  open_seo_crawler_app:
+    build: .
+    container_name: open_seo_crawler_app
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./crawls:/root/.site-crawler-crawls
+    restart: unless-stopped

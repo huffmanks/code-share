@@ -1,0 +1,53 @@
+services:
+  convex_server:
+    image: ghcr.io/get-convex/convex-backend:latest
+    container_name: convex_server
+    env_file: .env
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    ports:
+      - "${PORT:-3210}:3210"
+      - "${SITE_PROXY_PORT:-3211}:3211"
+    volumes:
+      - convex_server_data:/convex/data
+    healthcheck:
+      test: curl -f http://localhost:3210/version
+      interval: 5s
+      start_period: 10s
+    depends_on:
+      convex_db:
+        condition: service_healthy
+
+  convex_app:
+    image: ghcr.io/get-convex/convex-dashboard:latest
+    container_name: convex_app
+    env_file: .env
+    environment:
+      - PORT=6791
+      - HOST=0.0.0.0
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    ports:
+      - "${DASHBOARD_PORT:-6791}:6791"
+    depends_on:
+      convex_server:
+        condition: service_healthy
+
+  convex_db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - convex_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  convex_server_data:
+  convex_db_data:

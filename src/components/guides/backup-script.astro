@@ -5,17 +5,17 @@ import { Aside, Code } from "@astrojs/starlight/components";
 type Props = {
   mode: "mirror" | "custom";
   basePath: string;
-  appService: string;
+  appServices: Array<string>;
   backupDestPath: string;
   backupSrcDir?: string;
-  excludedPaths?: string[];
-  scopes?: BackupScope[];
+  excludedPaths?: Array<string>;
+  scopes?: Array<BackupScope>;
 };
 
 const {
   mode,
   basePath,
-  appService,
+  appServices,
   backupDestPath,
   backupSrcDir,
   excludedPaths = [],
@@ -28,7 +28,7 @@ const scriptPath = `${normalizedBasePath}/backup.sh`;
 const script = stackBackupScriptGenerator({
   mode,
   basePath: normalizedBasePath,
-  appService,
+  appServices,
   backupDestPath,
   backupSrcDir,
   excludedPaths: excludedPaths.map((path) => path.replace(/\/+$/, "")),

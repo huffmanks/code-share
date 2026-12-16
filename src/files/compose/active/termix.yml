@@ -1,0 +1,34 @@
+services:
+  termix_app:
+    image: ghcr.io/lukegus/termix:latest
+    container_name: termix_app
+    restart: unless-stopped
+    ports:
+      - "8181:8080"
+    volumes:
+      - termix_data:/app/data
+    environment:
+      PORT: "8080"
+    depends_on:
+      - termix_guacd
+    networks:
+      - termix_net
+
+  # optional, remote desktop only, networks can be removed if omitted
+  termix_guacd:
+    image: guacamole/guacd:1.6.0
+    container_name: termix_guacd
+    restart: unless-stopped
+    ports:
+      - "4822:4822"
+    networks:
+      - termix_net
+
+volumes:
+  termix_data:
+    driver: local
+
+networks:
+  termix_net:
+    name: termix_net
+    driver: bridge

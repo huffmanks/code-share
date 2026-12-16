@@ -14,7 +14,7 @@ export type FileBackupScope = {
   name: string;
   source: BackupSource;
   strategy: "sync" | "archive";
-  exclude?: string[];
+  exclude?: Array<string>;
   retention?: number;
 };
 
@@ -45,11 +45,11 @@ export type BackupScope =
 export type BackupConfig = {
   mode: "mirror" | "custom";
   basePath: string;
-  appService: string;
+  appServices: Array<string>;
   backupDestPath: string;
   backupSrcDir?: string;
-  excludedPaths?: string[];
-  scopes?: BackupScope[];
+  excludedPaths?: Array<string>;
+  scopes?: Array<BackupScope>;
 };
 
 function bashQuote(value: string): string {
@@ -345,7 +345,7 @@ export function stackBackupScriptGenerator(config: BackupConfig): string {
   const {
     mode,
     basePath,
-    appService,
+    appServices,
     backupDestPath,
     backupSrcDir,
     excludedPaths = [],
@@ -393,7 +393,7 @@ shopt -s nullglob
 BASE_PATH=${bashQuote(basePath)}
 ENV_FILE="\${BASE_PATH}/.env"
 COMPOSE_FILE="\${BASE_PATH}/compose.yml"
-APP_SERVICE=${bashQuote(appService)}
+APP_SERVICES=(${bashArray(appServices)})
 BACKUP_DEST_PATH=${bashQuote(backupDestPath)}
 FULL_BACKUP_PATH="\${BASE_PATH}/full-backups"
 LOG_PATH="\${BASE_PATH}/backup_logs"
@@ -427,9 +427,9 @@ run_to_file() {
 }
 
 stop_app() {
-  log "Stopping $APP_SERVICE..."
+  log "Stopping app services..."
 
-  if ! run_logged docker compose -f "$COMPOSE_FILE" stop "$APP_SERVICE"; then
+  if ! run_logged docker compose -f "$COMPOSE_FILE" stop "\${APP_SERVICES[@]}"; then
     return 1
   fi
 
@@ -439,14 +439,14 @@ stop_app() {
 start_app() {
   [[ "$CONTAINER_STOPPED" == true ]] || return 0
 
-  log "Starting $APP_SERVICE..."
+  log "Starting app services..."
 
-  if run_logged docker compose -f "$COMPOSE_FILE" start "$APP_SERVICE"; then
+  if run_logged docker compose -f "$COMPOSE_FILE" start "\${APP_SERVICES[@]}"; then
     CONTAINER_STOPPED=false
     return 0
   fi
 
-  log "Failed to restart $APP_SERVICE."
+  log "Failed to restart app services."
   return 1
 }
 

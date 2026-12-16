@@ -15,7 +15,7 @@ import BackupScript from "@/components/guides/backup-script.astro";
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
 import { Code } from "@astrojs/starlight/components";
-import yaml from "/src/files/compose/vaultwarden.yml?raw";
+import yaml from "/src/files/compose/active/vaultwarden.yml?raw";
 
 <p>{frontmatter.description}</p>
 
@@ -51,21 +51,23 @@ docker compose up -d
 
 ## Backups
 
-{/* TODO test */} {/* current vw-data/ */}
-
 <BackupScript
   mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/vaultwarden/"
-  appService="vaultwarden"
+  appServices={["vaultwarden_app"]}
   backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/vaultwarden/"
   scopes={[
     {
-      /* {
-        type: "files",
-        name: "assets",
-        source: { type: "local", path: "data/git" },
-        strategy: "sync",
-      }, */
+      type: "files",
+      name: "vaultwarden_app_data",
+      source: { type: "local", path: "vw-data" },
+      strategy: "sync",
+      exclude: ["db.sqlite3*", "tmp/"],
+    },
+    {
+      type: "sqlite",
+      name: "vaultwarden_db_data",
+      source: { type: "local", path: "vw-data/db.sqlite3" },
     },
   ]}
 />

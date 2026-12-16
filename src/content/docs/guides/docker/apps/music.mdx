@@ -23,9 +23,9 @@ import BackupScript from "@/components/guides/backup-script.astro";
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
 import { Code } from "@astrojs/starlight/components";
-import composeYml from "/src/files/compose/music.yml?raw";
-import slskdConfigYml from "/src/files/config/slskd/slskd.yml?raw";
-import env from "/src/files/env/music.env?raw";
+import composeYml from "/src/files/compose/active/music.yml?raw";
+import slskdConfigYml from "/src/files/config/active/slskd/slskd.yml?raw";
+import env from "/src/files/env/active/music.env?raw";
 
 <p>{frontmatter.description}</p>
 
@@ -77,21 +77,42 @@ docker compose up -d
 
 ## Backups
 
-{/* TODO refactor */}
-
 <BackupScript
   mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/music/"
-  appService="aurral slskd"
+  appServices={["music_aurral", "music_slskd"]}
   backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/music/"
   scopes={[
     {
-      /* {
       type: "files",
-      name: "assets",
-      source: { type: "local", path: "data/git" },
+      name: "aurral-config",
+      source: { type: "local", path: "aurral" },
       strategy: "sync",
-    }, */
+      exclude: ["aurral.db*", "logs/", "_staging/"],
+    },
+    {
+      type: "sqlite",
+      name: "aurral-database",
+      source: { type: "local", path: "aurral/aurral.db" },
+    },
+    {
+      type: "files",
+      name: "slskd",
+      source: { type: "local", path: "slskd" },
+      strategy: "sync",
+      exclude: ["logs/", "data/"],
+    },
+    {
+      type: "files",
+      name: "slskd-data",
+      source: { type: "local", path: "slskd/data" },
+      strategy: "sync",
+    },
+    {
+      type: "files",
+      name: "media",
+      source: { type: "local", path: "media" },
+      strategy: "sync",
     },
   ]}
 />

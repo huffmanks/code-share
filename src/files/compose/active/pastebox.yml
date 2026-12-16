@@ -1,0 +1,18 @@
+services:
+  pastebox_app:
+    image: huffmanks/pastebox
+    container_name: pastebox_app
+    ports:
+      - "3006:3000"
+    volumes:
+      - pastebox_uploads:/app/uploads
+      - pastebox_data:/app/data
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+    restart: unless-stopped
+
+volumes:
+  pastebox_uploads:
+  pastebox_data:
