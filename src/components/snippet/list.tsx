@@ -25,7 +25,7 @@ export default function SnippetList({ snippets }: { snippets: Snippet[] }) {
               }).format(new Date(snippet.data.updatedAt))}
             </div>
             <div className={styles.description}>
-              <p>{snippet.data.description}</p>
+              <p dangerouslySetInnerHTML={{ __html: snippet.data.description }} />
             </div>
           </div>
         ))}

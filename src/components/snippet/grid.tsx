@@ -71,7 +71,7 @@ const SnippetCard = memo(function SnippetCard({ snippet }: { snippet: SnippetWit
           })}
         </div>
         <div className={styles.description}>
-          <p className="truncate">{snippet.data.description}</p>
+          <p className="truncate" dangerouslySetInnerHTML={{ __html: snippet.data.description }} />
         </div>
         <div className={styles["tags-container"]}>
           {snippet.data.tags &&

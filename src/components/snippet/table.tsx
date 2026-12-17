@@ -35,9 +35,11 @@ function TableRow({ snippet }: { snippet: SnippetWithHtml }) {
         <td className="truncate" style={{ maxWidth: 200 }}>
           {snippet.data.title}
         </td>
-        <td className="truncate" style={{ maxWidth: 400 }}>
-          {snippet.data.description}
-        </td>
+        <td
+          className="truncate"
+          style={{ maxWidth: 400 }}
+          dangerouslySetInnerHTML={{ __html: snippet.data.description }}
+        />
         <td>{languages}</td>
         <td>
           <div class={styles.badges}>

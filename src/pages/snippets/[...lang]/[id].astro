@@ -83,7 +83,7 @@ const headMeta = generateHeadMeta({
     </div>
 
     <div class="description">
-      <p>{snippet.data.description}</p>
+      <p set:html={snippet.data.description} />
     </div>
     <div class="tags-container">
       {snippet.data.tags &&

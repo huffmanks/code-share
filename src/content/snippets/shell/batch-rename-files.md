@@ -1,6 +1,6 @@
 ---
 title: Batch rename files
-description: Rename multiple files in bulk using `zmv` or for loop with `mv`.
+description: Rename multiple files in bulk using <code>zmv</code> or for loop with <code>mv</code>.
 tags: ["batch", "files", "mv", "rename", "zmv"]
 updatedAt: 2026-12-17 13:08:25
 fragments:
