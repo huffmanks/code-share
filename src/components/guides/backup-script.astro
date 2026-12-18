@@ -1,5 +1,9 @@
 ---
-import { type BackupScope, stackBackupScriptGenerator } from "@/lib/stack-backup-script-generator";
+import {
+  type BackupScope,
+  stackBackupScriptGenerator,
+  stackRestoreScriptGenerator,
+} from "@/lib/stack-backup-script-generator";
 import { Aside, Code } from "@astrojs/starlight/components";
 
 type Props = {
@@ -23,9 +27,20 @@ const {
 } = Astro.props;
 
 const normalizedBasePath = basePath.replace(/\/+$/, "");
-const scriptPath = `${normalizedBasePath}/backup.sh`;
+const backupScriptPath = `${normalizedBasePath}/backup.sh`;
+const restoreScriptPath = `${normalizedBasePath}/restore.sh`;
 
-const script = stackBackupScriptGenerator({
+const backupScript = stackBackupScriptGenerator({
+  mode,
+  basePath: normalizedBasePath,
+  appServices,
+  backupDestPath,
+  backupSrcDir,
+  excludedPaths: excludedPaths.map((path) => path.replace(/\/+$/, "")),
+  scopes,
+});
+
+const restoreScript = stackRestoreScriptGenerator({
   mode,
   basePath: normalizedBasePath,
   appServices,
@@ -43,15 +58,25 @@ const script = stackBackupScriptGenerator({
 </Aside>
 
 <h3>Backup script</h3>
-<Code lang="sh" wrap preserveIndent code={`nano ${scriptPath}`} />
-<Code lang="sh" title={scriptPath} wrap preserveIndent code={script} />
+<Code lang="sh" wrap preserveIndent code={`nano ${backupScriptPath}`} />
+<Code lang="sh" title={backupScriptPath} wrap preserveIndent code={backupScript} />
 
 <h3>Make executable</h3>
-<Code lang="sh" wrap preserveIndent code={`chmod +x ${scriptPath}`} />
+<Code lang="sh" wrap preserveIndent code={`chmod +x ${backupScriptPath}`} />
 
 <h3>Manual run</h3>
-<Code lang="txt" wrap preserveIndent code={scriptPath} />
+<Code lang="txt" wrap preserveIndent code={backupScriptPath} />
 
 <h3>Automate with cron job</h3>
 <Code lang="sh" wrap preserveIndent code="crontab -e" />
-<Code lang="sh" wrap preserveIndent code={`0 3 * * * ${scriptPath} >/dev/null 2>&1`} />
+<Code lang="sh" wrap preserveIndent code={`0 3 * * * ${backupScriptPath} >/dev/null 2>&1`} />
+
+<h3>Restore script</h3>
+<Code lang="sh" wrap preserveIndent code={`nano ${restoreScriptPath}`} />
+<Code lang="sh" title={restoreScriptPath} wrap preserveIndent code={restoreScript} />
+
+<h3>Make executable</h3>
+<Code lang="sh" wrap preserveIndent code={`chmod +x ${restoreScriptPath}`} />
+
+<h3>Manual run</h3>
+<Code lang="txt" wrap preserveIndent code={restoreScriptPath} />
