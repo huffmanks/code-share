@@ -4,7 +4,7 @@ import { defaultSettingsFormValues, LS_SETTINGS_KEY, settingsFormFields } from "
 import { getStoredValues } from "@/lib/local-storage";
 import styles from "@/styles/settings-form.module.css";
 import type { SettingsForm } from "@/types";
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 
 export function SettingsForm({ pageDescription }: { pageDescription: string }) {
   const [settings, setSettings] = useState<SettingsForm>(() =>
@@ -38,6 +38,25 @@ export function SettingsForm({ pageDescription }: { pageDescription: string }) {
       category: field?.category || "General",
     };
   });
+
+  useEffect(() => {
+    function scrollToHash() {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+
+      if (!id) return;
+
+      document.getElementById(id)?.scrollIntoView();
+    }
+
+    requestAnimationFrame(scrollToHash);
+
+    window.addEventListener("hashchange", scrollToHash);
+
+    return () => {
+      window.removeEventListener("hashchange", scrollToHash);
+    };
+  }, []);
+
   return (
     <div>
       <p className={styles["page-description"]}>{pageDescription}</p>
