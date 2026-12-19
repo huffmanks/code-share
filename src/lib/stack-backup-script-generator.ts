@@ -49,6 +49,7 @@ export type BackupConfig = {
   backupDestPath: string;
   backupSrcDir?: string;
   excludedPaths?: Array<string>;
+  requireSudo?: boolean;
   scopes?: Array<BackupScope>;
 };
 
@@ -70,6 +71,13 @@ function validateRetention(retention: number | undefined): void {
   if (retention !== undefined && (!Number.isInteger(retention) || retention < 1)) {
     throw new Error("Scope retention must be a positive integer.");
   }
+}
+
+function formatScript(script: string): string {
+  return `${script
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trimEnd()}\n`;
 }
 
 function sourceConfig(source: BackupSource): { type: string; name: string; path: string } {
@@ -381,7 +389,7 @@ export function stackBackupScriptGenerator(config: BackupConfig): string {
 
   const mirrorSource = backupSrcDir ? `${basePath}/${backupSrcDir.replace(/^\/+/, "")}` : "";
 
-  return `#!/usr/bin/env bash
+  return formatScript(`#!/usr/bin/env bash
 
 set -o pipefail
 shopt -s nullglob
@@ -391,10 +399,10 @@ ENV_FILE="\${BASE_PATH}/.env"
 COMPOSE_FILE="\${BASE_PATH}/compose.yml"
 APP_SERVICES=(${bashArray(appServices)})
 BACKUP_DEST_PATH=${bashQuote(backupDestPath)}
-LOG_PATH="\${BASE_PATH}/backup_logs"
 SSH_HOST=${bashQuote(sshHost)}
 REMOTE_PATH=${bashQuote(remotePath)}
-LOG_FILE=""
+LOG_PATH="\${BASE_PATH}/backup_logs"
+LOG_FILE="\${LOG_PATH}/backup_$(date +%Y%m%d_%H%M%S).log"
 CONTAINER_STOPPED=false
 
 EXCLUDED_PATHS=(${bashArray(excludedPaths)})
@@ -526,7 +534,7 @@ cleanup() {
   fi
 
   if [[ -n "$LOG_FILE" ]]; then
-    log "=== $APP_SERVICE backup finished: $(date) (Exit code: $status) ==="
+    log "=== $APP_SERVICES backup finished: $(date) (Exit code: $status) ==="
     cleanup_logs
   fi
 
@@ -538,8 +546,7 @@ ${scopeFunctions}
 main() {
   mkdir -p "$LOG_PATH"
 
-  LOG_FILE="$LOG_PATH/backup_$(date +%Y%m%d_%H%M%S).log"
-  log "=== $APP_SERVICE backup started: $(date) ==="
+  log "=== $APP_SERVICES backup started: $(date) ==="
 
   if ! prepare_remote; then
     log "Failed to prepare remote destination."
@@ -594,7 +601,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 main "$@"
-`;
+`);
 }
 
 export function generateRestoreScope(scope: BackupScope, index: number): string {
@@ -762,7 +769,15 @@ restore_scope_${index}() {
 }
 
 export function stackRestoreScriptGenerator(config: BackupConfig): string {
-  const { mode, basePath, appServices, backupDestPath, backupSrcDir, scopes = [] } = config;
+  const {
+    mode,
+    basePath,
+    appServices,
+    backupDestPath,
+    backupSrcDir,
+    requireSudo,
+    scopes = [],
+  } = config;
 
   if (mode === "mirror" && !backupSrcDir) {
     throw new Error("backupSrcDir is required for mirror mode.");
@@ -804,18 +819,32 @@ export function stackRestoreScriptGenerator(config: BackupConfig): string {
       local source=${bashQuote(mirrorSource)}
       [[ "$source" == /* ]] || source="\${BASE_PATH}/$source"
 
-      if [[ -n "$SSH_HOST" ]]; then
-        local backup_source="$SSH_HOST:$REMOTE_PATH/$(basename "$source")"
-      else
-        local backup_source="$REMOTE_PATH/$(basename "$source")"
-      fi
+      local backup_source
+      local remote_backup_path="\${REMOTE_PATH%/}/$(basename "$source")"
 
-      sudo mkdir -p "$source"
+      if [[ -n "$SSH_HOST" ]]; then
+        backup_source="$SSH_HOST:$remote_backup_path"
+      else
+        backup_source="$remote_backup_path"
+      fi
 
       log "Restoring mirror backup to: $source"
       stop_app || return 1
 
-      run_logged sudo rsync -avhP "$backup_source/" "$source/"
+      if [[ -n "$SSH_HOST" ]]; then
+        if [[ "$REQUIRE_SUDO" == true ]]; then
+          run_logged run_privileged rsync -avhP \\
+            -e "ssh -F $HOME/.ssh/config" \\
+            --rsync-path="sudo rsync" \\
+            "$backup_source/" "$source/"
+        else
+          run_logged rsync -avhP \\
+            "$backup_source/" "$source/"
+        fi
+      else
+        run_logged run_privileged rsync -avhP \\
+          "$backup_source/" "$source/"
+      fi
       ;;
 `
       : `
@@ -843,7 +872,7 @@ ${scopeCases}
       ;;
 `;
 
-  return `#!/usr/bin/env bash
+  return formatScript(`#!/usr/bin/env bash
 
 set -o pipefail
 shopt -s nullglob
@@ -855,8 +884,9 @@ APP_SERVICES=(${bashArray(appServices)})
 BACKUP_DEST_PATH=${bashQuote(backupDestPath)}
 SSH_HOST=${bashQuote(sshHost)}
 REMOTE_PATH=${bashQuote(remotePath)}
-LOG_PATH="\${BASE_PATH}/restore_logs"
-LOG_FILE=""
+REQUIRE_SUDO=${requireSudo}
+LOG_PATH="\${BASE_PATH}/backup_logs"
+LOG_FILE="\${LOG_PATH}/restore_$(date +%Y%m%d_%H%M%S).log"
 CONTAINER_STOPPED=false
 
 if [[ -f "$ENV_FILE" ]]; then
@@ -873,6 +903,14 @@ run_logged() {
   "$@" 2>&1 | tee -a "$LOG_FILE"
   local status=\${PIPESTATUS[0]}
   return "$status"
+}
+
+run_privileged() {
+  if [[ "$REQUIRE_SUDO" == true ]]; then
+    sudo "$@"
+  else
+    "$@"
+  fi
 }
 
 stop_app() {
@@ -1002,7 +1040,6 @@ ${scopeFunctions}
 main() {
   mkdir -p "$LOG_PATH"
 
-  LOG_FILE="$LOG_PATH/restore_$(date +%Y%m%d_%H%M%S).log"
   log "=== Restore started: $(date) ==="
 
   case ${bashQuote(mode)} in
@@ -1019,5 +1056,5 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 main "$@"
-`;
+`);
 }

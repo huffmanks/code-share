@@ -54,16 +54,19 @@ docker compose up -d
 ## Backups
 
 <BackupScript
-  mode="custom"
+  mode="mirror"
   basePath="{{DOCKER_PATH_VAR}}/forgejo/"
   appServices={["forgejo_app"]}
-  backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/forgejo/"
-  scopes={[
-    {
-      type: "files",
-      name: "forgejo_repos",
-      source: { type: "local", path: "data/git" },
-      strategy: "sync",
-    },
+  backupSrcDir="data/"
+  backupDestPath="{{RSYNC_DEST_PATH_VAR}}/forgejo/"
+  excludedPaths={[
+    "gitea/gitea.db-shm",
+    "gitea/gitea.db-wal",
+    "gitea/log",
+    "gitea/queues",
+    "gitea/repo-archive",
+    "gitea/sessions",
+    "gitea/tmp",
+    "ssh",
   ]}
 />

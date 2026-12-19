@@ -38,7 +38,6 @@ export const EMPTY_METRICS: SnippetMetrics = {
 export const defaultSettingsLocalStorage: SettingsForm = {
   username: "$USERNAME",
   hostname: "$HOSTNAME",
-  sshHost: "$SSH_HOST",
   baseSubDomain: "lan.example.com",
   timeZone: "America/New_York",
   serverIpAddress: "$SERVER_IP_ADDRESS",
@@ -52,14 +51,13 @@ export const defaultSettingsLocalStorage: SettingsForm = {
   nfsSharePath: "/PATH/TO/NFS/SHARE",
   nfsMountPath: "/PATH/TO/NFS/MOUNT",
   rsyncSrcPath: "/PATH/TO/RSYNC/SRC",
-  rsyncDestPath: "/PATH/TO/RSYNC/DEST",
+  rsyncDestPath: "$SSH_HOST:/PATH/TO/RSYNC/DEST",
   smbSharePath: "/PATH/TO/SMB/SHARE",
 };
 
 export const defaultSettingsFormValues: SettingsForm = {
   username: "",
   hostname: "",
-  sshHost: "",
   baseSubDomain: "",
   timeZone: "America/New_York",
   serverIpAddress: "",
@@ -130,16 +128,6 @@ export const settingsFormFields: Array<SettingsFormField> = [
     example: "ok-mac-pro",
     name: "hostname",
     defaultValue: defaultSettingsLocalStorage.hostname,
-    category: "User" as Category,
-    categorySlug: "user" as CategorySlug,
-  },
-  {
-    id: "9a621c10-ee59-4807-9c4d-9cf1378d7851",
-    label: "SSH Host",
-    placeholder: "opc",
-    example: "opc",
-    name: "sshHost",
-    defaultValue: defaultSettingsLocalStorage.sshHost,
     category: "User" as Category,
     categorySlug: "user" as CategorySlug,
   },
@@ -277,8 +265,8 @@ export const settingsFormFields: Array<SettingsFormField> = [
   {
     id: "b0b67018-8f4f-4866-b274-05c637d485ac",
     label: "Rsync: Destination path",
-    placeholder: "/path/to/rsync/dest",
-    example: "/mnt/flex/backups/immich",
+    placeholder: "ssh_host:/path/to/rsync/dest",
+    example: "ok-mac-pro:/mnt/flex/backups/immich",
     name: "rsyncDestPath",
     defaultValue: defaultSettingsLocalStorage.rsyncDestPath,
     category: "File sharing" as Category,

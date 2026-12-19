@@ -524,3 +524,15 @@ try data.write(to: output)
 
 print("Created: \(output.path)")
 `;
+
+// src/content/docs/guides/linux/storage/rsync.mdx
+export const rsyncPasswordlessSudo = `
+RSYNC_BIN="$(command -v rsync)"
+
+sudo tee /etc/sudoers.d/rsync-backup >/dev/null <<EOF
+{{USERNAME_VAR}} ALL=(root) NOPASSWD: \${RSYNC_BIN}
+EOF
+
+sudo chmod 0440 /etc/sudoers.d/rsync-backup
+sudo visudo -cf /etc/sudoers.d/rsync-backup
+`;

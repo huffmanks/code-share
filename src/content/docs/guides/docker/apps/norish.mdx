@@ -66,7 +66,7 @@ docker compose up -d
   mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/norish/"
   appServices={["norish_app", "norish_db"]}
-  backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/norish/"
+  backupDestPath="{{RSYNC_DEST_PATH_VAR}}/norish/"
   scopes={[
     {
       type: "files",

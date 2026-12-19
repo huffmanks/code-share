@@ -73,7 +73,7 @@ docker compose up -d
   mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/echo-link/"
   appServices={["echo_link_app", "echo_link_linkding"]}
-  backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/echo-link/"
+  backupDestPath="{{RSYNC_DEST_PATH_VAR}}/echo-link/"
   scopes={[
     {
       type: "files",

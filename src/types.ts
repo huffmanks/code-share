@@ -47,7 +47,6 @@ export type LanguageInfo = {
 export type SettingsForm = {
   username: string;
   hostname: string;
-  sshHost: string;
   baseSubDomain: string;
   timeZone: string;
   serverIpAddress: string;

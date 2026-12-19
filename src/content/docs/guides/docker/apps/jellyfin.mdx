@@ -64,7 +64,7 @@ docker compose up -d
   mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/jellyfin/"
   appServices={["jellyfin_app"]}
-  backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/jellyfin/"
+  backupDestPath="{{RSYNC_DEST_PATH_VAR}}/jellyfin/"
   scopes={[
     {
       type: "files",

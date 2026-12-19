@@ -91,9 +91,10 @@ nano .env
 
 <BackupScript
   mode="mirror"
+  requireSudo
   basePath="{{DOCKER_PATH_VAR}}/immich/"
   appServices={["immich_app", "immich_db", "immich_machine_learning", "immich_redis"]}
   backupSrcDir="library/"
-  backupDestPath="{{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}/immich/"
+  backupDestPath="{{RSYNC_DEST_PATH_VAR}}/immich/"
   excludedPaths={["thumbs", "encoded-video"]}
 />

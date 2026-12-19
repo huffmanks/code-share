@@ -1,10 +1,11 @@
 ---
 title: rsync
 description: Guide for synchronizing files and directories between systems using rsync over SSH.
-lastUpdated: 2026-12-10 16:10:42
+lastUpdated: 2026-12-19 18:24:27
 ---
 
 import { Aside, Code, Steps } from "@astrojs/starlight/components";
+import { rsyncPasswordlessSudo } from "@/lib/mdx-constants";
 
 <p>{frontmatter.description}</p>
 
@@ -18,6 +19,10 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
       Enable these ufw rules for <a href="/guides/linux/security/#rsync">rsync</a>.
     </Aside>
 
+## Passwordless sudo (optional)
+
+<Code lang="sh" preserveIndent wrap code={rsyncPasswordlessSudo} />
+
 ## Local to remote
 
 <Steps>
@@ -26,7 +31,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
     Ensure rsync is installed on both the local (source) and remote (destination) systems.
 
-    <Code lang="sh" code={`sudo apt update && sudo apt install rsync -y`} />
+    <Code lang="sh" preserveIndent wrap code={`sudo apt update && sudo apt install rsync -y`} />
 
 2.  ### Basic sync
 
@@ -35,8 +40,9 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
     <Code
       lang="sh"
+      preserveIndent
       wrap
-      code={`rsync -av {{RSYNC_SRC_PATH_VAR}} {{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}`}
+      code={`rsync -av {{RSYNC_SRC_PATH_VAR}} {{RSYNC_DEST_PATH_VAR}}`}
     />
 
 3.  ### Sync with compression and progress
@@ -46,8 +52,9 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
     <Code
       lang="sh"
+      preserveIndent
       wrap
-      code={`rsync -avzP {{RSYNC_SRC_PATH_VAR}} {{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}`}
+      code={`rsync -avzP {{RSYNC_SRC_PATH_VAR}} {{RSYNC_DEST_PATH_VAR}}`}
     />
 
 4.  ### Delete extraneous files
@@ -62,8 +69,9 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
     <Code
       lang="sh"
+      preserveIndent
       wrap
-      code={`rsync -av --delete {{RSYNC_SRC_PATH_VAR}} {{SSH_HOST_VAR}}:{{RSYNC_DEST_PATH_VAR}}`}
+      code={`rsync -av --delete {{RSYNC_SRC_PATH_VAR}} {{RSYNC_DEST_PATH_VAR}}`}
     />
 
 </Steps>
@@ -78,6 +86,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
     <Code
       lang="sh"
+      preserveIndent
       wrap
       code={`rsync -av {{USERNAME_VAR}}@{{SERVER_IP_ADDRESS_VAR}}:{{RSYNC_DEST_PATH_VAR}} {{RSYNC_SRC_PATH_VAR}}`}
     />
@@ -88,6 +97,7 @@ import { Aside, Code, Steps } from "@astrojs/starlight/components";
 
     <Code
       lang="sh"
+      preserveIndent
       wrap
       code={`rsync -av -e 'ssh -p 2222' {{USERNAME_VAR}}@{{SERVER_IP_ADDRESS_VAR}}:{{RSYNC_DEST_PATH_VAR}} {{RSYNC_SRC_PATH_VAR}}`}
     />
