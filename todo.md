@@ -2,9 +2,6 @@
 
 ## Settings
 
-- [ ] Make save button floating or sticky bottom.
-- [ ] Content panel replace global vars, add helper function to expandHome on all path vars. to
-      avoid having `~/` be used as a prefix of a path. Sub out for `$HOME`.
 - [ ] Add tabs for package manager in guides. e.g. apt, dnf, homebrew, macports, pacman
 
 ---

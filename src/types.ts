@@ -78,6 +78,7 @@ export type SettingsFormField = {
   placeholder: string;
   example: string;
   name: keyof SettingsForm;
+  isPath?: boolean;
   selectOptions?: Array<TimeZone>;
   defaultValue: string;
   category: Category;
