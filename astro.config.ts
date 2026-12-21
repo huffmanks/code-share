@@ -56,10 +56,15 @@ export default defineConfig({
       logo: {
         src: "./src/assets/logo.svg",
       },
+      routeMiddleware: "./src/route-data.ts",
       components: {
         ContentPanel: "./src/components/content-panel.astro",
         SocialIcons: "./src/components/social-icons.astro",
         ThemeSelect: "./src/components/theme-select.astro",
+      },
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 5,
       },
       plugins: [
         starlightThemeRapide(),

@@ -1,0 +1,42 @@
+export const backupScriptHeadings = {
+  backups: {
+    depth: 2,
+    slug: "backups",
+    text: "Backups",
+  },
+  backup: {
+    depth: 3,
+    slug: "backup",
+    text: "Backup",
+  },
+  backupMakeExecutable: {
+    depth: 4,
+    slug: "backup-make-executable",
+    text: "Make executable",
+  },
+  backupManualRun: {
+    depth: 4,
+    slug: "backup-manual-run",
+    text: "Manual run",
+  },
+  backupAutomateCron: {
+    depth: 4,
+    slug: "backup-automate-cron",
+    text: "Automate with cron job",
+  },
+  restore: {
+    depth: 3,
+    slug: "restore",
+    text: "Restore",
+  },
+  restoreMakeExecutable: {
+    depth: 4,
+    slug: "restore-make-executable",
+    text: "Make executable",
+  },
+  restoreManualRun: {
+    depth: 4,
+    slug: "restore-manual-run",
+    text: "Manual run",
+  },
+} as const;

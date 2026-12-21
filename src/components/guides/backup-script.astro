@@ -1,4 +1,5 @@
 ---
+import { backupScriptHeadings } from "@/lib/component-headings";
 import {
   type BackupScope,
   stackBackupScriptGenerator,
@@ -55,6 +56,8 @@ const restoreScript = stackRestoreScriptGenerator({
 });
 ---
 
+<h2 id={backupScriptHeadings.backups.slug}>{backupScriptHeadings.backups.text}</h2>
+
 <Aside type="note">
   Update the <a href="/settings/#dockerPath">Docker: Stacks path</a> and{" "}
   <a href="/settings/#rsyncDestPath">Rsync: Destination path</a> in settings to change the
@@ -64,28 +67,47 @@ const restoreScript = stackRestoreScriptGenerator({
 
 <Tabs syncKey="backup-scripts">
   <TabItem label="Backup">
+    <h3 id={backupScriptHeadings.backup.slug}>{backupScriptHeadings.backup.text}</h3>
     <Code lang="sh" wrap preserveIndent code={`nano ${backupScriptPath}`} />
     <Code lang="sh" title={backupScriptPath} wrap preserveIndent code={backupScript} />
 
-    <h3>Make executable</h3>
+    <h4 id={backupScriptHeadings.backupMakeExecutable.slug}>
+      {backupScriptHeadings.backupMakeExecutable.text}
+    </h4>
     <Code lang="sh" wrap preserveIndent code={`chmod +x ${backupScriptPath}`} />
 
-    <h3>Manual run</h3>
+    <h4 id={backupScriptHeadings.backupManualRun.slug}>
+      {backupScriptHeadings.backupManualRun.text}
+    </h4>
     <Code lang="txt" wrap preserveIndent code={backupScriptPath} />
 
-    <h3>Automate with cron job</h3>
+    <h4 id={backupScriptHeadings.backupAutomateCron.slug}>
+      {backupScriptHeadings.backupAutomateCron.text}
+    </h4>
     <Code lang="sh" wrap preserveIndent code="crontab -e" />
     <Code lang="sh" wrap preserveIndent code={`0 3 * * * ${backupScriptPath} >/dev/null 2>&1`} />
   </TabItem>
 
   <TabItem label="Restore">
+    <h3 id={backupScriptHeadings.restore.slug}>{backupScriptHeadings.restore.text}</h3>
+
     <Code lang="sh" wrap preserveIndent code={`nano ${restoreScriptPath}`} />
     <Code lang="sh" title={restoreScriptPath} wrap preserveIndent code={restoreScript} />
 
-    <h3>Make executable</h3>
+    <h4 id={backupScriptHeadings.restoreMakeExecutable.slug}>
+      {backupScriptHeadings.restoreMakeExecutable.text}
+    </h4>
     <Code lang="sh" wrap preserveIndent code={`chmod +x ${restoreScriptPath}`} />
 
-    <h3>Manual run</h3>
+    <h4 id={backupScriptHeadings.restoreManualRun.slug}>
+      {backupScriptHeadings.restoreManualRun.text}
+    </h4>
     <Code lang="txt" wrap preserveIndent code={restoreScriptPath} />
   </TabItem>
 </Tabs>
+
+<style>
+  :is(h1, h2, h3, h4, h5, h6):target {
+    margin-top: calc(1.5em - 15px);
+  }
+</style>
