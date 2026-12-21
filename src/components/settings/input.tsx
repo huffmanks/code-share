@@ -20,13 +20,13 @@ export function SettingsInput({ field, settings, setSettings }: SettingsInputPro
 
   return (
     <>
-      <label className={styles.label} htmlFor={`${field.id}:form-item-label`}>
+      <label className={styles.label} htmlFor={field.name}>
         {field.label}
       </label>
       <input
         className={styles.input}
         placeholder={field.placeholder}
-        id={`${field.id}:form-item-label`}
+        id={field.name}
         value={settings[field.name]}
         name={field.name}
         onFocus={(e) => (e.target as HTMLInputElement).select()}

@@ -20,12 +20,12 @@ export function SettingsSelect({ field, settings, setSettings }: SettingsSelectP
 
   return (
     <>
-      <label className={styles.label} htmlFor={`${field.id}:form-item-label`}>
+      <label className={styles.label} htmlFor={field.name}>
         {field.label}
       </label>
       <select
         className={styles.input}
-        id={`${field.id}:form-item-label`}
+        id={field.name}
         value={settings[field.name]}
         name={field.name}
         onChange={handleChange}

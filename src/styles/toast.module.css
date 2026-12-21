@@ -1,5 +1,5 @@
 :root {
-  --toast-error: light-dark(oklch(0.55 0.25 27), oklch(0.52 0.23 25));
+  --toast-error: light-dark(oklch(0.55 0.25 27), oklch(0.53 0.21 25));
 }
 
 .toast-container {
@@ -78,13 +78,13 @@
 }
 
 .toast.success {
-  background-color: color-mix(in srgb, var(--sl-color-accent) 12%, var(--sl-color-bg));
+  background-color: color-mix(in srgb, var(--sl-color-accent) 10%, var(--sl-color-bg));
   border-color: color-mix(in srgb, var(--sl-color-accent) 40%, var(--sl-color-hairline));
-  color: var(--sl-color-accent);
+  color: var(--sl-color-accent-high);
 }
 
 .toast.error {
-  background-color: color-mix(in srgb, var(--toast-error) 12%, var(--sl-color-bg));
+  background-color: color-mix(in srgb, var(--toast-error) 10%, var(--sl-color-bg));
   border-color: color-mix(in srgb, var(--toast-error) 40%, var(--sl-color-hairline));
   color: var(--toast-error);
 }
