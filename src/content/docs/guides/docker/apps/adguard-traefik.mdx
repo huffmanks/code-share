@@ -36,8 +36,6 @@ tableOfContents:
   maxHeadingLevel: 5
 ---
 
-import OpenWebUI from "@/components/guides/open-webui.astro";
-import ReferenceLinks from "@/components/guides/reference-links.astro";
 import { adguardSetupLink, serverIp, setupUrl, virtualIp } from "@/lib/mdx-constants";
 import {
   Aside,
@@ -49,16 +47,20 @@ import {
   Tabs,
 } from "@astrojs/starlight/components";
 
-import baseComposeYml from "/src/files/compose/active/adguard-traefik.yml?raw";
-import backupSyncComposeYml from "/src/files/compose/active/adguard-traefik_backup-sync.yml?raw";
-import masterSyncComposeYml from "/src/files/compose/active/adguard-traefik_master-sync.yml?raw";
-import adguardConfigYml from "/src/files/config/active/adguard/AdGuardHome.yaml?raw";
-import backupKeepalivedConfig from "/src/files/config/active/keepalived/backup_keepalived.conf?raw";
-import masterKeepalivedConfig from "/src/files/config/active/keepalived/master_keepalived.conf?raw";
-import dynamicConfigYml from "/src/files/config/active/traefik/dynamic_config.yml?raw";
-import traefikConfigYml from "/src/files/config/active/traefik/traefik.yml?raw";
-import baseEnv from "/src/files/env/active/adguard-traefik.env?raw";
-import masterSyncEnv from "/src/files/env/active/adguard-traefik_master-sync.env?raw";
+import CustomCode from "@/components/custom-code.astro";
+import OpenWebUI from "@/components/guides/open-webui.astro";
+import ReferenceLinks from "@/components/guides/reference-links.astro";
+
+import baseComposeYml from "@/files/compose/active/adguard-traefik.yml?raw";
+import backupSyncComposeYml from "@/files/compose/active/adguard-traefik_backup-sync.yml?raw";
+import masterSyncComposeYml from "@/files/compose/active/adguard-traefik_master-sync.yml?raw";
+import adguardConfigYml from "@/files/config/active/adguard/AdGuardHome.yaml?raw";
+import backupKeepalivedConfig from "@/files/config/active/keepalived/backup_keepalived.conf?raw";
+import masterKeepalivedConfig from "@/files/config/active/keepalived/master_keepalived.conf?raw";
+import dynamicConfigYml from "@/files/config/active/traefik/dynamic_config.yml?raw";
+import traefikConfigYml from "@/files/config/active/traefik/traefik.yml?raw";
+import baseEnv from "@/files/env/active/adguard-traefik.env?raw";
+import masterSyncEnv from "@/files/env/active/adguard-traefik_master-sync.env?raw";
 
 <p>{frontmatter.description}</p>
 
@@ -190,12 +192,13 @@ import masterSyncEnv from "/src/files/env/active/adguard-traefik_master-sync.env
     nano ./traefik/config/dynamic_config.yml
     ```
 
-    <Code
+    <CustomCode
       lang="yml"
       title="./traefik/config/dynamic_config.yml"
       wrap
       preserveIndent
       code={dynamicConfigYml}
+      scrollable
     />
 
     ### acme.json
@@ -211,12 +214,13 @@ import masterSyncEnv from "/src/files/env/active/adguard-traefik_master-sync.env
     nano ./adguard/conf/AdGuardHome.yaml
     ```
 
-    <Code
+    <CustomCode
       lang="yml"
       title="./adguard/conf/AdGuardHome.yaml"
       wrap
       preserveIndent
       code={adguardConfigYml}
+      scrollable
     />
 
 4.  ## keepalived.conf

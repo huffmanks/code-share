@@ -1,11 +1,14 @@
 ---
+import { Aside, Code, TabItem, Tabs } from "@astrojs/starlight/components";
+
 import { backupScriptHeadings } from "@/lib/component-headings";
 import {
   type BackupScope,
   stackBackupScriptGenerator,
   stackRestoreScriptGenerator,
 } from "@/lib/stack-backup-script-generator";
-import { Aside, Code, TabItem, Tabs } from "@astrojs/starlight/components";
+
+import CustomCode from "@/components/custom-code.astro";
 
 type Props = {
   mode: "mirror" | "custom";
@@ -69,7 +72,14 @@ const restoreScript = stackRestoreScriptGenerator({
   <TabItem label="Backup">
     <h3 id={backupScriptHeadings.backup.slug}>{backupScriptHeadings.backup.text}</h3>
     <Code lang="sh" wrap preserveIndent code={`nano ${backupScriptPath}`} />
-    <Code lang="sh" title={backupScriptPath} wrap preserveIndent code={backupScript} />
+    <CustomCode
+      lang="sh"
+      title={backupScriptPath}
+      wrap
+      preserveIndent
+      code={backupScript}
+      scrollable
+    />
 
     <h4 id={backupScriptHeadings.backupMakeExecutable.slug}>
       {backupScriptHeadings.backupMakeExecutable.text}
@@ -92,7 +102,14 @@ const restoreScript = stackRestoreScriptGenerator({
     <h3 id={backupScriptHeadings.restore.slug}>{backupScriptHeadings.restore.text}</h3>
 
     <Code lang="sh" wrap preserveIndent code={`nano ${restoreScriptPath}`} />
-    <Code lang="sh" title={restoreScriptPath} wrap preserveIndent code={restoreScript} />
+    <CustomCode
+      lang="sh"
+      title={restoreScriptPath}
+      wrap
+      preserveIndent
+      code={restoreScript}
+      scrollable
+    />
 
     <h4 id={backupScriptHeadings.restoreMakeExecutable.slug}>
       {backupScriptHeadings.restoreMakeExecutable.text}

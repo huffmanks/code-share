@@ -1,13 +1,16 @@
+import { memo } from "preact/compat";
+
+import { borderColorVariants, colorVariants } from "@/lib/constants";
+import { getVariant } from "@/lib/utils";
+import type { SnippetWithHtml } from "@/types";
+
 import { ButtonIcon, LanguageIcon } from "@/components/preact-icons";
 import { downloadFile } from "@/components/snippet/download-file";
 import { formatRelativeTime } from "@/components/snippet/format-relative-time";
 import { getLanguagesInfo } from "@/components/snippet/languages";
 import Tabs from "@/components/snippet/tabs";
-import { borderColorVariants, colorVariants } from "@/lib/constants";
-import { getVariant } from "@/lib/utils";
+
 import styles from "@/styles/grid.module.css";
-import type { SnippetWithHtml } from "@/types";
-import { memo } from "preact/compat";
 
 export default function SnippetGrid({ snippets }: { snippets: SnippetWithHtml[] }) {
   return (

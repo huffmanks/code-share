@@ -16,16 +16,6 @@ references:
     icon: "github-icon"
 ---
 
-import OpenWebUI from "@/components/guides/open-webui.astro";
-import ReferenceLinks from "@/components/guides/reference-links.astro";
-import ServiceNotice from "@/components/guides/service-notice.astro";
-import {
-  adguardAdminLink,
-  adguardSetupLink,
-  npmServerLink,
-  serverIp,
-  virtualIp,
-} from "@/lib/mdx-constants";
 import {
   Aside,
   Code,
@@ -36,13 +26,26 @@ import {
   Tabs,
 } from "@astrojs/starlight/components";
 
-import baseComposeYml from "/src/files/compose/archived/adguard-npm.yml?raw";
-import backupSyncComposeYml from "/src/files/compose/archived/adguard-npm_backup-sync.yml?raw";
-import masterSyncComposeYml from "/src/files/compose/archived/adguard-npm_master-sync.yml?raw";
-import adguardConfigYml from "/src/files/config/active/adguard/AdGuardHome.yaml?raw";
-import backupKeepalivedConfig from "/src/files/config/active/keepalived/backup_keepalived.conf?raw";
-import masterKeepalivedConfig from "/src/files/config/active/keepalived/master_keepalived.conf?raw";
-import masterSyncEnv from "/src/files/env/archived/adguard-npm_master-sync.env?raw";
+import {
+  adguardAdminLink,
+  adguardSetupLink,
+  npmServerLink,
+  serverIp,
+  virtualIp,
+} from "@/lib/mdx-constants";
+
+import CustomCode from "@/components/custom-code.astro";
+import OpenWebUI from "@/components/guides/open-webui.astro";
+import ReferenceLinks from "@/components/guides/reference-links.astro";
+import ServiceNotice from "@/components/guides/service-notice.astro";
+
+import baseComposeYml from "@/files/compose/archived/adguard-npm.yml?raw";
+import backupSyncComposeYml from "@/files/compose/archived/adguard-npm_backup-sync.yml?raw";
+import masterSyncComposeYml from "@/files/compose/archived/adguard-npm_master-sync.yml?raw";
+import adguardConfigYml from "@/files/config/active/adguard/AdGuardHome.yaml?raw";
+import backupKeepalivedConfig from "@/files/config/active/keepalived/backup_keepalived.conf?raw";
+import masterKeepalivedConfig from "@/files/config/active/keepalived/master_keepalived.conf?raw";
+import masterSyncEnv from "@/files/env/archived/adguard-npm_master-sync.env?raw";
 
 <p>{frontmatter.description}</p>
 
@@ -177,7 +180,7 @@ import masterSyncEnv from "/src/files/env/archived/adguard-npm_master-sync.env?r
                 nano ./adguard/conf/AdGuardHome.yaml
                 ```
 
-                <Code lang="yml" title="./adguard/conf/AdGuardHome.yaml" wrap preserveIndent code={adguardConfigYml} />
+                <CustomCode lang="yml" title="./adguard/conf/AdGuardHome.yaml" wrap preserveIndent code={adguardConfigYml} scrollable />
 
         4. ### Start container
 

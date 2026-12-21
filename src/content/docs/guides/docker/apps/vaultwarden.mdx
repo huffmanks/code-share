@@ -11,11 +11,13 @@ references:
 next: false
 ---
 
+import { Code } from "@astrojs/starlight/components";
+
 import BackupScript from "@/components/guides/backup-script.astro";
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
-import { Code } from "@astrojs/starlight/components";
-import yaml from "/src/files/compose/active/vaultwarden.yml?raw";
+
+import yaml from "@/files/compose/active/vaultwarden.yml?raw";
 
 <p>{frontmatter.description}</p>
 

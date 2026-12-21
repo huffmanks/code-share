@@ -1,0 +1,31 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import type { ComponentProps } from "astro/types";
+
+type Props = ComponentProps<typeof Code> & {
+  scrollable?: boolean;
+};
+
+const { scrollable, ...codeProps } = Astro.props;
+---
+
+{scrollable ? (
+  <div class="scrollbar">
+    <Code {...codeProps} />
+  </div>
+) : (
+  <Code {...codeProps} />
+)}
+
+<style>
+  :global(.scrollbar .expressive-code pre) {
+    max-height: 400px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    padding-right: 1.5rem;
+  }
+
+  :global(.scrollbar .expressive-code .copy) {
+    inset-inline-end: calc(var(--ec-brdWd) + var(--ec-uiPadInl) / 2 + 15px);
+  }
+</style>

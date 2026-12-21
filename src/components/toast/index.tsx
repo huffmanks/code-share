@@ -1,7 +1,9 @@
-import { ToastIcon } from "@/components/preact-icons";
-import styles from "@/styles/toast.module.css";
 import { createPortal } from "preact";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+
+import { ToastIcon } from "@/components/preact-icons";
+
+import styles from "@/styles/toast.module.css";
 
 type ToastPosition =
   "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";

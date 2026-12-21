@@ -20,12 +20,14 @@ references:
         icon: "linkding-icon"
 ---
 
+import { Code } from "@astrojs/starlight/components";
+
 import BackupScript from "@/components/guides/backup-script.astro";
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
-import { Code } from "@astrojs/starlight/components";
-import yaml from "/src/files/compose/active/echo-link.yml?raw";
-import env from "/src/files/env/active/echo-link.env?raw";
+
+import yaml from "@/files/compose/active/echo-link.yml?raw";
+import env from "@/files/env/active/echo-link.env?raw";
 
 <p>{frontmatter.description}</p>
 

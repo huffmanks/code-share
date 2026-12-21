@@ -1,5 +1,6 @@
-import { languageMap } from "@/components/snippet/languages";
 import type { Fragment } from "@/types";
+
+import { languageMap } from "@/components/snippet/languages";
 
 export function downloadFile(fragment: Fragment) {
   const mimeType = languageMap[fragment.language.toLowerCase()].mimeType || "text/plain";

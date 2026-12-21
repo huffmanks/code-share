@@ -1,3 +1,9 @@
+import { useMemo, useRef, useState } from "preact/hooks";
+
+import { LS_SNIPPET_METRICS_KEY } from "@/lib/constants";
+import { getStoredValues } from "@/lib/local-storage";
+import type { SnippetMetricsStore, SnippetWithHtml, SortField } from "@/types";
+
 import { ButtonIcon } from "@/components/preact-icons";
 import SnippetGrid from "@/components/snippet/grid";
 import { getLanguagesInfo, languageMap } from "@/components/snippet/languages";
@@ -10,11 +16,8 @@ import {
   type QueryState,
 } from "@/components/snippet/search-snippets";
 import SnippetTable from "@/components/snippet/table";
-import { LS_SNIPPET_METRICS_KEY } from "@/lib/constants";
-import { getStoredValues } from "@/lib/local-storage";
+
 import styles from "@/styles/index.module.css";
-import type { SnippetMetricsStore, SnippetWithHtml, SortField } from "@/types";
-import { useMemo, useRef, useState } from "preact/hooks";
 
 interface SnippetContainerProps {
   snippets: SnippetWithHtml[];

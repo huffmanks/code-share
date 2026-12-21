@@ -15,14 +15,16 @@ references:
     icon: "pangolin-icon"
 ---
 
+import { Aside, Code, FileTree } from "@astrojs/starlight/components";
+
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
-import { Aside, Code, FileTree } from "@astrojs/starlight/components";
-import dockerCompose from "/src/files/compose/active/pangolin.yml?raw";
-import configYml from "/src/files/config/active/pangolin/config.yml?raw";
-import dynamicConfigYml from "/src/files/config/active/pangolin/dynamic_config.yml?raw";
-import traefikConfigYml from "/src/files/config/active/pangolin/traefik_config.yml?raw";
-import env from "/src/files/env/active/pangolin.env?raw";
+
+import dockerCompose from "@/files/compose/active/pangolin.yml?raw";
+import configYml from "@/files/config/active/pangolin/config.yml?raw";
+import dynamicConfigYml from "@/files/config/active/pangolin/dynamic_config.yml?raw";
+import traefikConfigYml from "@/files/config/active/pangolin/traefik_config.yml?raw";
+import env from "@/files/env/active/pangolin.env?raw";
 
 <p>{frontmatter.description}</p>
 

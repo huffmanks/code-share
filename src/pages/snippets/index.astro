@@ -3,10 +3,11 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { experimental_AstroContainer } from "astro/container";
 import { getCollection } from "astro:content";
 
-import SnippetContainer from "@/components/snippet";
-import FragmentCode from "@/components/snippet/fragment-code.astro";
 import { generateHeadMeta } from "@/lib/generate-head-meta";
 import type { Fragment } from "@/types";
+
+import SnippetContainer from "@/components/snippet";
+import FragmentCode from "@/components/snippet/fragment-code.astro";
 
 import "@/styles/fragment-code.css";
 

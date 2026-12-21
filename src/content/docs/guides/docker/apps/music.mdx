@@ -19,13 +19,15 @@ references:
         icon: "github-icon"
 ---
 
+import { Code } from "@astrojs/starlight/components";
+
 import BackupScript from "@/components/guides/backup-script.astro";
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
-import { Code } from "@astrojs/starlight/components";
-import composeYml from "/src/files/compose/active/music.yml?raw";
-import slskdConfigYml from "/src/files/config/active/slskd/slskd.yml?raw";
-import env from "/src/files/env/active/music.env?raw";
+
+import composeYml from "@/files/compose/active/music.yml?raw";
+import slskdConfigYml from "@/files/config/active/slskd/slskd.yml?raw";
+import env from "@/files/env/active/music.env?raw";
 
 <p>{frontmatter.description}</p>
 

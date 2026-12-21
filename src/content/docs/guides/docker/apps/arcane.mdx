@@ -13,11 +13,13 @@ references:
     icon: "arcane-icon"
 ---
 
+import { Code } from "@astrojs/starlight/components";
+
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
-import { Code } from "@astrojs/starlight/components";
-import yaml from "/src/files/compose/active/arcane.yml?raw";
-import env from "/src/files/env/active/arcane.env?raw";
+
+import yaml from "@/files/compose/active/arcane.yml?raw";
+import env from "@/files/env/active/arcane.env?raw";
 
 <p>{frontmatter.description}</p>
 

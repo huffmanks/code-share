@@ -1,4 +1,3 @@
-import { getLanguagesInfo } from "@/components/snippet/languages";
 import type {
   SelectedLanguage,
   SnippetWithHtml,
@@ -6,6 +5,8 @@ import type {
   SortField,
   ToggleView,
 } from "@/types";
+
+import { getLanguagesInfo } from "@/components/snippet/languages";
 
 const weights = {
   title: 100,

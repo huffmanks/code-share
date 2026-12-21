@@ -11,13 +11,16 @@ references:
     icon: "dynacat-icon"
 ---
 
+import { Code, FileTree } from "@astrojs/starlight/components";
+
+import CustomCode from "@/components/custom-code.astro";
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
-import { Code, FileTree } from "@astrojs/starlight/components";
-import composeYml from "/src/files/compose/active/dynacat.yml?raw";
-import dynacatYml from "/src/files/config/active/dynacat/dynacat.yml?raw";
-import homeYml from "/src/files/config/active/dynacat/home.yml?raw";
-import dynacatEnv from "/src/files/env/active/dynacat.env?raw";
+
+import composeYml from "@/files/compose/active/dynacat.yml?raw";
+import dynacatYml from "@/files/config/active/dynacat/dynacat.yml?raw";
+import homeYml from "@/files/config/active/dynacat/home.yml?raw";
+import dynacatEnv from "@/files/env/active/dynacat.env?raw";
 
 <p>{frontmatter.description}</p>
 
@@ -78,7 +81,7 @@ nano ./config/dynacat.yml
 nano ./config/home.yml
 ```
 
-<Code lang="yml" title="./config/home.yml" wrap preserveIndent code={homeYml} />
+<CustomCode lang="yml" title="./config/home.yml" wrap preserveIndent code={homeYml} scrollable />
 
 ## Start container
 

@@ -1,7 +1,9 @@
-import styles from "@/styles/tabs.module.css";
-import { type Fragment, type FragmentWithCodeHtml } from "@/types";
 import { memo } from "preact/compat";
 import { useState } from "preact/hooks";
+
+import { type Fragment, type FragmentWithCodeHtml } from "@/types";
+
+import styles from "@/styles/tabs.module.css";
 
 interface Props {
   fragments: Fragment[];

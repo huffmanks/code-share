@@ -18,9 +18,12 @@ references:
     icon: "github-icon"
 ---
 
-import ReferenceLinks from "@/components/guides/reference-links.astro";
-import { macosTerminalProfile } from "@/lib/mdx-constants";
 import { Code, Steps } from "@astrojs/starlight/components";
+
+import { macosTerminalProfile } from "@/lib/mdx-constants";
+
+import ReferenceLinks from "@/components/guides/reference-links.astro";
+import CustomCode from "@/components/custom-code.astro";
 
 ## Getting started
 
@@ -74,12 +77,13 @@ import { Code, Steps } from "@astrojs/starlight/components";
 
     <Code lang="sh" wrap preserveIndent code="nano /tmp/create-one-dark-profile.swift" />
 
-    <Code
+    <CustomCode
       lang="sh"
       wrap
       preserveIndent
       title="/tmp/create-one-dark-profile.swift"
       code={macosTerminalProfile}
+      scrollable
     />
 
     ### Generate profile file

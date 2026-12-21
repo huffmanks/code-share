@@ -1,8 +1,10 @@
+import { navigate } from "astro:transitions/client";
+
 import { borderColorVariants, colorVariants } from "@/lib/constants";
 import { getVariant } from "@/lib/utils";
-import styles from "@/styles/table.module.css";
 import type { SnippetWithHtml } from "@/types";
-import { navigate } from "astro:transitions/client";
+
+import styles from "@/styles/table.module.css";
 
 export default function SnippetTable({ snippets }: { snippets: SnippetWithHtml[] }) {
   return (

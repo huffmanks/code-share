@@ -1,7 +1,9 @@
+import type { Snippet } from "@/types";
+
 import { LanguageIcon } from "@/components/preact-icons";
 import { getLanguagesInfo } from "@/components/snippet/languages";
+
 import styles from "@/styles/list.module.css";
-import type { Snippet } from "@/types";
 
 export default function SnippetList({ snippets }: { snippets: Snippet[] }) {
   return (
