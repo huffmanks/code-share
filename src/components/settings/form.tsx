@@ -45,7 +45,7 @@ export function SettingsForm({ pageDescription }: { pageDescription: string }) {
 
     const pathsToCheck = settingsFormFields
       .filter((field) => field.isPath)
-      .filter((field) => String(settings[field.name]).startsWith("~/"))
+      .filter((field) => /~\//.test(String(settings[field.name])))
       .map((field) => ({
         name: field.name,
         value: String(settings[field.name]),
@@ -67,7 +67,7 @@ export function SettingsForm({ pageDescription }: { pageDescription: string }) {
 
     const nextSettings = {
       ...settings,
-      [currentPath.name]: convert ? currentPath.value.replace(/^~/, "$HOME") : currentPath.value,
+      [currentPath.name]: convert ? currentPath.value.replace(/~\//, "$HOME/") : currentPath.value,
     };
 
     setSettings(nextSettings);
@@ -165,13 +165,13 @@ export function SettingsForm({ pageDescription }: { pageDescription: string }) {
             <h3>Path expansion</h3>
 
             <p className={styles["path-description"]}>
-              This path starts with <code>~/</code>. Use <code>$HOME</code> instead?
+              This path contains <code>~/</code>. Use <code>$HOME</code> instead?
             </p>
 
             <p className={styles["path-preview"]}>
               <code>{currentPath.value}</code>
               {" → "}
-              <code>{currentPath.value.replace(/^~/, "$HOME")}</code>
+              <code>{currentPath.value.replace(/~\//, "$HOME/")}</code>
             </p>
 
             <div className={styles["dialog-actions"]}>
