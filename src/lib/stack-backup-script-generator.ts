@@ -380,10 +380,6 @@ export function stackBackupScriptGenerator(config: BackupConfig): string {
     names.add(scope.name);
   }
 
-  const remoteMatch = /^([^:]+):(.+)$/.exec(backupDestPath);
-  const sshHost = remoteMatch?.[1] ?? "";
-  const remotePath = remoteMatch?.[2] ?? backupDestPath;
-
   const scopeFunctions = scopes.map(generateScope).join("\n");
   const scopeCalls = scopes.map((_, index) => `  backup_scope_${index} || return 1`).join("\n");
 
@@ -399,8 +395,7 @@ ENV_FILE="\${BASE_PATH}/.env"
 COMPOSE_FILE="\${BASE_PATH}/compose.yml"
 APP_SERVICES=(${bashArray(appServices)})
 BACKUP_DEST_PATH=${bashQuote(backupDestPath)}
-SSH_HOST=${bashQuote(sshHost)}
-REMOTE_PATH=${bashQuote(remotePath)}
+SSH_HOST=""
 LOG_PATH="\${BASE_PATH}/backup_logs"
 LOG_FILE="\${LOG_PATH}/backup_$(date +%Y%m%d_%H%M%S).log"
 CONTAINER_STOPPED=false
@@ -411,6 +406,10 @@ if [[ -f "$ENV_FILE" ]]; then
   set -a
   source "$ENV_FILE"
   set +a
+fi
+
+if [[ "$BACKUP_DEST_PATH" =~ ^[^/:]+:.+ ]]; then
+  SSH_HOST="\${BACKUP_DEST_PATH%%:*}"
 fi
 
 log() {
@@ -455,9 +454,10 @@ start_app() {
 
 prepare_remote() {
   if [[ -n "$SSH_HOST" ]]; then
-    run_logged ssh "$SSH_HOST" "mkdir -p $(printf '%q' "$REMOTE_PATH")"
+    local remote_path="\${BACKUP_DEST_PATH#*:}"
+    run_logged ssh "$SSH_HOST" "mkdir -p $(printf '%q' "$remote_path")"
   else
-    mkdir -p "$REMOTE_PATH"
+    mkdir -p "$BACKUP_DEST_PATH"
   fi
 }
 
@@ -619,7 +619,7 @@ restore_scope_${index}() {
   local source_type=${bashQuote(source.type)}
   local source_name=${bashQuote(source.name)}
   local source_path=${bashQuote(source.path)}
-  local backup_directory="\${REMOTE_PATH}/${directory}"
+  local backup_directory="\${BACKUP_DEST_PATH#*:}/${directory}"
   local kind=${bashQuote(kind)}
   local selected
   local stage
@@ -706,7 +706,7 @@ restore_scope_${index}() {
   if (scope.type === "postgres") {
     return `
 restore_scope_${index}() {
-  local backup_directory="\${REMOTE_PATH}/${directory}"
+  local backup_directory="\${BACKUP_DEST_PATH#*:}/${directory}"
   local selected
   local stage
 
@@ -738,7 +738,7 @@ restore_scope_${index}() {
 
     return `
 restore_scope_${index}() {
-  local backup_directory="\${REMOTE_PATH}/${directory}"
+  local backup_directory="\${BACKUP_DEST_PATH#*:}/${directory}"
   local selected
   local stage
 
@@ -799,10 +799,6 @@ export function stackRestoreScriptGenerator(config: BackupConfig): string {
     names.add(scope.name);
   }
 
-  const remoteMatch = /^([^:]+):(.+)$/.exec(backupDestPath);
-  const sshHost = remoteMatch?.[1] ?? "";
-  const remotePath = remoteMatch?.[2] ?? backupDestPath;
-
   const scopeFunctions = scopes.map(generateRestoreScope).join("\n");
   const scopeChoices = scopes
     .map((scope, index) => `${index}\t${scope.name} (${scope.type})`)
@@ -820,7 +816,8 @@ export function stackRestoreScriptGenerator(config: BackupConfig): string {
       [[ "$source" == /* ]] || source="\${BASE_PATH}/$source"
 
       local backup_source
-      local remote_backup_path="\${REMOTE_PATH%/}/$(basename "$source")"
+      local backup_path="\${BACKUP_DEST_PATH#*:}"
+      local remote_backup_path="\${backup_path%/}/$(basename "$source")"
 
       if [[ -n "$SSH_HOST" ]]; then
         backup_source="$SSH_HOST:$remote_backup_path"
@@ -882,8 +879,7 @@ ENV_FILE="\${BASE_PATH}/.env"
 COMPOSE_FILE="\${BASE_PATH}/compose.yml"
 APP_SERVICES=(${bashArray(appServices)})
 BACKUP_DEST_PATH=${bashQuote(backupDestPath)}
-SSH_HOST=${bashQuote(sshHost)}
-REMOTE_PATH=${bashQuote(remotePath)}
+SSH_HOST=""
 REQUIRE_SUDO=${requireSudo}
 LOG_PATH="\${BASE_PATH}/backup_logs"
 LOG_FILE="\${LOG_PATH}/restore_$(date +%Y%m%d_%H%M%S).log"
@@ -893,6 +889,10 @@ if [[ -f "$ENV_FILE" ]]; then
   set -a
   source "$ENV_FILE"
   set +a
+fi
+
+if [[ "$BACKUP_DEST_PATH" =~ ^[^/:]+:.+ ]]; then
+  SSH_HOST="\${BACKUP_DEST_PATH%%:*}"
 fi
 
 log() {
