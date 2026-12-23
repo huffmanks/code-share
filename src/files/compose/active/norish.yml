@@ -1,7 +1,7 @@
 services:
-  norish_app:
+  norish-app:
     image: norishapp/norish:latest
-    container_name: norish_app
+    container_name: norish-app
     restart: always
     ports:
       - "3009:3000"
@@ -31,12 +31,12 @@ services:
       retries: 3
       start_period: 1m
     depends_on:
-      - norish_db
-      - norish_valkey
+      - norish-db
+      - norish-valkey
 
-  norish_db:
+  norish-db:
     image: postgres:17-alpine
-    container_name: norish_db
+    container_name: norish-db
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -45,16 +45,16 @@ services:
     volumes:
       - norish_db_data:/var/lib/postgresql/data
 
-  norish_obscura:
+  norish-obscura:
     image: norishapp/obscura:0.2.5-norish.1
-    container_name: norish_obscura
+    container_name: norish-obscura
     restart: unless-stopped
     environment:
       OBSCURA_CDP_TOKEN: ${OBSCURA_CDP_TOKEN}
 
-  norish_valkey:
+  norish-valkey:
     image: valkey/valkey:9
-    container_name: norish_valkey
+    container_name: norish-valkey
     restart: unless-stopped
     volumes:
       - norish_valkey_data:/data

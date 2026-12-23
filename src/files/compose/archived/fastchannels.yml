@@ -1,10 +1,10 @@
 services:
-  fastchannels_app:
+  fastchannels-app:
     image: ghcr.io/kineticman/fastchannels:latest
-    container_name: fastchannels_app
-    network_mode: "service:fastchannels_gluetun"
+    container_name: fastchannels-app
+    network_mode: "service:fastchannels-gluetun"
     depends_on:
-      - fastchannels_gluetun
+      - fastchannels-gluetun
     restart: unless-stopped
     volumes:
       - fastchannels_data:/data
@@ -13,9 +13,9 @@ services:
       - TZ={{TIME_ZONE_VAR}}
       - GEO_CHECK_ENABLED=0
 
-  fastchannels_gluetun:
+  fastchannels-gluetun:
     image: qmcgaw/gluetun
-    container_name: fastchannels_gluetun
+    container_name: fastchannels-gluetun
     cap_add:
       - NET_ADMIN
     ports:

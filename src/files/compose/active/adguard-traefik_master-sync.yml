@@ -17,9 +17,9 @@ services:
       - dns_proxy
     restart: unless-stopped
 
-  pocket_id:
+  pocket-id:
     image: pocketid/pocket-id:v2
-    container_name: pocket_id
+    container_name: pocket-id
     env_file: .env
     ports:
       - "1411:1411"
@@ -29,9 +29,9 @@ services:
       - dns_proxy
     restart: unless-stopped
 
-  traefik_forward_auth:
+  traefik-forward-auth:
     image: ghcr.io/italypaleale/traefik-forward-auth:4
-    container_name: traefik_forward_auth
+    container_name: traefik-forward-auth
     environment:
       DEFAULT_PROVIDER: ${DEFAULT_PROVIDER}
       PROVIDERS_OIDC_ISSUER_URL: ${PROVIDERS_OIDC_ISSUER_URL}
@@ -59,9 +59,9 @@ services:
       retries: 10
       start_period: 15s
 
-  adguardhome_sync:
+  adguardhome-sync:
     image: ghcr.io/bakito/adguardhome-sync:latest
-    container_name: adguardhome_sync
+    container_name: adguardhome-sync
     command: run
     environment:
       ORIGIN_URL: ${ORIGIN_URL}

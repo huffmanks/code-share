@@ -1,7 +1,7 @@
 services:
-  arcane_app:
+  arcane:
     image: ghcr.io/getarcaneapp/arcane:latest
-    container_name: arcane_app
+    container_name: arcane
     ports:
       - "3552:3552"
     environment:

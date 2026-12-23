@@ -1,7 +1,7 @@
 services:
-  zerobyte_app:
+  zerobyte:
     image: ghcr.io/nicotsx/zerobyte:v0.42
-    container_name: zerobyte_app
+    container_name: zerobyte
     ports:
       - "4096:4096"
     # only required if needing to mount NFS, SMB, WebDAV or SFTP shares

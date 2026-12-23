@@ -63,7 +63,7 @@ docker compose up -d
 <BackupScript
   mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/jellyfin/"
-  appServices={["jellyfin_app"]}
+  appServices={["jellyfin"]}
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/jellyfin/"
   scopes={[
     {

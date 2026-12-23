@@ -1,7 +1,7 @@
 services:
-  termix_app:
+  termix-app:
     image: ghcr.io/lukegus/termix:latest
-    container_name: termix_app
+    container_name: termix-app
     restart: unless-stopped
     ports:
       - "8181:8080"
@@ -10,14 +10,14 @@ services:
     environment:
       PORT: "8080"
     depends_on:
-      - termix_guacd
+      - termix-guacd
     networks:
       - termix_net
 
   # optional, remote desktop only, networks can be removed if omitted
-  termix_guacd:
+  termix-guacd:
     image: guacamole/guacd:1.6.0
-    container_name: termix_guacd
+    container_name: termix-guacd
     restart: unless-stopped
     ports:
       - "4822:4822"

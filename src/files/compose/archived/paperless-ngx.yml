@@ -1,16 +1,16 @@
 services:
-  paperless_ngx_redis:
+  paperless-ngx-redis:
     image: docker.io/library/redis:7
-    container_name: paperless_ngx_redis
+    container_name: paperless-ngx-redis
     volumes:
       - ./redis/data:/data
     restart: unless-stopped
 
-  paperless_ngx_app:
+  paperless-ngx-app:
     image: ghcr.io/paperless-ngx/paperless-ngx:latest
-    container_name: paperless_ngx_app
+    container_name: paperless-ngx-app
     depends_on:
-      - paperless_ngx_redis
+      - paperless-ngx-redis
     ports:
       - "8001:8000"
     volumes:
@@ -20,5 +20,5 @@ services:
       - ./consume:/usr/src/paperless/consume
     env_file: .env
     environment:
-      PAPERLESS_REDIS: redis://paperless_ngx_redis:6379
+      PAPERLESS_REDIS: redis://paperless-ngx-redis:6379
     restart: unless-stopped

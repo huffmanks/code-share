@@ -1,7 +1,7 @@
 services:
-  open_seo_crawler_app:
+  open-seo-crawler:
     build: .
-    container_name: open_seo_crawler_app
+    container_name: open-seo-crawler
     ports:
       - "5002:5002"
     volumes:

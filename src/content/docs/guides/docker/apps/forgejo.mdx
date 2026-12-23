@@ -56,7 +56,7 @@ docker compose up -d
 <BackupScript
   mode="mirror"
   basePath="{{DOCKER_PATH_VAR}}/forgejo/"
-  appServices={["forgejo_app"]}
+  appServices={["forgejo"]}
   backupSrcDir="data/"
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/forgejo/"
   excludedPaths={[

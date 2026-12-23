@@ -1,7 +1,7 @@
 services:
-  bytestash_app:
+  bytestash:
     image: "ghcr.io/jordan-dalby/bytestash:latest"
-    container_name: bytestash_app
+    container_name: bytestash
     ports:
       - 5000:5000
     volumes:

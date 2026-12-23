@@ -1,6 +1,6 @@
 services:
-  dynacat_app:
-    container_name: dynacat_app
+  dynacat:
+    container_name: dynacat
     image: panonim/dynacat
     restart: unless-stopped
     volumes:

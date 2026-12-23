@@ -1,7 +1,7 @@
 services:
-  enclosed_app:
+  enclosed:
     image: corentinth/enclosed
-    container_name: enclosed_app
+    container_name: enclosed
     ports:
       - 8787:8787
     environment:

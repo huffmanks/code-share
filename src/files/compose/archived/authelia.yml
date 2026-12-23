@@ -1,7 +1,7 @@
 services:
-  authelia_app:
+  authelia-app:
     image: authelia/authelia
-    container_name: authelia_app
+    container_name: authelia-app
     volumes:
       - ./authelia:/config
     networks:
@@ -10,9 +10,9 @@ services:
     environment:
       - TZ={{TIME_ZONE_VAR}}
 
-  authelia_redis:
+  authelia-redis:
     image: redis:alpine
-    container_name: authelia_redis
+    container_name: authelia-redis
     networks:
       - authelia_net
     restart: unless-stopped

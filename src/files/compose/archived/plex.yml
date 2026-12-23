@@ -1,7 +1,7 @@
 services:
-  plex_app:
+  plex:
     image: plexinc/pms-docker:latest
-    container_name: plex_app
+    container_name: plex
     network_mode: host
     volumes:
       - ./config:/config

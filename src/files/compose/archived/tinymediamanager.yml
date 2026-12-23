@@ -1,7 +1,7 @@
 services:
-  tinymediamanager_app:
+  tinymediamanager:
     image: tinymediamanager/tinymediamanager:latest
-    container_name: tinymediamanager_app
+    container_name: tinymediamanager
     ports:
       - 5900:5900 # VNC port
       - 4000:4000 # Webinterface

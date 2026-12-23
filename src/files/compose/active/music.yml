@@ -1,10 +1,10 @@
 services:
-  music_slskd:
+  music-slskd:
     image: slskd/slskd
-    container_name: music_slskd
-    network_mode: "service:music_gluetun"
+    container_name: music-slskd
+    network_mode: "service:music-gluetun"
     depends_on:
-      - music_gluetun
+      - music-gluetun
     environment:
       - PUID=1000
       - PGID=1000
@@ -20,13 +20,13 @@ services:
           cpus: "1.5"
           memory: 1G
 
-  music_aurral:
+  music-aurral:
     image: ghcr.io/lklynet/aurral:latest
-    container_name: music_aurral
+    container_name: music-aurral
     restart: unless-stopped
-    network_mode: "service:music_gluetun"
+    network_mode: "service:music-gluetun"
     depends_on:
-      - music_gluetun
+      - music-gluetun
     environment:
       - PUID=1000
       - PGID=1000
@@ -40,9 +40,9 @@ services:
           cpus: "0.75"
           memory: 512M
 
-  music_gluetun:
+  music-gluetun:
     image: qmcgaw/gluetun
-    container_name: music_gluetun
+    container_name: music-gluetun
     cap_add:
       - NET_ADMIN
     ports:

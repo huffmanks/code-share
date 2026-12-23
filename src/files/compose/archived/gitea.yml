@@ -1,7 +1,7 @@
 services:
-  gitea_app:
+  gitea:
     image: gitea/gitea:latest
-    container_name: gitea_app
+    container_name: gitea
     environment:
       USER_UID: ${USER_UID}
       USER_GID: ${USER_GID}
@@ -22,11 +22,11 @@ services:
       - /etc/localtime:/etc/localtime:ro
     restart: always
     depends_on:
-      - gitea_db
+      - gitea-db
 
-  gitea_db:
+  gitea-db:
     image: mariadb:10.6
-    container_name: gitea_db
+    container_name: gitea-db
     networks:
       - gitea_network
     volumes:

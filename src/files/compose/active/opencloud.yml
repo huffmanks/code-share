@@ -1,7 +1,7 @@
 services:
-  opencloud_app:
+  opencloud:
     image: opencloudeu/opencloud-rolling:latest
-    container_name: opencloud_app
+    container_name: opencloud
     ports:
       - "9200:9200"
     volumes:

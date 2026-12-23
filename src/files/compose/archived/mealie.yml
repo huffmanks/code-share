@@ -1,7 +1,7 @@
 services:
-  mealie_app:
+  mealie:
     image: ghcr.io/mealie-recipes/mealie:v2.4.2
-    container_name: mealie_app
+    container_name: mealie
     ports:
       - 9925:9000
     deploy:

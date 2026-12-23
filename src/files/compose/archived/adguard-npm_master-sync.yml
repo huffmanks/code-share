@@ -14,9 +14,9 @@ services:
       retries: 10
       start_period: 15s
 
-  adguardhome_sync:
+  adguardhome-sync:
     image: ghcr.io/bakito/adguardhome-sync:latest
-    container_name: adguardhome_sync
+    container_name: adguardhome-sync
     command: run
     environment:
       ORIGIN_URL: ${ORIGIN_URL}

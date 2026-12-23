@@ -1,7 +1,7 @@
 services:
-  echo_link_linkding:
+  linkding:
     image: sissbruecker/linkding:latest-alpine
-    container_name: echo_link_linkding
+    container_name: linkding
     ports:
       - "9090:9090"
     volumes:
@@ -13,9 +13,9 @@ services:
       LD_SUPERUSER_NAME: ${LD_SUPERUSER_NAME}
       LD_SUPERUSER_PASSWORD: ${LD_SUPERUSER_PASSWORD}
     restart: unless-stopped
-  echo_link_app:
+  echo-link:
     image: huffmanks/echo-link:${ECHOLINK_RELEASE_VERSION:-latest}
-    container_name: echo_link_app
+    container_name: echo-link
     ports:
       - "${APP_PORT}:${APP_PORT}"
     environment:
@@ -26,5 +26,5 @@ services:
       ECHOLINK_USER_NAME: ${ECHOLINK_USER_NAME}
       LINKDING_EXTERNAL_URL: ${LINKDING_EXTERNAL_URL}
     depends_on:
-      - echo_link_linkding
+      - linkding
     restart: unless-stopped

@@ -1,8 +1,8 @@
 name: immich
 
 services:
-  immich_app:
-    container_name: immich_app
+  immich-app:
+    container_name: immich-app
     image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
     # extends:
     #   file: hwaccel.transcoding.yml
@@ -16,14 +16,14 @@ services:
     ports:
       - "2283:2283"
     depends_on:
-      - immich_redis
-      - immich_db
+      - immich-redis
+      - immich-db
     restart: always
     healthcheck:
       disable: false
 
-  immich_machine_learning:
-    container_name: immich_machine_learning
+  immich-machine-learning:
+    container_name: immich-machine-learning
     # For hardware acceleration, add one of -[armnn, cuda, rocm, openvino, rknn] to the image tag.
     # Example tag: ${IMMICH_VERSION:-release}-cuda
     image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
@@ -38,15 +38,15 @@ services:
     healthcheck:
       disable: false
 
-  immich_redis:
-    container_name: immich_redis
+  immich-redis:
+    container_name: immich-redis
     image: docker.io/valkey/valkey:9@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
     healthcheck:
       test: redis-cli ping || exit 1
     restart: always
 
-  immich_db:
-    container_name: immich_db
+  immich-db:
+    container_name: immich-db
     # Optionally, once the upgrade is complete, you may choose the image without the -upgrade tag
     image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
     environment:

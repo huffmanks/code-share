@@ -1,7 +1,7 @@
 services:
-  pangolin_app:
+  pangolin-app:
     image: fosrl/pangolin:1.0.1
-    container_name: pangolin_app
+    container_name: pangolin-app
     restart: unless-stopped
     volumes:
       - ./config:/app/config
@@ -11,18 +11,18 @@ services:
       timeout: "3s"
       retries: 5
 
-  pangolin_gerbil:
+  pangolin-gerbil:
     image: fosrl/gerbil:1.0.0
-    container_name: pangolin_gerbil
+    container_name: pangolin-gerbil
     restart: unless-stopped
     depends_on:
-      pangolin_app:
+      pangolin-app:
         condition: service_healthy
     command:
-      - --reachableAt=http://pangolin_gerbil:3003
+      - --reachableAt=http://pangolin-gerbil:3003
       - --generateAndSaveKeyTo=/var/config/key
-      - --remoteConfig=http://pangolin_app:3001/api/v1/gerbil/get-config
-      - --reportBandwidthTo=http://pangolin_app:3001/api/v1/gerbil/receive-bandwidth
+      - --remoteConfig=http://pangolin-app:3001/api/v1/gerbil/get-config
+      - --reportBandwidthTo=http://pangolin-app:3001/api/v1/gerbil/receive-bandwidth
     volumes:
       - ./config/:/var/config
     cap_add:
@@ -33,13 +33,13 @@ services:
       - 443:443
       - 80:80
 
-  pangolin_traefik:
+  pangolin-traefik:
     image: traefik:v3.3.3
-    container_name: pangolin_traefik
+    container_name: pangolin-traefik
     restart: unless-stopped
-    network_mode: service:pangolin_gerbil
+    network_mode: service:pangolin-gerbil
     depends_on:
-      pangolin_app:
+      pangolin-app:
         condition: service_healthy
     command:
       - --configFile=/etc/traefik/traefik_config.yml

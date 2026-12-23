@@ -70,38 +70,10 @@ docker compose up -d
 <OpenWebUI port="3008" />
 
 <BackupScript
-  mode="custom"
+  mode="mirror"
   basePath="{{DOCKER_PATH_VAR}}/echo-link/"
-  appServices={["echo_link_app", "echo_link_linkding"]}
+  appServices={["echo-link", "linkding"]}
+  backupSrcDir="data/"
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/echo-link/"
-  scopes={[
-    {
-      type: "files",
-      name: "echo_link_linkding_assets",
-      source: { type: "local", path: "data/assets" },
-      strategy: "sync",
-    },
-    {
-      type: "files",
-      name: "echo_link_linkding_favicons",
-      source: { type: "local", path: "data/favicons" },
-      strategy: "sync",
-    },
-    {
-      type: "files",
-      name: "echo_link_linkding_previews",
-      source: { type: "local", path: "data/previews" },
-      strategy: "sync",
-    },
-    {
-      type: "sqlite",
-      name: "echo_link_linkding_tasks",
-      source: { type: "local", path: "data/tasks.sqlite3" },
-    },
-    {
-      type: "sqlite",
-      name: "echo_link_linkding_db",
-      source: { type: "local", path: "data/db.sqlite3" },
-    },
-  ]}
+  excludedPaths={["db.sqlite3-shm", "db.sqlite3-wal", "tasks.sqlite3-shm", "tasks.sqlite3-wal"]}
 />

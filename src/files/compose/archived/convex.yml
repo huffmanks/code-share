@@ -1,7 +1,7 @@
 services:
-  convex_server:
+  convex-server:
     image: ghcr.io/get-convex/convex-backend:latest
-    container_name: convex_server
+    container_name: convex-server
     env_file: .env
     stop_grace_period: 10s
     stop_signal: SIGINT
@@ -15,12 +15,12 @@ services:
       interval: 5s
       start_period: 10s
     depends_on:
-      convex_db:
+      convex-db:
         condition: service_healthy
 
-  convex_app:
+  convex-app:
     image: ghcr.io/get-convex/convex-dashboard:latest
-    container_name: convex_app
+    container_name: convex-app
     env_file: .env
     environment:
       - PORT=6791
@@ -30,10 +30,10 @@ services:
     ports:
       - "${DASHBOARD_PORT:-6791}:6791"
     depends_on:
-      convex_server:
+      convex-server:
         condition: service_healthy
 
-  convex_db:
+  convex-db:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:

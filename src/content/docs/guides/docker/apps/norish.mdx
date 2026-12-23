@@ -65,7 +65,7 @@ docker compose up -d
 <BackupScript
   mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/norish/"
-  appServices={["norish_app", "norish_db"]}
+  appServices={["norish-app", "norish-db", "norish-obscura", "norish-valkey"]}
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/norish/"
   scopes={[
     {
