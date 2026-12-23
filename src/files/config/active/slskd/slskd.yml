@@ -11,12 +11,12 @@ shares:
 web:
   authentication:
     disabled: false
-    username: # SLSKD_USERNAME
-    password: # SLSKD_PASSWORD
+    username:
+    password:
     api_keys:
       aurral:
-        key: # AURRAL_API_KEY
+        key:
         role: administrator
 soulseek:
-  username: # SLSKD_USERNAME
-  password: # SLSKD_PASSWORD
+  username:
+  password:

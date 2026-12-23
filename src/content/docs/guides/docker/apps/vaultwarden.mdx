@@ -52,22 +52,10 @@ docker compose up -d
 <OpenWebUI port="8002" />
 
 <BackupScript
-  mode="custom"
+  mode="mirror"
   basePath="{{DOCKER_PATH_VAR}}/vaultwarden/"
   appServices={["vaultwarden"]}
+  backupSrcDir="vw-data/"
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/vaultwarden/"
-  scopes={[
-    {
-      type: "files",
-      name: "vaultwarden_app_data",
-      source: { type: "local", path: "vw-data" },
-      strategy: "sync",
-      exclude: ["db.sqlite3*", "tmp/"],
-    },
-    {
-      type: "sqlite",
-      name: "vaultwarden_db_data",
-      source: { type: "local", path: "vw-data/db.sqlite3" },
-    },
-  ]}
+  excludedPaths={["db.sqlite3-shm", "db.sqlite3-wal", "icon_cache", "tmp"]}
 />

@@ -11,7 +11,6 @@ services:
       - SLSKD_REMOTE_CONFIGURATION=false
     volumes:
       - ./slskd:/app
-      - ./slskd/data:/app/data
       - ./media:/data
     restart: always
     deploy:
@@ -32,7 +31,6 @@ services:
       - PGID=1000
     volumes:
       - ./aurral:/config
-      - ./aurral/aurral.db:/config/aurral.db
       - ./media:/data
     deploy:
       resources:

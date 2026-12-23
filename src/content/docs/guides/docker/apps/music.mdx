@@ -12,7 +12,7 @@ references:
       - href: https://docs.aurral.org
         label: Docs
         icon: "aurral-icon"
-  - heading: Aurral
+  - heading: slskd
     items:
       - href: https://github.com/slskd/slskd
         label: GitHub
@@ -40,7 +40,7 @@ import env from "@/files/env/active/music.env?raw";
 ## Make directory
 
 ```sh wrap preserveIndent
-mkdir -p {{DOCKER_PATH_VAR}}/music/{aurral,data,media} {{DOCKER_PATH_VAR}}/music/slskd/data && cd {{DOCKER_PATH_VAR}}/music
+mkdir -p {{DOCKER_PATH_VAR}}/music/{aurral,slskd} {{DOCKER_PATH_VAR}}/music/media/downloads/{aurral,incomplete,slskd} && cd {{DOCKER_PATH_VAR}}/music
 ```
 
 ## compose.yml
@@ -62,8 +62,18 @@ nano .env
 ## slskd.yml
 
 ```sh
-nano ./slskd/data/slskd.yml
+nano ./slskd/slskd.yml
 ```
+
+Update these fields:
+
+- `web.authentication.username`
+- `web.authentication.password`
+- `web.authentication.api_keys.aurral.key`
+- `soulseek.username`
+- `soulseek.password`
+
+<br />
 
 <Code lang="yml" title="./slskd/data/slskd.yml" wrap preserveIndent code={slskdConfigYml} />
 
@@ -78,41 +88,33 @@ docker compose up -d
 <OpenWebUI port="3011" />
 
 <BackupScript
-  mode="custom"
+  mode="mirror"
   basePath="{{DOCKER_PATH_VAR}}/music/"
+  backupSrcDir=""
   appServices={["music-aurral", "music-slskd"]}
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/music/"
-  scopes={[
-    {
-      type: "files",
-      name: "aurral-config",
-      source: { type: "local", path: "aurral" },
-      strategy: "sync",
-      exclude: ["aurral.db*", "logs/", "_staging/"],
-    },
-    {
-      type: "sqlite",
-      name: "aurral-database",
-      source: { type: "local", path: "aurral/aurral.db" },
-    },
-    {
-      type: "files",
-      name: "slskd",
-      source: { type: "local", path: "slskd" },
-      strategy: "sync",
-      exclude: ["logs/", "data/"],
-    },
-    {
-      type: "files",
-      name: "slskd-data",
-      source: { type: "local", path: "slskd/data" },
-      strategy: "sync",
-    },
-    {
-      type: "files",
-      name: "media",
-      source: { type: "local", path: "media" },
-      strategy: "sync",
-    },
+  excludedPaths={[
+    "backup_logs",
+    "compose.yml",
+    "backup.sh",
+    "restore.sh",
+    "aurral/aurral.db.publish-lock",
+    "aurral/aurral.db-shm",
+    "aurral/aurral.db-wal",
+    "aurral/browse-covers",
+    "aurral/image-proxy",
+    "aurral/library-artwork",
+    "media/downloads/incomplete",
+    "slskd/data/browse.cache",
+    "slskd/data/events.db-shm",
+    "slskd/data/events.db-wal",
+    "slskd/data/messaging.db-shm",
+    "slskd/data/messaging.db-wal",
+    "slskd/data/search.db-shm",
+    "slskd/data/search.db-wal",
+    "slskd/data/transfers.db-shm",
+    "slskd/data/transfers.db-wal",
+    "slskd/incomplete",
+    "slskd/logs",
   ]}
 />
