@@ -15,7 +15,7 @@ references:
 
 import { Code } from "@astrojs/starlight/components";
 
-import { exampleCli, exampleHttp } from "@/lib/mdx-constants";
+import { exampleNtfyCli, exampleNtfyHttp } from "@/lib/mdx-constants";
 
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
@@ -34,7 +34,7 @@ import serverYml from "@/files/config/active/ntfy/server.yml?raw";
 ## Make directory
 
 ```sh wrap preserveIndent
-mkdir -p {{DOCKER_PATH_VAR}}/ntfy && cd {{DOCKER_PATH_VAR}}/ntfy
+mkdir -p {{DOCKER_PATH_VAR}}/ntfy/{auth,cache,config} && cd {{DOCKER_PATH_VAR}}/ntfy
 ```
 
 ## compose.yml
@@ -71,13 +71,13 @@ docker compose up -d
 
 ### HTTP
 
-<Code lang="sh" wrap preserveIndent code={exampleHttp} />
+<Code lang="sh" wrap preserveIndent code={exampleNtfyHttp} />
 
 ### CLI
 
 _Requires CLI to be installed through your package manager._
 
-<Code lang="sh" wrap preserveIndent code={exampleCli} />
+<Code lang="sh" wrap preserveIndent code={exampleNtfyCli} />
 
 ## Open web ui
 

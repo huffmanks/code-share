@@ -3,7 +3,7 @@ services:
     image: authelia/authelia
     container_name: authelia-app
     volumes:
-      - ./authelia:/config
+      - ./config:/config
     networks:
       - authelia_net
     restart: unless-stopped

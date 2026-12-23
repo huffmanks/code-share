@@ -48,21 +48,21 @@ fi
 `;
 
 // src/content/docs/guides/docker/index.mdx
-export const debianAptSource = `
-echo \
-    "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian \
-    $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+export const debianAptSourceDocker = `
+echo \\
+    "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian \\
+    $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \\
     sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 `;
 
-export const ubuntuAptSource = `
-echo \
-    "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
-    $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+export const ubuntuAptSourceDocker = `
+echo \\
+    "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \\
+    $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \\
     sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 `;
 
-export const daemonJson = `
+export const daemonJsonDocker = `
 {
   "data-root": "{{EXTERNAL_HDD_PATH_VAR}}/docker-data"
 }
@@ -74,31 +74,31 @@ docker info | grep "Docker Root Dir"
 `;
 
 // src/content/docs/guides/docker/apps/ntfy.mdx
-export const exampleHttp = `
-curl -X POST "http://localhost:8383/test_topic" \
-  -H "Authorization: Bearer <tk_your_token>" \
-  -H "Title: Test Title" \
-  -H "Tags: rocket,star" \
-  -H "Priority: default" \
+export const exampleNtfyHttp = `
+curl -X POST "http://localhost:8383/test_topic" \\
+  -H "Authorization: Bearer <tk_your_token>" \\
+  -H "Title: Test Title" \\
+  -H "Tags: rocket,star" \\
+  -H "Priority: default" \\
   -d "Message using a token"
 `;
 
-export const exampleCli = `
+export const exampleNtfyCli = `
 ntfy publish \
-  --host="http://localhost:8383" \
-  --token="<tk_your_token>" \
-  --title="Test Title" \
-  --tags="rocket,star" \
-  --priority="default" \
+  --host="http://localhost:8383" \\
+  --token="<tk_your_token>" \\
+  --title="Test Title" \\
+  --tags="rocket,star" \\
+  --priority="default" \\
   test_topic "Message using a token"
 `;
 
 // src/content/docs/guides/docker/apps/opencloud.mdx
-export const initDocker = `
-docker run --rm -it \
-    -v ./opencloud-config:/etc/opencloud \
-    -v ./opencloud-data:/var/lib/opencloud \
-    -e IDM_ADMIN_PASSWORD=admin \
+export const initOpenCloud = `
+docker run --rm -it \\
+    -v ./config:/etc/opencloud \\
+    -v ./data:/var/lib/opencloud \\
+    -e IDM_ADMIN_PASSWORD=admin \\
     opencloudeu/opencloud-rolling:latest init
 `;
 
@@ -207,8 +207,7 @@ export const opencodeJson = `
 
 // src/content/docs/guides/macos/nix-darwin.mdx
 export const nixInstaller = `
-curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | \
-  sh -s -- install
+curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 `;
 
 export const shellConfigBackups = `

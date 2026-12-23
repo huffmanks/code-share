@@ -17,5 +17,3 @@ services:
       - TZ={{TIME_ZONE_VAR}}
       - BASE_URL=https://mealie.yourdomain.com
     restart: unless-stopped
-volumes:
-  mealie-data:

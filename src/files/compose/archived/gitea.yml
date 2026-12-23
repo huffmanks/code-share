@@ -30,7 +30,7 @@ services:
     networks:
       - gitea_network
     volumes:
-      - ./mysql:/var/lib/mysql
+      - ./data:/var/lib/mysql
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_USER: ${MYSQL_USER}

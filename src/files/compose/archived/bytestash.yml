@@ -5,7 +5,7 @@ services:
     ports:
       - 5000:5000
     volumes:
-      - ./data/snippets:/data/snippets
+      - ./data:/data/snippets
     environment:
       # See https://github.com/jordan-dalby/ByteStash/wiki/FAQ#environment-variables
       BASE_PATH: ""

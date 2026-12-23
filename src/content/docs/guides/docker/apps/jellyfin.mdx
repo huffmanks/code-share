@@ -33,7 +33,7 @@ import yaml from "@/files/compose/active/jellyfin.yml?raw";
 ## Make directory
 
 ```sh wrap preserveIndent
-mkdir -p {{DOCKER_PATH_VAR}}/jellyfin && cd {{DOCKER_PATH_VAR}}/jellyfin
+mkdir -p {{DOCKER_PATH_VAR}}/jellyfin/{cache,config} && cd {{DOCKER_PATH_VAR}}/jellyfin
 ```
 
 ## compose.yml
@@ -61,22 +61,10 @@ docker compose up -d
 <OpenWebUI port="8096" />
 
 <BackupScript
-  mode="custom"
+  mode="mirror"
   basePath="{{DOCKER_PATH_VAR}}/jellyfin/"
   appServices={["jellyfin"]}
+  backupSrcDir="config/"
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/jellyfin/"
-  scopes={[
-    {
-      type: "files",
-      name: "jellyfin_app_data",
-      source: { type: "local", path: "config" },
-      strategy: "sync",
-      exclude: ["data/jellyfin.db*"],
-    },
-    {
-      type: "sqlite",
-      name: "jellyfin_db_data",
-      source: { type: "local", path: "config/data/jellyfin.db" },
-    },
-  ]}
+  excludedPaths={["data/jellyfin.db-shm", "data/jellyfin.db-wal", "log", "metadata"]}
 />

@@ -27,9 +27,9 @@ tableOfContents:
 import { Code, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
 import {
-  daemonJson,
-  debianAptSource,
-  ubuntuAptSource,
+  daemonJsonDocker,
+  debianAptSourceDocker,
+  ubuntuAptSourceDocker,
   verifyDockerData,
 } from "@/lib/mdx-constants";
 
@@ -112,10 +112,10 @@ Desktop.
 
    <Tabs syncKey="distribution">
      <TabItem label="Debian">
-       <Code lang="sh" wrap preserveIndent code={debianAptSource} />
+       <Code lang="sh" wrap preserveIndent code={debianAptSourceDocker} />
      </TabItem>
      <TabItem label="Ubuntu">
-       <Code lang="sh" wrap preserveIndent code={ubuntuAptSource} />
+       <Code lang="sh" wrap preserveIndent code={ubuntuAptSourceDocker} />
      </TabItem>
    </Tabs>
 
@@ -191,7 +191,7 @@ sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 
    Modify the Docker daemon settings to use the new directory.
 
-   <Code lang="json" title="/etc/docker/daemon.json" code={daemonJson} />
+   <Code lang="json" title="/etc/docker/daemon.json" code={daemonJsonDocker} />
 
 5. #### Restart Docker
 
