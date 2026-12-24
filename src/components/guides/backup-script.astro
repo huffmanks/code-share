@@ -3,7 +3,6 @@ import { Aside, Code, TabItem, Tabs } from "@astrojs/starlight/components";
 
 import { backupScriptHeadings } from "@/lib/component-headings";
 import {
-  type BackupScope,
   stackBackupScriptGenerator,
   stackRestoreScriptGenerator,
 } from "@/lib/stack-backup-script-generator";
@@ -11,25 +10,21 @@ import {
 import CustomCode from "@/components/custom-code.astro";
 
 type Props = {
-  mode: "mirror" | "custom";
   basePath: string;
   appServices: Array<string>;
   backupDestPath: string;
   backupSrcDir?: string;
   excludedPaths?: Array<string>;
   requireSudo?: boolean;
-  scopes?: Array<BackupScope>;
 };
 
 const {
-  mode,
   basePath,
   appServices,
   backupDestPath,
   backupSrcDir,
   excludedPaths = [],
   requireSudo = false,
-  scopes = [],
 } = Astro.props;
 
 const normalizedBasePath = basePath.replace(/\/+$/, "");
@@ -37,25 +32,19 @@ const backupScriptPath = `${normalizedBasePath}/backup.sh`;
 const restoreScriptPath = `${normalizedBasePath}/restore.sh`;
 
 const backupScript = stackBackupScriptGenerator({
-  mode,
   basePath: normalizedBasePath,
   appServices,
   backupDestPath,
   backupSrcDir,
   excludedPaths: excludedPaths.map((path) => path.replace(/\/+$/, "")),
-  requireSudo,
-  scopes,
 });
 
 const restoreScript = stackRestoreScriptGenerator({
-  mode,
   basePath: normalizedBasePath,
   appServices,
   backupDestPath,
   backupSrcDir,
-  excludedPaths: excludedPaths.map((path) => path.replace(/\/+$/, "")),
   requireSudo,
-  scopes,
 });
 ---
 

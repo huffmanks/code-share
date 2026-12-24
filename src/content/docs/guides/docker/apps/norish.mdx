@@ -63,21 +63,35 @@ docker compose up -d
 <OpenWebUI port="3009" />
 
 <BackupScript
+  basePath="{{DOCKER_PATH_VAR}}/norish/"
+  appServices={["norish-app"]}
+  backupSrcDir=""
+  backupDestPath="{{RSYNC_DEST_PATH_VAR}}/norish/"
+  excludedPath={[""]}
+/>
+
+{/* <BackupScript
   mode="custom"
   basePath="{{DOCKER_PATH_VAR}}/norish/"
-  appServices={["norish-app", "norish-db", "norish-obscura", "norish-valkey"]}
+  appServices={["norish-app"]}
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/norish/"
   scopes={[
     {
       type: "files",
       name: "norish_app_data",
-      source: { type: "volume", name: "norish_app_data" },
+      source: { type: "volume", name: "norish_norish_app_data" },
+      strategy: "sync",
+    },
+    {
+      type: "files",
+      name: "norish_valkey_data",
+      source: { type: "volume", name: "norish_norish_valkey_data" },
       strategy: "sync",
     },
     {
       type: "postgres",
       name: "norish_db_data",
-      service: "db",
+      service: "norish-db",
     },
   ]}
-/>
+/> */}
