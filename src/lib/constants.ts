@@ -271,7 +271,7 @@ export const settingsFormFields: Array<SettingsFormField> = [
     id: "b0b67018-8f4f-4866-b274-05c637d485ac",
     label: "Rsync: Destination path",
     placeholder: "ssh_host:/path/to/rsync/dest",
-    example: "ok-mac-pro:/mnt/flex/backups/immich",
+    example: "ok-mac-pro:/mnt/flex/backups",
     name: "rsyncDestPath",
     isPath: true,
     defaultValue: defaultSettingsLocalStorage.rsyncDestPath,

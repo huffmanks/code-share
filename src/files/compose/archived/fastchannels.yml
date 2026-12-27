@@ -7,8 +7,8 @@ services:
       - fastchannels-gluetun
     restart: unless-stopped
     volumes:
-      - fastchannels_data:/data
-      - fastchannels_adb_keys:/root/.android
+      - data:/data
+      - adb_keys:/root/.android
     environment:
       - TZ={{TIME_ZONE_VAR}}
       - GEO_CHECK_ENABLED=0
@@ -36,5 +36,5 @@ services:
     restart: always
 
 volumes:
-  fastchannels_data:
-  fastchannels_adb_keys:
+  data:
+  adb_keys:

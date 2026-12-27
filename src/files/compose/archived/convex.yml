@@ -9,7 +9,7 @@ services:
       - "${PORT:-3210}:3210"
       - "${SITE_PROXY_PORT:-3211}:3211"
     volumes:
-      - convex_server_data:/convex/data
+      - server_data:/convex/data
     healthcheck:
       test: curl -f http://localhost:3210/version
       interval: 5s
@@ -41,7 +41,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
-      - convex_db_data:/var/lib/postgresql/data
+      - db_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -49,5 +49,5 @@ services:
       retries: 5
 
 volumes:
-  convex_server_data:
-  convex_db_data:
+  server_data:
+  db_data:

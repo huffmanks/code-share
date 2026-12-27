@@ -31,7 +31,7 @@ services:
     #   file: hwaccel.ml.yml
     #   service: cpu # set to one of [armnn, cuda, rocm, openvino, openvino-wsl, rknn] for accelerated inference - use the `-wsl` version for WSL2 where applicable
     volumes:
-      - immich_model_cache:/cache
+      - model_cache:/cache
     env_file:
       - .env
     restart: always
@@ -55,7 +55,7 @@ services:
       POSTGRES_DB: ${DB_DATABASE_NAME}
       POSTGRES_INITDB_ARGS: "--data-checksums"
       # Uncomment the DB_STORAGE_TYPE: 'HDD' var if your database isn't stored on SSDs
-      DB_STORAGE_TYPE: "HDD"
+      # DB_STORAGE_TYPE: "HDD"
     volumes:
       - ${DB_DATA_LOCATION}:/var/lib/postgresql/data
     shm_size: 128mb
@@ -64,4 +64,4 @@ services:
       disable: false
 
 volumes:
-  immich_model_cache:
+  model_cache:

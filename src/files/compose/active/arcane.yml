@@ -14,9 +14,9 @@ services:
       JWT_SECRET: ${JWT_SECRET}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - arcane_app_data:/app/data
+      - app_data:/app/data
       - ${PROJECTS_DIRECTORY}:${PROJECTS_DIRECTORY}
     restart: unless-stopped
 
 volumes:
-  arcane_app_data:
+  app_data:

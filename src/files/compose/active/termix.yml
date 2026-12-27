@@ -6,7 +6,7 @@ services:
     ports:
       - "8181:8080"
     volumes:
-      - termix_data:/app/data
+      - app_data:/app/data
     environment:
       PORT: "8080"
     depends_on:
@@ -25,7 +25,7 @@ services:
       - termix_net
 
 volumes:
-  termix_data:
+  app_data:
     driver: local
 
 networks:

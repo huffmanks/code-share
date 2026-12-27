@@ -79,13 +79,13 @@ docker compose up -d
     {
       type: "files",
       name: "norish_app_data",
-      source: { type: "volume", name: "norish_norish_app_data" },
+      source: { type: "volume", name: "norish_app_data" },
       strategy: "sync",
     },
     {
       type: "files",
       name: "norish_valkey_data",
-      source: { type: "volume", name: "norish_norish_valkey_data" },
+      source: { type: "volume", name: "norish_valkey_data" },
       strategy: "sync",
     },
     {

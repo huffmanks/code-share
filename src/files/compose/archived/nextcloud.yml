@@ -6,7 +6,7 @@ services:
     init: true
     restart: always
     volumes:
-      - nextcloud_aio_mastercontainer:/mnt/docker-aio-config
+      - app_data:/mnt/docker-aio-config
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
       - TZ={{TIME_ZONE_VAR}}
@@ -17,5 +17,5 @@ services:
       - "8443:8443"
 
 volumes:
-  nextcloud_aio_mastercontainer:
-    name: nextcloud_aio_mastercontainer
+  app_data:
+    name: app_data

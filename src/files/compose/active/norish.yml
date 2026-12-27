@@ -6,7 +6,7 @@ services:
     ports:
       - "3009:3000"
     volumes:
-      - norish_app_data:/app/uploads
+      - app_data:/app/uploads
     environment:
       AUTH_URL: ${AUTH_URL}
       DATABASE_URL: ${DATABASE_URL}
@@ -43,7 +43,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
-      - norish_db_data:/var/lib/postgresql/data
+      - db_data:/var/lib/postgresql/data
 
   norish-obscura:
     image: norishapp/obscura:0.2.5-norish.1
@@ -57,9 +57,9 @@ services:
     container_name: norish-valkey
     restart: unless-stopped
     volumes:
-      - norish_valkey_data:/data
+      - valkey_data:/data
 
 volumes:
-  norish_db_data:
-  norish_app_data:
-  norish_valkey_data:
+  db_data:
+  app_data:
+  valkey_data:
