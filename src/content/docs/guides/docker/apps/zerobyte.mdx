@@ -4,7 +4,7 @@ description:
   "Zerobyte is a backup automation tool that helps you save your data across multiple storage
   backends. Built on top of Restic, it provides an modern web interface to schedule, manage and
   monitor encrypted backups of your remote storage."
-lastUpdated: 2026-09-25 13:29:26
+lastUpdated: 2026-12-27 15:59:29
 references:
   - href: https://github.com/nicotsx/zerobyte
     label: GitHub
@@ -30,7 +30,7 @@ import env from "@/files/env/active/zerobyte.env?raw";
 ## Make directory
 
 ```sh wrap preserveIndent
-mkdir -p {{DOCKER_PATH_VAR}}/zerobyte/backup_data && cd {{DOCKER_PATH_VAR}}/zerobyte
+mkdir -p {{DOCKER_PATH_VAR}}/zerobyte && cd {{DOCKER_PATH_VAR}}/zerobyte
 ```
 
 ## compose.yml
@@ -49,6 +49,10 @@ nano .env
 
 <Code lang="dotenv" title=".env" wrap preserveIndent code={env} />
 
+## Client setup
+
+<Code lang="sh" wrap preserveIndent code="mkdir -p /mnt/flex/backups/immich" />
+
 ## Start container
 
 ```sh
@@ -58,3 +62,23 @@ docker compose up -d
 ## Open web ui
 
 <OpenWebUI port="4096" />
+
+## Sources
+
+- **Name:** `Stacks`
+- **Backend:** `Directory`
+- **Host:** `/source`
+
+## Repositories
+
+- **Name:** `Immich`
+- **Backend:** `SFTP`
+- **Host:** `{{CLIENT_IP_ADDRESS_VAR}}`
+- **User:** `{{USERNAME_VAR}}`
+- **Path:** `/mnt/flex/backups/immich`
+- **SSH Private Key:** _Paste value of_
+  <br />
+  <Code lang="sh" wrap preserveIndent code="cat -p ~/.ssh/id_{{HOSTNAME_VAR}}" />
+- **Known Hosts:** _Paste value of_
+  <br />
+  <Code lang="sh" wrap preserveIndent code="ssh-keyscan -t ed25519 {{CLIENT_IP_ADDRESS_VAR}}" />
