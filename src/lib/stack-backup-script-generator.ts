@@ -240,6 +240,8 @@ ENV_FILE="\${BASE_PATH}/.env"
 COMPOSE_FILE="\${BASE_PATH}/compose.yml"
 APP_SERVICES=(${bashArray(config.appServices)})
 SSH_HOST=""
+SSH_USER="\${SUDO_USER:-$USER}"
+RSYNC_SSH_ARGS=()
 BACKUP_DEST_PATH=${bashQuote(config.backupDestPath)}
 LOG_PATH="\${BASE_PATH}/backup_logs"
 LOG_FILE="\${LOG_PATH}/${operation}_$(date +%Y%m%d_%H%M%S).log"
@@ -256,6 +258,10 @@ if [[ -f "$ENV_FILE" ]]; then
 fi
 
 resolve_backup_dest || exit 1
+
+if [[ -n "$SSH_HOST" ]]; then
+  RSYNC_SSH_ARGS=(-e "sudo -u $(printf '%q' "$SSH_USER") -H ssh")
+fi
 
 log() {
   printf '%s\\n' "$*" | tee -a "$LOG_FILE"
@@ -370,7 +376,7 @@ dump_databases() {
 
     log "Dumping PostgreSQL database: $name"
 
-    docker compose -f "$COMPOSE_FILE" exec -T "$service" sh -c "$pg_dump_command" 2>>"$LOG_FILE" | gzip -c > "$dump_file"
+    docker compose -f "$COMPOSE_FILE" exec -T "$service" sh -c "$pg_dump_command" 2>>"$LOG_FILE" | run_privileged sh -c 'gzip -c > "$1"' _ "$dump_file"
     local statuses=("\${PIPESTATUS[@]}")
 
     if (( statuses[0] != 0 || statuses[1] != 0 )); then
@@ -439,7 +445,7 @@ main() {
 
   stop_postgres || return 1
 
-  if ! run_logged run_privileged rsync -avhP --delete "\${exclude_flags[@]}" "\${source%/}${srcConfig.sourceSuffix}" "$BACKUP_DEST_PATH"; then
+  if ! run_logged run_privileged rsync "\${RSYNC_SSH_ARGS[@]}" -avhP --delete "\${exclude_flags[@]}" "\${source%/}${srcConfig.sourceSuffix}" "$BACKUP_DEST_PATH"; then
     return 1
   fi
 }
@@ -479,20 +485,9 @@ main() {
 
   stop_services false || return 1
 
-  if [[ -n "$SSH_HOST" ]]; then
-    if [[ "$REQUIRE_SUDO" == true ]]; then
-      run_logged run_privileged rsync -avhP \\
-        -e "ssh -F $HOME/.ssh/config" \\
-        --rsync-path="sudo rsync" \\
-        "$backup_source/" "$source/"
-    else
-      run_logged rsync -avhP \\
-        "$backup_source/" "$source/"
-    fi
-  else
-    run_logged run_privileged rsync -avhP \\
-      "$backup_source/" "$source/"
-  fi
+  run_logged run_privileged rsync "\${RSYNC_SSH_ARGS[@]}" -avhP \\
+  \${SSH_HOST:+--rsync-path="sudo rsync"} \\
+  "$backup_source/" "$source/"
 }
 
 trap cleanup EXIT
