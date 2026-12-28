@@ -57,4 +57,11 @@ docker compose up -d
   backupSrcDir="vw-data/"
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/vaultwarden/"
   excludedPaths={["db.sqlite3-shm", "db.sqlite3-wal", "icon_cache", "tmp"]}
+  databases={[
+    {
+      type: "sqlite",
+      name: "vaultwarden-db",
+      path: "vw-data/db.sqlite3",
+    },
+  ]}
 />

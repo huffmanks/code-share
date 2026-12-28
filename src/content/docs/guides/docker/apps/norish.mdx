@@ -33,7 +33,7 @@ import env from "@/files/env/active/norish.env?raw";
 ## Make directory
 
 ```sh wrap preserveIndent
-mkdir -p {{DOCKER_PATH_VAR}}/norish && cd {{DOCKER_PATH_VAR}}/norish
+mkdir -p {{DOCKER_PATH_VAR}}/norish/data && cd {{DOCKER_PATH_VAR}}/norish
 ```
 
 ## compose.yml
@@ -63,35 +63,18 @@ docker compose up -d
 <OpenWebUI port="3009" />
 
 <BackupScript
+  requireSudo
   basePath="{{DOCKER_PATH_VAR}}/norish/"
-  appServices={["norish-app"]}
-  backupSrcDir=""
+  appServices={["norish-app", "norish-db", "norish-obscura", "norish-valkey"]}
+  backupSrcDir="data/"
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/norish/"
-  excludedPath={[""]}
-/>
-
-{/* <BackupScript
-  mode="custom"
-  basePath="{{DOCKER_PATH_VAR}}/norish/"
-  appServices={["norish-app"]}
-  backupDestPath="{{RSYNC_DEST_PATH_VAR}}/norish/"
-  scopes={[
-    {
-      type: "files",
-      name: "norish_app_data",
-      source: { type: "volume", name: "norish_app_data" },
-      strategy: "sync",
-    },
-    {
-      type: "files",
-      name: "norish_valkey_data",
-      source: { type: "volume", name: "norish_valkey_data" },
-      strategy: "sync",
-    },
+  excludedPaths={["db", "uploads/video-temp"]}
+  databases={[
     {
       type: "postgres",
-      name: "norish_db_data",
+      name: "norish-db",
       service: "norish-db",
+      database: "norish",
     },
   ]}
-/> */}
+/>

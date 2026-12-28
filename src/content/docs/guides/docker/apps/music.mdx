@@ -117,4 +117,31 @@ docker compose up -d
     "slskd/incomplete",
     "slskd/logs",
   ]}
+  databases={[
+    {
+      type: "sqlite",
+      name: "aurral-db",
+      path: "aurral/aurral.db",
+    },
+    {
+      type: "sqlite",
+      name: "slskd-events-db",
+      path: "slskd/data/events.db",
+    },
+    {
+      type: "sqlite",
+      name: "slskd-messaging-db",
+      path: "slskd/data/messaging.db",
+    },
+    {
+      type: "sqlite",
+      name: "slskd-search-db",
+      path: "slskd/data/search.db",
+    },
+    {
+      type: "sqlite",
+      name: "slskd-transfers-db",
+      path: "slskd/data/transfers.db",
+    },
+  ]}
 />

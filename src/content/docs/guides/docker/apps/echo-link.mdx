@@ -40,7 +40,7 @@ import env from "@/files/env/active/echo-link.env?raw";
 ## Make directory
 
 ```sh wrap preserveIndent
-mkdir -p {{DOCKER_PATH_VAR}}/echo-link/data && cd {{DOCKER_PATH_VAR}}/echo-link
+mkdir -p {{DOCKER_PATH_VAR}}/echo-link/data/backups && cd {{DOCKER_PATH_VAR}}/echo-link
 ```
 
 ## compose.yml
@@ -70,9 +70,22 @@ docker compose up -d
 <OpenWebUI port="3008" />
 
 <BackupScript
+  requireSudo
   basePath="{{DOCKER_PATH_VAR}}/echo-link/"
   appServices={["echo-link", "linkding"]}
   backupSrcDir="data/"
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/echo-link/"
   excludedPaths={["db.sqlite3-shm", "db.sqlite3-wal", "tasks.sqlite3-shm", "tasks.sqlite3-wal"]}
+  databases={[
+    {
+      type: "sqlite",
+      name: "echo-link-db",
+      path: "data/db.sqlite3",
+    },
+    {
+      type: "sqlite",
+      name: "echo-link-tasks",
+      path: "data/tasks.sqlite3",
+    },
+  ]}
 />

@@ -68,4 +68,11 @@ docker compose up -d
     "gitea/tmp",
     "ssh",
   ]}
+  databases={[
+    {
+      type: "sqlite",
+      name: "forgejo-db",
+      path: "data/gitea/gitea.db",
+    },
+  ]}
 />

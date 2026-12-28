@@ -4,7 +4,9 @@ import { Aside, Code, TabItem, Tabs } from "@astrojs/starlight/components";
 import { backupScriptHeadings } from "@/lib/component-headings";
 import {
   stackBackupScriptGenerator,
+  stackPostgresRestoreScriptGenerator,
   stackRestoreScriptGenerator,
+  type DatabaseConfig,
 } from "@/lib/stack-backup-script-generator";
 
 import CustomCode from "@/components/custom-code.astro";
@@ -16,6 +18,8 @@ type Props = {
   backupSrcDir?: string;
   excludedPaths?: Array<string>;
   requireSudo?: boolean;
+  databases?: Array<DatabaseConfig>;
+  maxDatabaseBackups?: number;
 };
 
 const {
@@ -25,11 +29,14 @@ const {
   backupSrcDir,
   excludedPaths = [],
   requireSudo = false,
+  databases = [],
+  maxDatabaseBackups = 7,
 } = Astro.props;
 
 const normalizedBasePath = basePath.replace(/\/+$/, "");
 const backupScriptPath = `${normalizedBasePath}/backup.sh`;
 const restoreScriptPath = `${normalizedBasePath}/restore.sh`;
+const postgresRestoreScriptPath = `${normalizedBasePath}/pg-restore.sh`;
 
 const backupScript = stackBackupScriptGenerator({
   basePath: normalizedBasePath,
@@ -37,6 +44,9 @@ const backupScript = stackBackupScriptGenerator({
   backupDestPath,
   backupSrcDir,
   excludedPaths: excludedPaths.map((path) => path.replace(/\/+$/, "")),
+  requireSudo,
+  databases,
+  maxDatabaseBackups,
 });
 
 const restoreScript = stackRestoreScriptGenerator({
@@ -46,6 +56,19 @@ const restoreScript = stackRestoreScriptGenerator({
   backupSrcDir,
   requireSudo,
 });
+
+const hasPostgresDatabases = databases?.some((database) => database.type === "postgres");
+
+const postgresRestoreScript = hasPostgresDatabases
+  ? stackPostgresRestoreScriptGenerator({
+      basePath: normalizedBasePath,
+      appServices,
+      backupDestPath,
+      backupSrcDir,
+      requireSudo,
+      databases,
+    })
+  : undefined;
 ---
 
 <h2 id={backupScriptHeadings.backups.slug}>{backupScriptHeadings.backups.text}</h2>
@@ -110,6 +133,37 @@ const restoreScript = stackRestoreScriptGenerator({
     </h4>
     <Code lang="txt" wrap preserveIndent code={restoreScriptPath} />
   </TabItem>
+
+  {postgresRestoreScript && (
+    <TabItem label="pg-restore">
+      <h3 id={backupScriptHeadings.pgRestore.slug}>{backupScriptHeadings.pgRestore.text}</h3>
+
+      <Code lang="sh" wrap preserveIndent code={`nano ${postgresRestoreScriptPath}`} />
+      <CustomCode
+        lang="sh"
+        title={postgresRestoreScriptPath}
+        wrap
+        preserveIndent
+        code={postgresRestoreScript}
+        scrollable
+      />
+
+      <h4 id={backupScriptHeadings.pgRestoreMakeExecutable.slug}>
+        {backupScriptHeadings.pgRestoreMakeExecutable.text}
+      </h4>
+      <Code lang="sh" wrap preserveIndent code={`chmod +x ${postgresRestoreScriptPath}`} />
+
+      <h4 id={backupScriptHeadings.pgRestoreManualRun.slug}>
+        {backupScriptHeadings.pgRestoreManualRun.text}
+      </h4>
+      <Code lang="txt" wrap preserveIndent code={postgresRestoreScriptPath} />
+
+      <h4 id={backupScriptHeadings.pgRestoreDryRun.slug}>
+        {backupScriptHeadings.pgRestoreDryRun.text}
+      </h4>
+      <Code lang="txt" wrap preserveIndent code={`DRY_RUN=true ${postgresRestoreScriptPath}`} />
+    </TabItem>
+  )}
 </Tabs>
 
 <style>

@@ -39,4 +39,24 @@ export const backupScriptHeadings = {
     slug: "restore-manual-run",
     text: "Manual run",
   },
+  pgRestore: {
+    depth: 3,
+    slug: "pg-restore",
+    text: "pg-restore",
+  },
+  pgRestoreMakeExecutable: {
+    depth: 4,
+    slug: "pg-restore-make-executable",
+    text: "Make executable",
+  },
+  pgRestoreManualRun: {
+    depth: 4,
+    slug: "pg-restore-manual-run",
+    text: "Manual run",
+  },
+  pgRestoreDryRun: {
+    depth: 4,
+    slug: "pg-restore-dry-run",
+    text: "Dry run",
+  },
 } as const;

@@ -66,4 +66,11 @@ docker compose up -d
   backupSrcDir="config/"
   backupDestPath="{{RSYNC_DEST_PATH_VAR}}/jellyfin/"
   excludedPaths={["data/jellyfin.db-shm", "data/jellyfin.db-wal", "log", "metadata"]}
+  databases={[
+    {
+      type: "sqlite",
+      name: "jellyfin-db",
+      path: "config/data/jellyfin.db",
+    },
+  ]}
 />
