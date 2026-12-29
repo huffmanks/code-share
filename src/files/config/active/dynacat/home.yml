@@ -22,16 +22,65 @@
                   url: https://github.com/huffmanks?tab=repositories
                 - title: Tools
                   url: https://tools.huffmanks.com
-        # not working with domain, localhost or IP address
-        # - type: dynawidgets
-        #   widget: linkding-dashboard
-        #   title: Linkding
-        #   cache: 30m
-        #   limit: 10
-        #   options:
-        #     collapse-after: 5
-        #     in-new-tab: true
-        #     layout: vertical
+        - type: custom-api
+          title: Linkding
+          cache: 3h
+          update-interval: 3h
+          url: ${LINKDING_URL}/api/bookmarks/?limit=10
+          headers:
+            Authorization: Token ${LINKDING_TOKEN}
+            Accept: application/json
+          template: |
+            <div class="flex flex-column gap-10">
+              <div class="flex items-center justify-between">
+                <span class="color-subdue size-h6">BOOKMARKS</span>
+                <span class="color-subdue size-h6">{{ .JSON.Int "count" }} total</span>
+              </div>
+
+              <ul class="list list-gap-10 list-with-separator collapsible-container" data-collapse-after="5">
+                {{ range $bookmark := .JSON.Array "results" }}
+                  <li class="flex flex-column gap-5">
+                    <div class="flex items-center gap-5">
+                      <a
+                        class="flex-1 min-width-0 color-primary-if-not-visited"
+                        href="{{ $bookmark.String "url" }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;"
+                      >
+                        {{ if $bookmark.String "title" }}
+                          {{ $bookmark.String "title" }}
+                        {{ else if $bookmark.String "website_title" }}
+                          {{ $bookmark.String "website_title" }}
+                        {{ else }}
+                          {{ $bookmark.String "url" }}
+                        {{ end }}
+                      </a>
+
+                      {{ if $bookmark.Bool "unread" }}
+                        <span class="size-h6 color-positive">NEW</span>
+                      {{ end }}
+                    </div>
+
+                    {{ if $bookmark.Array "tag_names" }}
+                      <ul class="list-horizontal-text size-h6 color-subdue">
+                        {{ range $bookmark.Array "tag_names" }}
+                          <li>#{{ .String "" }}</li>
+                        {{ end }}
+                      </ul>
+                    {{ end }}
+
+                    {{ if $bookmark.String "date_added" }}
+                      <div class="size-h6 color-subdue">
+                        Added <span {{ $bookmark.String "date_added" | parseTime "rfc3339" | toRelativeTime }}></span>
+                      </div>
+                    {{ end }}
+                  </li>
+                {{ else }}
+                  <li class="color-subdue">No bookmarks found.</li>
+                {{ end }}
+              </ul>
+            </div>
         - type: rss
           limit: 10
           collapse-after: 3
@@ -82,21 +131,25 @@
               name: Services
 
         - type: monitor
-          cache: 1m
+          cache: 5m
+          update-interval: 5m
           title: Monitor
           show-history: true
           sites:
             - title: AdGuard Home
-              url: http://{{SERVER_IP_ADDRESS_VAR}}:8080
+              url: https://adguard.{{BASE_SUB_DOMAIN_VAR}}
+              check-url: https://adguard.{{BASE_SUB_DOMAIN_VAR}}/login.html
               icon: sh:adguard-home
+              timeout: 5s
             - title: Immich
-              url: http://{{SERVER_IP_ADDRESS_VAR}}:2283
+              url: https://immich.{{BASE_SUB_DOMAIN_VAR}}
               icon: sh:immich
-            # not working
-            # - title: Jellyfin
-            #   url: http://{{SERVER_IP_ADDRESS_VAR}}:8096
-            #   icon: sh:jellyfin
-            #   method: HEAD
+              timeout: 5s
+            - title: Jellyfin
+              url: https://jf.{{BASE_SUB_DOMAIN_VAR}}
+              icon: sh:jellyfin
+              method: HEAD
+              timeout: 5s
 
         - type: markets
           markets:
