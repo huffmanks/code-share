@@ -21,31 +21,31 @@ import { wolService } from "@/lib/mdx-constants";
     Find the name of your Ethernet adapter. Look for names starting with `e` (e.g., `eth0` or
     `enp3s0`).
 
-    <Code lang="sh" code={`ip link show`} />
+    <Code lang="sh" wrap preserveIndent code={`ip -brief link show up`} />
 
 2.  ## Install ethtool
 
     Install the utility required to manage network hardware settings.
 
-    <Code lang="sh" code={`sudo apt update && sudo apt install ethtool -y`} />
+    <Code lang="sh" wrap preserveIndent code={`sudo apt update && sudo apt install ethtool -y`} />
 
 3.  ## Check support
 
     Verify if your hardware supports the magic packet. Look for `g` in the “Supports Wake-on” line.
 
-    <Code lang="sh" code={`sudo ethtool $INTERFACE_NAME`} />
+    <Code lang="sh" wrap preserveIndent code={`sudo ethtool $INTERFACE_NAME`} />
 
 4.  ## Enable WOL (temporary)
 
     Enable WOL manually to test the configuration. This setting will reset after a reboot.
 
-    <Code lang="sh" code={`sudo ethtool -s $INTERFACE_NAME wol g`} />
+    <Code lang="sh" wrap preserveIndent code={`sudo ethtool -s $INTERFACE_NAME wol g`} />
 
 5.  ## Persist with systemd
 
     Create a service to ensure WOL is re-enabled automatically on every boot.
 
-    <Code lang="sh" preserveIndent wrap title="/etc/systemd/system/wol.service" code={wolService} />
+    <Code lang="sh" wrap preserveIndent title="/etc/systemd/system/wol.service" code={wolService} />
 
 6.  ## Enable the service
 
@@ -53,8 +53,8 @@ import { wolService } from "@/lib/mdx-constants";
 
     <Code
       lang="sh"
-      preserveIndent
       wrap
+      preserveIndent
       code={`sudo systemctl daemon-reload && sudo systemctl enable wol.service`}
     />
 
@@ -62,6 +62,6 @@ import { wolService } from "@/lib/mdx-constants";
 
     From another device on the network, trigger the boot sequence using the target’s MAC address.
 
-    <Code lang="sh" code={`wakeonlan $MAC_ADDRESS`} />
+    <Code lang="sh" wrap preserveIndent code={`wakeonlan $MAC_ADDRESS`} />
 
 </Steps>

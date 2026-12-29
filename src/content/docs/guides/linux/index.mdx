@@ -44,7 +44,15 @@ import { grubConfig } from "@/lib/mdx-constants";
 
     <Code lang="sh" code="stash" />
 
-4.  ## Install tweaks and extension manager
+4.  ## Set local timezone
+
+    <Code lang="sh" wrap preserveIndent code={`sudo timedatectl set-timezone {{TIME_ZONE_VAR}}`} />
+
+    **Verify**
+
+    <Code lang="sh" code="timedatectl" />
+
+5.  ## Install tweaks and extension manager
 
     Install GNOME Tweaks, Extension Manager and the extensions needed for customization.
 
@@ -65,7 +73,7 @@ import { grubConfig } from "@/lib/mdx-constants";
     - `Deja Window` by _mcastaldo_.
     - `User Themes` by _fmuellner_.
 
-5.  ## Install themes
+6.  ## Install themes
 
     Install the WhiteSur GTK theme and icon theme.
 
@@ -87,7 +95,7 @@ import { grubConfig } from "@/lib/mdx-constants";
       code={`git clone https://github.com/vinceliuice/WhiteSur-icon-theme.git /tmp/WhiteSur-icon-theme --depth=1 && cd /tmp/WhiteSur-icon-theme && ./install.sh`}
     />
 
-6.  ## Configure extensions
+7.  ## Configure extensions
 
     Open Extension Manager from the terminal.
 
@@ -125,7 +133,7 @@ import { grubConfig } from "@/lib/mdx-constants";
     - **Click** the `Settings` icon.
     - **Select** `WhiteSur-Dark`.
 
-7.  ## Configure Tweaks
+8.  ## Configure Tweaks
 
     Open GNOME Tweaks from the terminal.
 
@@ -148,7 +156,7 @@ import { grubConfig } from "@/lib/mdx-constants";
     - **Enable** `Minimize`.
     - **Set** `Placement` to `Left`.
 
-8.  ## Configure settings
+9.  ## Configure settings
 
     Open GNOME Settings from the terminal.
 
@@ -171,7 +179,7 @@ import { grubConfig } from "@/lib/mdx-constants";
     - **Set** `Secondary click` to `Corner push`.
     - **Disable** `Tap to Click`.
 
-9.  ## Hide the GRUB & boot messages (Optional)
+10. ## Hide the GRUB & boot messages (Optional)
 
     <Code lang="sh" preserveIndent wrap code={`sudo nano /etc/default/grub`} />
 

@@ -176,7 +176,7 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
       lang="sh"
       wrap
       preserveIndent
-      code={`sudo ufw allow from 192.168.100.0/24 comment 'Trusted LAN Subnet'`}
+      code={`sudo ufw allow from {{GATEWAY_IP_ADDRESS_VAR}} comment 'Trusted LAN Subnet'`}
     />
 
     #### Custom rule
@@ -247,7 +247,7 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
       lang="sh"
       wrap
       preserveIndent
-      code={`sudo ufw allow from 192.168.100.0/24 to any port 8096,8920 proto tcp comment 'Jellyfin'`}
+      code={`sudo ufw allow from {{GATEWAY_IP_ADDRESS_VAR}} to any port 8096,8920 proto tcp comment 'Jellyfin'`}
     />
 
     Allow Jellyfin clients on your local network to automatically discover the server.
@@ -256,7 +256,7 @@ your system. UFW (Uncomplicated Firewall) provides a simple way to manage firewa
       lang="sh"
       wrap
       preserveIndent
-      code={`sudo ufw allow from 192.168.100.0/24 to any port 7359 proto udp comment 'Jellyfin Discovery'`}
+      code={`sudo ufw allow from {{GATEWAY_IP_ADDRESS_VAR}} to any port 7359 proto udp comment 'Jellyfin Discovery'`}
     />
 
     #### NFS

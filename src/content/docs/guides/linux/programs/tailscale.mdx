@@ -12,7 +12,13 @@ references:
 
 import { Aside, Code, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
 
-import { ethtool, ipForwarding, networkdDispatcher } from "@/lib/mdx-constants";
+import {
+  tailscaleGro,
+  tailscaleGroService,
+  tailscaleGroVerify,
+  enableIpForwarding,
+  verifyIpForwarding,
+} from "@/lib/mdx-constants";
 
 import OpenWebUI from "@/components/guides/open-webui.astro";
 import ReferenceLinks from "@/components/guides/reference-links.astro";
@@ -37,19 +43,48 @@ import ReferenceLinks from "@/components/guides/reference-links.astro";
 
 2.  ## Optimizations for subnet routers and exit nodes (optional)
 
-        Enable IP forwarding and adjust network interface offloading to maximize throughput for routed traffic.
+        Enable IP forwarding and configure network interface offloading to improve Tailscale routing performance. The systemd service automatically applies the offloading settings at boot.
 
-        ### Network performance
+        ### Configure network interface offloading
 
-        <Code lang="sh"  wrap preserveIndent code={ethtool} />
+        Create a script that detects the active network interface and enables the recommended Tailscale offloading settings.
 
-        ### Persist on reboot
+        <Code lang="sh" wrap preserveIndent code={tailscaleGro} />
 
-        <Code lang="sh"  wrap preserveIndent code={networkdDispatcher} />
+        ### Persist settings with systemd
+
+        Create and enable a systemd service to apply the settings automatically after networking is available.
+
+        <Code lang="sh" wrap preserveIndent code={tailscaleGroService} />
+
+        ### Verify network performance settings
+
+        Check that the service is running, identify the selected network interface and verify the offloading settings.
+
+        You should see:
+
+        - `rx-gro-list: off`
+        - `rx-udp-gro-forwarding: on`
+
+        <Code lang="sh" wrap preserveIndent code={tailscaleGroVerify} />
 
         ### Enable IP forwarding
 
-        <Code lang="sh"  wrap preserveIndent code={ipForwarding} />
+        Enable IPv4 and IPv6 forwarding using a persistent sysctl configuration.
+
+        <Code lang="sh" wrap preserveIndent code={enableIpForwarding} />
+
+        ### Verify sysctl configuration
+
+        Both should return `= 1`.
+
+        <Code lang="sh" wrap preserveIndent code={verifyIpForwarding} />
+
+        ### Reapply settings after switching network interfaces
+
+        If you switch between Wi-Fi and Ethernet while the machine is running, restart the service to apply the settings to the newly selected interface.
+
+        <Code lang="sh" wrap preserveIndent code="sudo systemctl restart tailscale-gro.service" />
 
 3.  ## Check firewall rules
 

@@ -309,23 +309,69 @@ export const adguardSetupLink = `http://${serverIp}:3000`;
 export const adguardAdminLink = `http://${serverIp}:8080`;
 
 // src/content/docs/guides/linux/programs/tailscale.mdx
-export const ethtool = `
-NETDEV=$(ip -o route get 1.1.1.1 | cut -f 5 -d " ")
-sudo ethtool -K $NETDEV rx-udp-gro-forwarding on rx-gro-list off
+export const tailscaleGro = `
+sudo tee /usr/local/sbin/tailscale-gro.sh > /dev/null <<'EOF'
+#!/bin/sh
+set -eu
+
+NETDEV=$(ip -o route get 1.1.1.1 | awk '{
+    for (i = 1; i <= NF; i++) {
+        if ($i == "dev") {
+            print $(i + 1)
+            exit
+        }
+    }
+}')
+
+if [ -n "$NETDEV" ]; then
+    /usr/sbin/ethtool -K "$NETDEV" rx-udp-gro-forwarding on rx-gro-list off
+fi
+EOF
+
+sudo chmod 755 /usr/local/sbin/tailscale-gro.sh
 `;
 
-export const networkdDispatcher = `
-printf '#!/bin/sh
+export const tailscaleGroService = `
+sudo tee /etc/systemd/system/tailscale-gro.service > /dev/null <<'EOF'
+[Unit]
+Description=Configure Tailscale network performance settings
+Wants=network-online.target
+After=network-online.target
 
-ethtool -K %s rx-udp-gro-forwarding on rx-gro-list off
-' "$(ip -o route get 1.1.1.1 | cut -f 5 -d " ")" | sudo tee /etc/networkd-dispatcher/routable.d/50-tailscale
-sudo chmod 755 /etc/networkd-dispatcher/routable.d/50-tailscale
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/tailscale-gro.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable tailscale-gro.service
+sudo systemctl start tailscale-gro.service
 `;
 
-export const ipForwarding = `
-echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
-echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
-sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
+export const tailscaleGroVerify = `
+sudo systemctl status tailscale-gro.service
+ip -o route get 1.1.1.1
+
+NETDEV=$(ip -o route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if($i=="dev"){print $(i+1); exit}}')
+sudo ethtool -k "$NETDEV" | grep -E 'rx-udp-gro-forwarding|rx-gro-list'
+`;
+
+export const enableIpForwarding = `
+sudo tee /etc/sysctl.d/99-tailscale.conf > /dev/null <<'EOF'
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+EOF
+
+sudo sysctl --system
+`;
+
+export const verifyIpForwarding = `
+sudo sysctl net.ipv4.ip_forward
+sudo sysctl net.ipv6.conf.all.forwarding
 `;
 
 // src/content/docs/guides/linux/programs/freefilesync.mdx

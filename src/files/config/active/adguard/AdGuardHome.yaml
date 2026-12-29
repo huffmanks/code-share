@@ -12,7 +12,7 @@ http:
   address: 0.0.0.0:8080
   session_ttl: 30d
 users:
-  - name: {{USERNAME_VAR}}
+  - name: "{{USERNAME_VAR}}"
     # htpasswd -B -n -b "" 'NEW_PASSWORD' | cut -d: -f2
     password: # $2y$10$REPLACE_WITH_YOUR_NEW_BCRYPT_HASH
 auth_attempts: 5
@@ -53,7 +53,7 @@ dns:
   fallback_dns: []
   ipset: []
   local_ptr_upstreams:
-    - {{GATEWAY_IP_ADDRESS_VAR}}
+    - "{{GATEWAY_IP_ADDRESS_VAR}}"
   upstream_dns:
     - https://dns.cloudflare.com/dns-query
     - https://dns.adguard-dns.com/dns-query
@@ -240,8 +240,8 @@ filtering:
   parental_block_host: family-block.dns.adguard.com
   safebrowsing_block_host: standard-block.dns.adguard.com
   rewrites:
-    - domain: '*.{{BASE_SUB_DOMAIN_VAR}}'
-      answer: {{VIRTUAL_IP_ADDRESS_VAR}}
+    - domain: "*.{{BASE_SUB_DOMAIN_VAR}}"
+      answer: "{{VIRTUAL_IP_ADDRESS_VAR}}"
       enabled: true
   safe_fs_patterns:
     - /opt/adguardhome/work/userfilters/*
