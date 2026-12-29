@@ -36,6 +36,7 @@
 #### Update
 
 - [ ] Pangolin
+- [ ] Networks give me names and if external true/false
 
 #### Add
 

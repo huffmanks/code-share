@@ -1,20 +1,20 @@
 services:
-  adguard:
+  proxy-adguard:
     image: adguard/adguardhome
-    container_name: adguard
+    container_name: proxy-adguard
     restart: unless-stopped
     volumes:
-      - ./adguard/work:/opt/adguardhome/work
-      - ./adguard/conf:/opt/adguardhome/conf
+      - ./data/adguard/work:/opt/adguardhome/work
+      - ./data/adguard/conf:/opt/adguardhome/conf
     network_mode: host
 
-  npm:
+  proxy-npm:
     image: "jc21/nginx-proxy-manager:latest"
-    container_name: npm
+    container_name: proxy-npm
     restart: unless-stopped
     network_mode: host
     volumes:
-      - ./npm/data:/data
-      - ./npm/letsencrypt:/etc/letsencrypt
+      - ./data/npm/data:/data
+      - ./data/npm/letsencrypt:/etc/letsencrypt
     environment:
       - DB_SQLITE_FILE=/data/database.sqlite

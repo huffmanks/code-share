@@ -76,17 +76,19 @@ import masterSyncEnv from "@/files/env/active/adguard-traefik_master-sync.env?ra
 
 - root
   - compose.yml (\*)
-  - traefik
-    - config
-      - traefik.yml (\*)
-      - dynamic_config.yml (\*)
-    - letsencrypt
-      - acme.json
-  - adguard
-    - conf
-      - AdGuardHome.yaml (\*)
-    - work/
-  - keepalived.conf
+  - data
+    - adguard
+      - conf
+        - AdGuardHome.yaml (\*)
+      - work/
+    - pocket-id/
+    - traefik
+      - config
+        - traefik.yml (\*)
+        - dynamic_config.yml (\*)
+      - letsencrypt
+        - acme.json
+    - keepalived.conf
 
 </FileTree>
 
@@ -99,7 +101,7 @@ import masterSyncEnv from "@/files/env/active/adguard-traefik_master-sync.env?ra
     ### Make directories
 
     ```sh wrap preserveIndent
-    mkdir -p {{DOCKER_PATH_VAR}}/dns-proxy/traefik/{config,letsencrypt} {{DOCKER_PATH_VAR}}/dns-proxy/pocket-id/data {{DOCKER_PATH_VAR}}/dns-proxy/adguard/{conf,work} && cd {{DOCKER_PATH_VAR}}/traefik
+    mkdir -p {{DOCKER_PATH_VAR}}/dns-proxy/data/traefik/{config,letsencrypt} {{DOCKER_PATH_VAR}}/dns-proxy/data/pocket-id {{DOCKER_PATH_VAR}}/dns-proxy/data/adguard/{conf,work} && cd {{DOCKER_PATH_VAR}}/traefik
     ```
 
     ### compose.yml

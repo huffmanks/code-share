@@ -1,11 +1,11 @@
 services:
-  adguard:
+  proxy-adguard:
     image: adguard/adguardhome
-    container_name: adguard
+    container_name: proxy-adguard
     restart: unless-stopped
     volumes:
-      - ./adguard/work:/opt/adguardhome/work
-      - ./adguard/conf:/opt/adguardhome/conf
+      - ./data/adguard/work:/opt/adguardhome/work
+      - ./data/adguard/conf:/opt/adguardhome/conf
     network_mode: host
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
@@ -14,9 +14,9 @@ services:
       retries: 10
       start_period: 15s
 
-  adguardhome-sync:
+  proxy-adguard-sync:
     image: ghcr.io/bakito/adguardhome-sync:latest
-    container_name: adguardhome-sync
+    container_name: proxy-adguard-sync
     command: run
     environment:
       ORIGIN_URL: ${ORIGIN_URL}
@@ -29,31 +29,31 @@ services:
       RUN_ON_START: "true"
     restart: unless-stopped
     depends_on:
-      adguard:
+      proxy-adguard:
         condition: service_healthy
 
-  npm:
+  proxy-npm:
     image: "jc21/nginx-proxy-manager:latest"
-    container_name: npm
+    container_name: proxy-npm
     restart: unless-stopped
     network_mode: host
     volumes:
-      - ./npm/data:/data
-      - ./npm/letsencrypt:/etc/letsencrypt
+      - ./data/npm/data:/data
+      - ./data/npm/letsencrypt:/etc/letsencrypt
     environment:
       - DB_SQLITE_FILE=/data/database.sqlite
 
-  keepalived:
+  proxy-keepalived:
     image: osixia/keepalived:latest
-    container_name: keepalived
+    container_name: proxy-keepalived
     restart: unless-stopped
     network_mode: host
     depends_on:
-      adguard:
+      proxy-adguard:
         condition: service_healthy
     cap_add:
       - NET_ADMIN
       - NET_BROADCAST
       - NET_RAW
     volumes:
-      - ./keepalived.conf:/etc/keepalived/keepalived.conf:ro
+      - ./data/keepalived.conf:/etc/keepalived/keepalived.conf:ro

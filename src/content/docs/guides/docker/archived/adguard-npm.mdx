@@ -66,11 +66,15 @@ import masterSyncEnv from "@/files/env/archived/adguard-npm_master-sync.env?raw"
 
 - root
   - compose.yml (\*)
-  - adguard
-    - conf
-      - AdGuardHome.yaml (\*)
-    - work/
-  - keepalived.conf
+  - data
+    - adguard
+      - conf
+        - AdGuardHome.yaml (\*)
+      - work/
+    - npm
+      - data/
+      - letsencrypt/
+    - keepalived.conf
 
 </FileTree>
 
@@ -88,7 +92,7 @@ import masterSyncEnv from "@/files/env/archived/adguard-npm_master-sync.env?raw"
       rel="noopener noreferrer"
     />
 
-2.  ## Initial setup
+2.  ## Initial setup (Optional)
 
         ### Check firewall rules
 
@@ -119,7 +123,7 @@ import masterSyncEnv from "@/files/env/archived/adguard-npm_master-sync.env?raw"
         1. ### Make directory
 
                 ```sh wrap preserveIndent
-                mkdir -p {{DOCKER_PATH_VAR}}/dns-proxy/adguard/{conf,work} && cd {{DOCKER_PATH_VAR}}/dns-proxy
+                mkdir -p {{DOCKER_PATH_VAR}}/dns-proxy/data/adguard/{conf,work} && cd {{DOCKER_PATH_VAR}}/dns-proxy
                 ```
 
         2. ### compose.yml

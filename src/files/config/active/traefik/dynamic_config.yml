@@ -2,7 +2,7 @@ http:
   middlewares:
     pocket-id-auth:
       forwardAuth:
-        address: "http://traefik-forward-auth:4181"
+        address: "http://proxy-traefik-forward-auth:4181"
         authResponseHeaders:
           - "X-Forwarded-User"
           - "X-Forwarded-Email"
@@ -40,6 +40,7 @@ http:
       rule: "Host(`immich.{{BASE_SUB_DOMAIN_VAR}}`)"
       service: service-immich
       entryPoints: ["websecure"]
+      middlewares: ["pocket-id-auth"]
 
     router-jellyfin:
       rule: "Host(`jf.{{BASE_SUB_DOMAIN_VAR}}`)"
@@ -61,12 +62,12 @@ http:
     service-pocket-id:
       loadBalancer:
         servers:
-          - url: "http://pocket-id:1411"
+          - url: "http://proxy-pocket-id:1411"
 
     service-adguard:
       loadBalancer:
         servers:
-          - url: "{{SERVER_IP_ADDRESS_VAR}}:8080"
+          - url: "http://proxy-adguard:8080"
 
     service-echo-link:
       loadBalancer:

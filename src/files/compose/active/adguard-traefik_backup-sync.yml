@@ -1,11 +1,11 @@
 services:
-  adguard:
+  proxy-adguard:
     image: adguard/adguardhome:latest
-    container_name: adguard
+    container_name: proxy-adguard
     restart: unless-stopped
     volumes:
-      - ./adguard/work:/opt/adguardhome/work
-      - ./adguard/conf:/opt/adguardhome/conf
+      - ./data/adguard/work:/opt/adguardhome/work
+      - ./data/adguard/conf:/opt/adguardhome/conf
     network_mode: host
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
@@ -14,17 +14,17 @@ services:
       retries: 10
       start_period: 15s
 
-  keepalived:
+  proxy-keepalived:
     image: osixia/keepalived:latest
-    container_name: keepalived
+    container_name: proxy-keepalived
     network_mode: host
     cap_add:
       - NET_ADMIN
       - NET_BROADCAST
       - NET_RAW
     volumes:
-      - ./keepalived.conf:/etc/keepalived/keepalived.conf:ro
+      - ./data/keepalived.conf:/etc/keepalived/keepalived.conf:ro
     restart: unless-stopped
     depends_on:
-      adguard:
+      proxy-adguard:
         condition: service_healthy
