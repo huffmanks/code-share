@@ -1,7 +1,7 @@
 ---
 import { Aside, Code, TabItem, Tabs } from "@astrojs/starlight/components";
 
-import { backupScriptHeadings } from "@/lib/component-headings";
+import { backupScriptHeadings, conditionalBackupScriptHeadings } from "@/lib/component-headings";
 import {
   stackBackupScriptGenerator,
   stackPostgresRestoreScriptGenerator,
@@ -136,7 +136,9 @@ const postgresRestoreScript = hasPostgresDatabases
 
   {postgresRestoreScript && (
     <TabItem label="pg-restore">
-      <h3 id={backupScriptHeadings.pgRestore.slug}>{backupScriptHeadings.pgRestore.text}</h3>
+      <h3 id={conditionalBackupScriptHeadings.postgres.pgRestore.slug}>
+        {conditionalBackupScriptHeadings.postgres.pgRestore.text}
+      </h3>
 
       <Code lang="sh" wrap preserveIndent code={`nano ${postgresRestoreScriptPath}`} />
       <CustomCode
@@ -148,18 +150,18 @@ const postgresRestoreScript = hasPostgresDatabases
         scrollable
       />
 
-      <h4 id={backupScriptHeadings.pgRestoreMakeExecutable.slug}>
-        {backupScriptHeadings.pgRestoreMakeExecutable.text}
+      <h4 id={conditionalBackupScriptHeadings.postgres.pgRestoreMakeExecutable.slug}>
+        {conditionalBackupScriptHeadings.postgres.pgRestoreMakeExecutable.text}
       </h4>
       <Code lang="sh" wrap preserveIndent code={`chmod +x ${postgresRestoreScriptPath}`} />
 
-      <h4 id={backupScriptHeadings.pgRestoreManualRun.slug}>
-        {backupScriptHeadings.pgRestoreManualRun.text}
+      <h4 id={conditionalBackupScriptHeadings.postgres.pgRestoreManualRun.slug}>
+        {conditionalBackupScriptHeadings.postgres.pgRestoreManualRun.text}
       </h4>
       <Code lang="txt" wrap preserveIndent code={postgresRestoreScriptPath} />
 
-      <h4 id={backupScriptHeadings.pgRestoreDryRun.slug}>
-        {backupScriptHeadings.pgRestoreDryRun.text}
+      <h4 id={conditionalBackupScriptHeadings.postgres.pgRestoreDryRun.slug}>
+        {conditionalBackupScriptHeadings.postgres.pgRestoreDryRun.text}
       </h4>
       <Code lang="txt" wrap preserveIndent code={`DRY_RUN=true ${postgresRestoreScriptPath}`} />
     </TabItem>

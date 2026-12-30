@@ -2,7 +2,7 @@ import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
 
-import { backupScriptHeadings } from "@/lib/component-headings";
+import { getBackupScriptHeadings } from "@/lib/component-headings";
 
 type Heading = {
   depth: number;
@@ -65,6 +65,14 @@ function countMarkdownHeadings(source: string): number {
   return count;
 }
 
+function hasPostgresDatabases(source: string, componentPosition: number): boolean {
+  const componentStart = source.indexOf("<", componentPosition);
+  const componentEnd = source.indexOf("/>", componentStart);
+  const component = source.slice(componentStart, componentEnd + 2);
+
+  return /type\s*:\s*["']postgres["']/.test(component);
+}
+
 function buildTocItems(headings: Heading[], minDepth: number, maxDepth: number): TocItem[] {
   const items: TocItem[] = [];
   const parents: TocItem[] = [];
@@ -105,7 +113,9 @@ export const onRequest = defineRouteMiddleware((context) => {
 
   if (componentPosition === undefined) return;
 
-  const headings = Object.values(backupScriptHeadings);
+  const headings = getBackupScriptHeadings({
+    postgres: hasPostgresDatabases(source, componentPosition),
+  });
   const existingSlugs = new Set(route.headings.map(({ slug }) => slug));
   const additions = headings.filter(({ slug }) => !existingSlugs.has(slug));
 
